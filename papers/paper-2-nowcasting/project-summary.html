@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West Nile Virus Nowcasting in Europe — Project Summary</title>
+<style>
+  :root{
+    --ink:#12181f; --muted:#5b6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#ffffff;
+    --accent:#0b5563; --accent-soft:#e6f1f3; --warn:#9a3412; --warn-soft:#fdf1e7;
+    --ok:#155e3b; --ok-soft:#e8f5ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:40px 22px 72px}
+  header.top{border-bottom:3px solid var(--accent);padding-bottom:22px;margin-bottom:8px}
+  .eyebrow{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:31px;line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:16.5px;max-width:720px}
+  .meta{font-size:13px;color:var(--muted);margin-top:14px}
+
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+  nav.toc a{
+    font-size:13px;text-decoration:none;color:var(--accent);background:var(--accent-soft);
+    border:1px solid #cfe3e6;padding:5px 11px;border-radius:999px
+  }
+  nav.toc a:hover{background:#d8eaed}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin:18px 0}
+  h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+  h2 .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:10px}
+  .lead{color:var(--muted);margin:2px 0 16px;font-size:15.5px}
+  h3{font-size:15px;margin:20px 0 6px;color:var(--accent)}
+  p{margin:10px 0}
+  ul{margin:10px 0 10px 20px;padding:0}
+  li{margin:6px 0}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:16px 0}
+  .stat{background:#fbfcfd;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:13px 15px}
+  .stat b{display:block;font-size:25px;line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:12.8px;color:var(--muted);margin-top:5px}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.6px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12.4px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:#fafbfc}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .up{color:var(--warn);font-weight:600}
+
+  .note{border-radius:9px;padding:13px 16px;margin:16px 0;font-size:14.8px}
+  .note.warn{background:var(--warn-soft);border:1px solid #f2d3ba;color:#6b2a10}
+  .note.ok{background:var(--ok-soft);border:1px solid #c9e6d6;color:#12482f}
+  .note b{display:block;margin-bottom:3px}
+  .note p{margin:4px 0}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:#fbfcfd}
+  .panel h4{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+  .panel.done h4{color:var(--ok)} .panel.todo h4{color:var(--accent)}
+  .panel ul{margin:0 0 0 18px;font-size:14.6px}
+
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+       padding:2px 8px;border-radius:5px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+  .tag.g{background:var(--ok-soft);color:var(--ok)}
+  .tag.o{background:var(--warn-soft);color:var(--warn)}
+
+  footer{color:var(--muted);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+  code{background:#eef2f5;padding:1px 5px;border-radius:4px;font-size:13.6px}
+
+  @media print{
+    body{background:#fff}
+    nav.toc{display:none}
+    section{border:none;padding:0;margin:0 0 20px;break-inside:avoid}
+    .wrap{padding:0;max-width:100%}
+    header.top{border-bottom:2px solid #000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">Project Summary · Concept B</div>
+  <h1>West Nile Virus Nowcasting in Europe</h1>
+  <p class="sub">Estimating how many West Nile virus cases have <em>actually</em> occurred, in real time, despite the three-to-five-week delay in official reporting — the first such system for Europe, tied to the legally defined blood-safety decision.</p>
+  <div class="meta">Prepared 8 October 2026 · Nicosia · Sources: ECDC weekly surveillance reports (archived versions), Europe PMC, GitHub</div>
+</header>
+
+<nav class="toc">
+  <a href="#problem">1 · The problem</a>
+  <a href="#evidence">2 · Evidence in hand</a>
+  <a href="#failure">3 · Why simple fixes fail</a>
+  <a href="#contribution">4 · Scientific contribution</a>
+  <a href="#sota">5 · Methods we adopt</a>
+  <a href="#status">6 · Proven vs pending</a>
+  <a href="#novelty">7 · Novelty position</a>
+  <a href="#plan">8 · Plan</a>
+  <a href="#risks">9 · Risks</a>
+</nav>
+
+<section id="problem">
+  <h2><span class="n">1</span>The problem, in one paragraph</h2>
+  <p>When a person becomes infected with West Nile virus, their case does not appear in the European surveillance database on the day they fall ill. It travels from the patient to a doctor, to a laboratory, to the regional health authority, to the national authority, and finally to the European Centre for Disease Prevention and Control, and that journey routinely takes three to five weeks. As a result, on any given Friday the most recent weeks of the official data look artificially quiet and the season totals are still climbing. Blood banks, vector-control teams, and ministries make decisions on those numbers at face value, and nobody measures how incomplete they are.</p>
+  <div class="note ok">
+    <b>What nowcasting means</b>
+    <p>Nowcasting estimates cases that have <em>already occurred</em> but are not yet visible in the data, corrected for how much reporting is still outstanding. It is not forecasting: forecasting predicts the future, nowcasting repairs the present.</p>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2><span class="n">2</span>Evidence we already have</h2>
+  <p class="lead">We compared two archived versions of the official ECDC weekly report — 7 August 2025 and 27 September 2025 — for the same regions in the same season.</p>
+
+  <div class="stats">
+    <div class="stat"><b>99 → 599</b><span>Cases across the 26 regions already reporting in August, seven weeks later (6.1-fold)</span></div>
+    <div class="stat"><b>6.8×</b><span>Median growth at regional level</span></div>
+    <div class="stat"><b>26 → 128</b><span>Affected areas listed: the August map omitted about four fifths of what mattered by late September</span></div>
+    <div class="stat"><b>0.07</b><span>Correlation between visible count and later revision — essentially none</span></div>
+  </div>
+
+  <p>The individual examples make the gap concrete. The past cannot change: these infections happened once, and only the reporting caught up.</p>
+  <table>
+    <thead><tr><th>Region</th><th>Country</th><th class="num">Shown 7 Aug 2025</th><th class="num">Shown 27 Sep 2025</th><th class="num">Growth</th></tr></thead>
+    <tbody>
+      <tr><td>Latina</td><td>Italy</td><td class="num">43</td><td class="num">207</td><td class="num up">4.8×</td></tr>
+      <tr><td>Napoli</td><td>Italy</td><td class="num">4</td><td class="num">72</td><td class="num up">18.0×</td></tr>
+      <tr><td>Larisa</td><td>Greece</td><td class="num">5</td><td class="num">42</td><td class="num up">8.4×</td></tr>
+      <tr><td>Oristano</td><td>Italy</td><td class="num">1</td><td class="num">29</td><td class="num up">29.0×</td></tr>
+      <tr><td>Milano</td><td>Italy</td><td class="num">1</td><td class="num">23</td><td class="num up">23.0×</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note warn">
+    <b>Stated limitation</b>
+    <p>27 September is not the end of the 2025 season, so every figure above is a <strong>lower bound</strong> on the eventual revision. Two snapshots from one season are a demonstration, not the final evidence; the project repeats this across every archived weekly report and multiple seasons with formal uncertainty.</p>
+  </div>
+</section>
+
+<section id="failure">
+  <h2><span class="n">3</span>Why a simple correction does not work</h2>
+  <p>The obvious idea — multiply every August figure by six — fails for two measurable reasons.</p>
+  <h3>Reason one: the missing amount is not predictable from the visible amount</h3>
+  <p>Growth factors ranged from 1.0-fold (no revision at all) to 29-fold, and the number a region showed in August did not indicate which one it would be. Oristano showed one case and ended with twenty-nine; Caserta showed twelve and ended with thirty-nine. With a rank correlation of 0.07 there is effectively no relationship. The missing burden is therefore not a function of the visible burden: it is a function of how the reporting system behaves, which means it can only be recovered by modelling that system directly.</p>
+  <h3>Reason two: reporting speed differs between countries</h3>
+  <table>
+    <thead><tr><th>Country</th><th class="num">Regions in the comparison</th><th class="num">Total 7 Aug</th><th class="num">Total 27 Sep</th><th class="num">Growth</th></tr></thead>
+    <tbody>
+      <tr><td>Italy</td><td class="num">15</td><td class="num">77</td><td class="num">519</td><td class="num up">6.7×</td></tr>
+      <tr><td>Greece</td><td class="num">7</td><td class="num">18</td><td class="num">69</td><td class="num up">3.8×</td></tr>
+      <tr><td>France</td><td class="num">1</td><td class="num">1</td><td class="num">8</td><td class="num up">8.0×</td></tr>
+      <tr><td>Romania</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1.0×</td></tr>
+      <tr><td>Bulgaria</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1.0×</td></tr>
+    </tbody>
+  </table>
+  <p>Within Italy alone, regional growth ranged from 3.2-fold to 29-fold. No single correction factor can serve a continent, and no clinician can adjust these numbers mentally.</p>
+</section>
+
+<section id="contribution">
+  <h2><span class="n">4</span>The scientific contribution, against the four requirements</h2>
+  <p class="lead">The stated requirement was: reliable estimation across countries and changing reporting patterns, supported by rigorous validation and measurable value for a defined public-health decision.</p>
+  <table>
+    <thead><tr><th style="width:23%">Requirement</th><th style="width:38%">What we do</th><th>How it is proven</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Reliable estimation across countries</strong></td>
+        <td>A hierarchical model gives every country its own reporting profile while borrowing strength from the European pattern in proportion to how much data it has, so a country with few cases still receives a trustworthy estimate.</td>
+        <td>Leave-one-country-out validation: the model is fitted with an entire country removed, then asked to estimate that country anyway.</td>
+      </tr>
+      <tr>
+        <td><strong>Changing reporting patterns</strong></td>
+        <td>Reporting speed is modelled as changing over time — faster or slower by season phase, by country, and after system shocks — instead of assuming a fixed delay.</td>
+        <td>Direct comparison of fixed versus time-varying models on historical seasons, plus quantification of how much the delay distorts the apparent timing and height of the epidemic peak.</td>
+      </tr>
+      <tr>
+        <td><strong>Rigorous validation</strong></td>
+        <td>Three layers: a replay test on history, a test that the stated uncertainty ranges are honest, and a pre-registered evaluation of the next season with the metrics fixed in advance.</td>
+        <td>Rolling-origin backtest with weighted interval score and interval coverage; open protocol, open code, and an openly licensed benchmark dataset so any group can challenge the results.</td>
+      </tr>
+      <tr>
+        <td><strong>Measurable value for a defined decision</strong></td>
+        <td>Blood safety. Commission Directive 2014/110/EU requires donor deferral or donation testing in areas of ongoing transmission, and the ECDC report we analyse cites these instruments — so the trigger is defined in law, not invented by us.</td>
+        <td>Measured in the decision's own units: how many days earlier the regional trigger would have fired, plus a sensitivity-analysed estimate of potentially infectious donations inside that earlier window.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>Clinical stake</b>
+    <p>Transfusion-transmitted West Nile virus is uncommon but can cause severe neuroinvasive disease in immunocompromised and transplanted patients, which is the reason the legislation exists.</p>
+  </div>
+</section>
+
+<section id="sota">
+  <h2><span class="n">5</span>The methods we adopt — established, citable, not invented</h2>
+  <p class="lead">The 2026 state of the art is Bayesian hierarchical nowcasting on the reporting triangle. We adopt it, extend it in the two ways required, and are the first to apply it to this disease in this region.</p>
+  <table>
+    <thead><tr><th style="width:27%">Component</th><th>What we adopt</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Backbone model</strong></td><td>Semi-mechanistic Bayesian nowcast fitted to the reporting triangle — the <code>epinowcast</code> framework, which grew out of the German COVID-19 Nowcast Hub and remains actively maintained (last release activity October 2026).</td></tr>
+      <tr><td><strong>Baseline</strong></td><td>The standardised baseline method published in 2026 with its accompanying package, plus the unadjusted counts that practice uses today. This makes our comparison citable rather than self-defined.</td></tr>
+      <tr><td><strong>Changing reporting</strong></td><td>Time-varying delay, with the reporting-proportion parameters evolving as stochastic processes (random walks or mean-reverting Ornstein-Uhlenbeck processes), following the 2026 <em>Biometrics</em> method.</td></tr>
+      <tr><td><strong>Deep-learning comparator</strong></td><td>An attention-based probabilistic neural network with negative binomial output and Monte Carlo dropout uncertainty, following the 2026 dengue work in São Paulo, which reported roughly a 30 percent reduction in scoring-rule losses.</td></tr>
+      <tr><td><strong>Cross-country design</strong></td><td>Hierarchical partial pooling across countries — empirically supported by the 2026 Puerto Rico finding that joint estimation across groups beats independent estimation when case counts are low.</td></tr>
+      <tr><td><strong>Evaluation</strong></td><td>Rolling-origin backtest with weighted interval score and interval coverage, following the German Nowcast Hub evaluation practice, plus pre-registered prospective scoring.</td></tr>
+    </tbody>
+  </table>
+  <div class="note warn">
+    <b>One honest caveat on the deep-learning arm</b>
+    <p>The dengue neural network required two to four years of training data before it outperformed benchmarks. Our archive is strong for 2018 and for 2024 to 2026 but sparse in between, so the neural network stays a comparator rather than the headline model, and this limitation will be stated openly in the methods.</p>
+  </div>
+</section>
+
+<section id="status">
+  <h2><span class="n">6</span>What is already proven, and what the project will prove</h2>
+  <div class="two">
+    <div class="panel done">
+      <h4>Already demonstrated</h4>
+      <ul>
+        <li>Official European counts understate the eventual burden several-fold at the moment decisions are taken.</li>
+        <li>The understatement differs between countries and cannot be predicted from the visible count, so no single multiplier corrects it.</li>
+        <li>The weekly report versions needed to build and test the system are recoverable and publicly archived.</li>
+      </ul>
+    </div>
+    <div class="panel todo">
+      <h4>To be demonstrated by the project</h4>
+      <ul>
+        <li>A model can recover the missing burden accurately, with honest uncertainty, and would do so for a country it has never seen.</li>
+        <li>The corrected estimates would trigger blood-safety measures earlier, and by how many days.</li>
+        <li>How many potentially infectious donations would fall inside that earlier window — estimated with stated assumptions, not asserted.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="novelty">
+  <h2><span class="n">7</span>Novelty position, stated conservatively</h2>
+  <ul>
+    <li><span class="tag g">First</span>The first nowcasting system for West Nile virus in Europe. The method exists for the United States (New York State 2019, Colorado 2024) but has never been applied here.</li>
+    <li><span class="tag g">First</span>The first time-varying-delay nowcast applied to arbovirus surveillance in Europe.</li>
+    <li><span class="tag g">First</span>The first cross-country hierarchical nowcast for this disease, built on a purpose-made open archive of weekly report versions.</li>
+    <li><span class="tag g">First</span>The first quantification of correction value for the European blood-safety decision.</li>
+    <li><span class="tag o">Correction</span>An earlier draft of this work described "surveillance congestion" — reporting slowing precisely when outbreaks peak — as a novel finding. A 2026 study of dengue reporting across 46 countries in the Americas reports substantially the same phenomenon, so the idea is not new. What is open, and still worth publishing, is the first test for West Nile virus in Europe and the first quantification of how much the delay distorts the apparent timing and height of the European epidemic peak.</li>
+  </ul>
+</section>
+
+<section id="plan">
+  <h2><span class="n">8</span>Plan at a glance</h2>
+  <p class="lead">Fourteen to sixteen weeks at roughly half-time effort. Every phase ends in a deliverable and a milestone gate.</p>
+  <table>
+    <thead><tr><th class="num" style="width:10%">Phase</th><th class="num" style="width:12%">Weeks</th><th>Work and milestone</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0</td><td class="num">1–2</td><td>Build the harvester for weekly report versions; start weekly archiving of the live report immediately. <strong>M1:</strong> archive covering at least three seasons.</td></tr>
+      <tr><td class="num">1</td><td class="num">3–5</td><td>Recover earlier seasons from the public archive; document exactly what is covered and what is missing. <strong>M2:</strong> written data inventory.</td></tr>
+      <tr><td class="num">2</td><td class="num">5–7</td><td>Estimate delay and revision structure by country and season. <strong>M3:</strong> delay estimates with uncertainty.</td></tr>
+      <tr><td class="num">3</td><td class="num">7–10</td><td>Implement baselines and the hierarchical model; run the full replay test. <strong>M4:</strong> <em>go/no-go gate</em> — if correction adds nothing over unadjusted counts, the project stops and is documented as a negative result.</td></tr>
+      <tr><td class="num">4</td><td class="num">10–12</td><td>Add the machine-learning component and run the days-earlier alerting analysis. <strong>M5:</strong> complete results package.</td></tr>
+      <tr><td class="num">5</td><td class="num">12–14</td><td>Write the manuscript; post a preprint to establish priority. Target: <em>Eurosurveillance</em>, with an extended methods version for <em>PLOS Computational Biology</em>.</td></tr>
+      <tr><td class="num">6</td><td class="num">14–16</td><td>Submit; publish the dataset with a permanent DOI and release the code openly.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Deliverables:</strong> one peer-reviewed publication, one openly licensed dataset of weekly report versions (which does not currently exist anywhere), and one reproducible code repository.</p>
+</section>
+
+<section id="risks">
+  <h2><span class="n">9</span>Principal risks and mitigations</h2>
+  <table>
+    <thead><tr><th style="width:34%">Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Archive snapshots are sparse for some seasons</td><td>Backtest on the seasons verified dense (2018, 2024–2026); begin our own weekly archiving now so every future season is complete; state coverage limits openly.</td></tr>
+      <tr><td>Another group publishes a similar system first</td><td>Preprint as soon as the results exist; the benchmark dataset itself establishes priority; all literature searches are date-stamped for the record.</td></tr>
+      <tr><td>Reviewers question the novelty of the method</td><td>Position the work explicitly as the first European application with a new benchmark dataset; cite the United States precedents prominently; let the days-earlier result carry the novelty.</td></tr>
+      <tr><td>Week-of-illness detail is unavailable at regional level</td><td>Known and already accounted for: regional nowcasts target season totals while week-level analysis runs at country level. A stated scope decision, not a surprise.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <p><strong>Data sources.</strong> ECDC weekly West Nile virus surveillance reports, including archived versions for 7 August 2025 and 27 September 2025; methodology literature via Europe PMC and preprints; software ecosystem via GitHub. Full review in <code>SOTA-REVIEW.md</code>, project plan in <code>CONCEPT-B-PLAN.md</code>, plain-language explainer in <code>PLAIN-LANGUAGE-EXPLAINER.md</code>.</p>
+  <p>All figures described as preliminary come from two report versions in one season and are lower bounds. No patient-level or confidential data is used at any stage; all inputs are publicly published aggregate counts.</p>
+</footer>
+
+</div>
+</body>
+</html>
