@@ -24,6 +24,8 @@ The programme began from a measured fact: comparing ECDC's weekly report of 7 Au
 .
 ├── README.md                        ← you are here
 ├── MASTER-PLAN.md                   ← the whole programme (read this first)
+├── docs/architecture.md             ← repository layout, data flow, code rules
+├── notes/                           ← durable decisions (indexed by memory)
 ├── papers/
 │   ├── paper-1-data-panel/          ← the dataset paper
 │   │   └── PLAN.md
@@ -37,10 +39,28 @@ The programme began from a measured fact: comparing ECDC's weekly report of 7 Au
 │       ├── PLAIN-LANGUAGE-EXPLAINER.md
 │       ├── project-summary.pdf
 │       └── project-summary.html
-└── data/
-    ├── README.md                    ← what is here and where it came from
-    └── vintages/                    ← archived ECDC weekly report snapshots
+├── data/
+│   ├── README.md                    ← provenance of every data file
+│   ├── raw/                         ← immutable inputs (versioned)
+│   ├── interim/                     ← derived tables (regenerable; not versioned)
+│   └── processed/                   ← the published panel (Zenodo; not versioned)
+├── src/wnv/                         ← the Python package (parser, sources, harmonisation)
+├── scripts/                         ← CLI entry points
+├── tests/                           ← test suite (standard library)
+├── Makefile                         ← make test / make extract / make clean
+└── pyproject.toml                   ← packaging and opt-in extras
 ```
+
+## Working with the code
+
+```bash
+make test       # run the test suite (standard-library unittest, no install needed)
+make extract    # parse archived vintages -> data/interim/vintages_long.csv
+```
+
+Layout and data-flow rules are in [`docs/architecture.md`](docs/architecture.md);
+settled decisions are in [`notes/05-standing-decisions.md`](notes/05-standing-decisions.md)
+(indexed by the local memory system as the `west-nile` collection).
 
 ---
 

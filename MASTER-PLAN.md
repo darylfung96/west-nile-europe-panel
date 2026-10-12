@@ -81,7 +81,7 @@ Two consequences that shape the work plan:
 ## 6. Current status (9 October 2026)
 
 **Done:**
-- Feasibility verified: ECDC's weekly report application is archivable and parseable; two 2025 vintages already harvested and compared (`data/vintages/`).
+- Feasibility verified: ECDC's weekly report application is archivable and parseable; two 2025 vintages harvested, parsed by `src/wnv/vintages.py`, and compared (`data/raw/ecdc_weekly/`), with the revision reproduced by the test suite (`make test`).
 - The revision evidence quantified (Napoli 4→72; 23 of 26 regions revised; 26→128 regions).
 - Alternative real data sources verified, including ECDC's queryable ArcGIS *hosted* layers and an independent published NUTS3 panel (Farooq & Semenza) for cross-validation.
 - Water-feature datasets identified and their novelty checked (no European study uses seasonal satellite water dynamics as WNV features; the closest work is Californian).
@@ -128,6 +128,8 @@ Two consequences that shape the work plan:
 | If you want to... | Read |
 |---|---|
 | Understand the whole programme in 10 minutes | This file |
+| Understand the repository architecture and data flow | `docs/architecture.md` |
+| Recall settled decisions (indexed by memory) | `notes/05-standing-decisions.md` |
 | See the vision for Paper 1 in detail (scope, sources, water features, phases) | `papers/paper-1-data-panel/PLAN.md` |
 | See Paper 3's full methods (nowcasting), phases, glossary | `papers/paper-3-nowcasting/PLAN.md` |
 | See the nowcasting clinical evidence and how it maps to the four requirements | `papers/paper-3-nowcasting/SCIENTIFIC-CASE.md` |
@@ -144,6 +146,8 @@ Two consequences that shape the work plan:
 ## 10. Conventions
 
 - One folder per paper under `papers/`; each has its own `PLAN.md`.
+- Code follows the layout in `docs/architecture.md`; run `make test` before committing.
+- Durable decisions are recorded in `notes/` and indexed by the local memory system as the `west-nile` collection.
 - Anything synthetic or prototype-only is labelled in its filename or folder (`sandbox/`) and must never be presented as a finding.
 - Data lives under `data/`, one folder per dataset family, each documented in `data/README.md`.
 - Novelty claims are written as "to our knowledge, at the time of writing" and backed by a date-stamped search record.

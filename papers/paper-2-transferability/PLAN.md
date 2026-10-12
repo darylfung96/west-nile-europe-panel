@@ -40,7 +40,7 @@ Framing rule: this is an **evaluation/methods contribution**, not a claim of a n
 |---|---|
 | **Paper 1 panel** (NUTS3 × week, 2011–2025, climate + water + land cover + population, derived history features) | Primary feature matrix; aggregated to region-year for the main experiments |
 | **Farooq & Semenza panel** (NUTS3 × year, 2007–2024, published on GitHub with ECDC verification sheets) | Early-bridge substrate (Oct–Dec 2026); backfill for pre-2011 years; independent cross-check of our case counts |
-| **Vintages archive** (`data/vintages/`) | Constructs the "as reported at the time" label set for the label-quality experiment |
+| **Vintages archive** (`data/raw/ecdc_weekly/`) | Constructs the "as reported at the time" label set for the label-quality experiment |
 | **Eurostat / GISCO** | Population denominators and NUTS boundaries |
 
 **Feature rule:** only features that can actually be constructed from real data are admitted. The synthetic prototype's `surveillance_intensity` has no real counterpart and is dropped; it may be replaced by proxies derived from reporting activity (for example, number of weeks a country reported, or number of affected regions per country-year), clearly labelled as proxies.

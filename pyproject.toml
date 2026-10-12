@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wnv-europe"
+version = "0.1.0"
+description = "Data and models for West Nile virus surveillance and risk in Europe"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+# The core tools are standard-library only so that parsing and tests run
+# anywhere. Heavier scientific dependencies are opt-in extras.
+dependencies = []
+
+[project.optional-dependencies]
+panel = ["pandas>=2.2", "pyarrow", "geopandas>=1.0", "rioxarray", "xarray", "cdsapi", "requests"]
+models = ["scikit-learn>=1.5", "xgboost", "epinowcast"]
+dev = ["pytest>=8", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

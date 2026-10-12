@@ -11,6 +11,8 @@ __pycache__/
 venv/
 env/
 .ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
 
 # R
 .Rhistory
@@ -24,3 +26,18 @@ env/
 # Logs and temp
 *.log
 tmp/
+
+# Data tiers: raw inputs are versioned; generated tiers are not
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Large re-downloadable inputs
+*.nc
+*.grib
+*.tif
+*.tiff
+data/raw/era5/
+data/raw/corine/
+data/raw/clms/
