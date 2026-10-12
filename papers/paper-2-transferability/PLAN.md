@@ -1,6 +1,6 @@
-# Paper 3 (Concept C) — Transferability of WNV Risk Models Across Europe
+# Paper 2 (Concept C) — Transferability of WNV Risk Models Across Europe
 
-**Status:** Planning complete; execution starts when the Paper 1 panel reaches v1 (target December 2026). A synthetic prototype of the experiment framework already exists and runs.
+**Status:** Planning complete. An optional early bridge — adapting the framework to the public Farooq & Semenza panel from October 2026 — allows work to begin before the Paper 1 panel lands (target December 2026). A synthetic prototype of the experiment framework already exists and runs.
 **Deliverables:** one peer-reviewed publication, one public code repository, one preprint.
 **Target journals:** *GeoHealth* or *One Health* (primary); *BMC Infectious Diseases*; *The Lancet Regional Health – Europe* (ambitious).
 **Scoop risk:** medium — a Greek research group (EYWA/NOA, XAI risk models) is active in adjacent space; preprint as soon as results exist.
@@ -19,7 +19,7 @@ Three sub-questions, each a separate experiment family:
 2. **Geographic transfer** — trained everywhere except country X, does it predict country X? Repeated for every country (leave-one-country-out), so the answer is a map of transferability, not a single number.
 3. **Emergence** — can it flag regions with no previous WNV history that are about to have their first cases?
 
-A fourth experiment, unique to this programme: **labels at the time versus labels in hindsight.** Standard practice evaluates models against final, corrected case counts. But in real deployment, the labels available at the time are the incomplete, since-revised counts that Paper 2 studies. We will evaluate transferability against *both* label sets and quantify how much model performance is overstated by using hindsight labels.
+A fourth experiment, unique to this programme: **labels at the time versus labels in hindsight.** Standard practice evaluates models against final, corrected case counts. But in real deployment, the labels available at the time are the incomplete, since-revised counts that Paper 3 studies. We will evaluate transferability against *both* label sets and quantify how much model performance is overstated by using hindsight labels.
 
 ---
 
@@ -39,7 +39,7 @@ Framing rule: this is an **evaluation/methods contribution**, not a claim of a n
 | Source | Role |
 |---|---|
 | **Paper 1 panel** (NUTS3 × week, 2011–2025, climate + water + land cover + population, derived history features) | Primary feature matrix; aggregated to region-year for the main experiments |
-| **Farooq & Semenza panel** (NUTS3 × year, 2007–2024, published on GitHub with ECDC verification sheets) | Backfill for pre-2011 years; independent cross-check of our case counts |
+| **Farooq & Semenza panel** (NUTS3 × year, 2007–2024, published on GitHub with ECDC verification sheets) | Early-bridge substrate (Oct–Dec 2026); backfill for pre-2011 years; independent cross-check of our case counts |
 | **Vintages archive** (`data/vintages/`) | Constructs the "as reported at the time" label set for the label-quality experiment |
 | **Eurostat / GISCO** | Population denominators and NUTS boundaries |
 
@@ -84,7 +84,8 @@ The sandbox at `sandbox/` already implements the full framework on synthetic dat
 
 | When | Milestone |
 |---|---|
-| Dec 2026 | Real feature matrix built from Paper 1 panel; sandbox script adapted and dry-run on real data |
+| Oct 2026 (optional bridge) | Sandbox script adapted to the public Farooq & Semenza panel; Experiments 1–3 smoke-tested on real data |
+| Dec 2026 | Panel v1 lands; final feature matrix built; experiments re-run on the programme's own panel |
 | Jan 2027 | Experiments 1–5 complete |
 | Feb 2027 | Experiments 6–9 complete; results tables and figures frozen |
 | Feb 2027 | Preprint posted (priority claim) |
@@ -98,6 +99,7 @@ The sandbox at `sandbox/` already implements the full framework on synthetic dat
 | Class imbalance (rare events) worsens with real data | Report PR-AUC and calibration, not just ROC-AUC; use prevalence baselines; pooled and per-country results |
 | Label noise (cases depend on surveillance intensity) | The label-quality experiment directly measures this; state limits honestly |
 | Features vary in coverage across countries | Document per-country coverage in the panel (Paper 1); report results with and without sparse features |
+| Licence of the public Farooq & Semenza panel is unstated | Use it for analysis with full citation; do not redistribute their data; the programme's own panel (Paper 1) is the redistributed artifact |
 
 ## 8. First steps
 

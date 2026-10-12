@@ -12,8 +12,8 @@
 | Name in this file | What it is | Where it lives |
 |---|---|---|
 | **Paper 1 (Concept A)** | The real-data panel: this document | `papers/paper-1-data-panel/PLAN.md` |
-| **Paper 2 (Concept B)** | Nowcasting / reporting-delay correction | `papers/paper-2-nowcasting/PLAN.md` |
-| **Paper 3 (Concept C)** | Transferability / emergence modelling | `papers/paper-3-transferability/PLAN.md` (code sandbox in `sandbox/`, currently synthetic — to be re-run on the real panel from this paper) |
+| **Paper 2 (Concept C)** | Transferability / emergence modelling | `papers/paper-2-transferability/PLAN.md` (code sandbox in `sandbox/`, currently synthetic — to be re-run on the real panel from this paper) |
+| **Paper 3 (Concept B)** | Nowcasting / reporting-delay correction | `papers/paper-3-nowcasting/PLAN.md` |
 
 Paper 1 is the substrate for Papers 2 and 3. Build it first.
 
@@ -159,6 +159,6 @@ Animal outbreaks (WOAH WAHIS events; ECDC monthly tables), mosquito occurrence (
 
 ## 9. What this unlocks
 
-- **Paper 2 (nowcasting):** the vintages archive and the region-week skeleton come from this pipeline.
-- **Paper 3 (transferability):** the real panel replaces the synthetic data; `run_wnv_transferability_study.py` re-runs against it with NUTS3 keys and only constructible features.
+- **Paper 2 (transferability):** the real panel replaces the synthetic data; `run_wnv_transferability_study.py` re-runs against it with NUTS3 keys and only constructible features.
+- **Paper 3 (nowcasting):** the vintages archive and the region-week skeleton come from this pipeline.
 - **Long-term:** a citable European WNV benchmark that later groups must use and cite — the position the Farooq/Semenza panel occupies informally, but with a DOI, weekly resolution, and documented provenance.

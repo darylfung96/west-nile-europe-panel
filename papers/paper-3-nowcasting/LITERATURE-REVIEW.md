@@ -1,4 +1,4 @@
-# State of the Art in Epidemic Nowcasting — Review and Implications for Concept B
+# State of the Art in Epidemic Nowcasting (Paper 3) — Review and Implications for the Project
 
 **Date of review:** 8 October 2026.
 **Method:** structured searches of Europe PMC (which indexes PubMed, preprints, and open-access full text), GitHub, and general web search, using the terms recorded in the session log. Journals and years are given for every claim.

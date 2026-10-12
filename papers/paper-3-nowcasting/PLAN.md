@@ -1,4 +1,4 @@
-# Project Plan: Real-Time Correction of West Nile Virus Surveillance Counts in Europe
+# Project Plan (Paper 3): Real-Time Correction of West Nile Virus Surveillance Counts in Europe
 
 **Status:** Approved to proceed after feasibility checks (30 September 2026).
 **Target output:** One peer-reviewed publication, one open dataset, one public code repository.

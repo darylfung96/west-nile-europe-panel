@@ -4,7 +4,7 @@ run_wnv_transferability_study.py
 Demonstration analysis for the synthetic WNV dataset created by
 generate_synthetic_wnv_data.py.
 
-This script intentionally focuses on the scientific design of Paper 1:
+This script intentionally focuses on the scientific design of the transferability study (Paper 2 in the programme's numbering):
 
 1. Baseline statistical/ML models.
 2. Temporal holdout: train 2011-2021, test 2022-2025.

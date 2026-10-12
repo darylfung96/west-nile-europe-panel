@@ -1,4 +1,4 @@
-# The Scientific Case for Concept B — Evidence for a Medical Audience
+# The Scientific Case for Nowcasting (Concept B, Paper 3) — Evidence for a Medical Audience
 
 **Purpose of this document.** This one-pager states the scientific contribution of the West Nile virus nowcasting project, shows evidence that already exists today, and maps each element to the four requirements set out for us: reliable estimation across countries, changing reporting patterns, rigorous validation, and measurable value for a defined public-health decision.
 

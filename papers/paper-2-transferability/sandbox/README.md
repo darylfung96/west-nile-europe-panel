@@ -191,7 +191,7 @@ The directory contains:
 - surveillance-budget evaluation
 - permutation feature importance
 - calibration and uncertainty figures
-- a compact results table for Paper 1
+- a compact results table for the transferability study (Paper 2 in the programme's numbering)
 ```
 
 

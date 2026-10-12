@@ -2,7 +2,7 @@
 01_generate_synthetic_wnv_data.py
 
 Creates a synthetic but scientifically structured European West Nile virus
-region-year dataset for demonstrating the proposed Paper 1 methodology:
+region-year dataset for demonstrating the proposed transferability methodology:
 
     "Transferable and uncertainty-aware forecasting of West Nile virus risk
      across Europe"

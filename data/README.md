@@ -1,10 +1,10 @@
 # Data directory
 
-Everything here is **real, public, published data** — no synthetic material (synthetic prototypes live in `papers/paper-3-transferability/sandbox/`).
+Everything here is **real, public, published data** — no synthetic material (synthetic prototypes live in `papers/paper-2-transferability/sandbox/`).
 
 ## `vintages/` — archived ECDC weekly report snapshots
 
-These are dated snapshots ("vintages") of the European Centre for Disease Prevention and Control's weekly West Nile virus report. Each vintage lists, for every affected small administrative region (NUTS3/GAUL), the cumulative confirmed and probable human cases reported so far that season. Comparing successive vintages measures how much the official picture is revised upward after the fact — the core evidence for Paper 2 (nowcasting).
+These are dated snapshots ("vintages") of the European Centre for Disease Prevention and Control's weekly West Nile virus report. Each vintage lists, for every affected small administrative region (NUTS3/GAUL), the cumulative confirmed and probable human cases reported so far that season. Comparing successive vintages measures how much the official picture is revised upward after the fact — the core evidence for Paper 3 (nowcasting), and the source of the "as reported at the time" labels used by Paper 2 (transferability).
 
 | File | What it is | As-of date |
 |---|---|---|
@@ -29,4 +29,4 @@ These are dated snapshots ("vintages") of the European Centre for Disease Preven
 
 1. **Never edit these files by hand.** New harvests are added as new dated files; corrections are made by re-running the harvester.
 2. **Every file must be traceable** to a source URL and a retrieval date — recorded here and in the pipeline's provenance table.
-3. Synthetic or generated data never goes here; see `papers/paper-3-transferability/sandbox/`.
+3. Synthetic or generated data never goes here; see `papers/paper-2-transferability/sandbox/`.
