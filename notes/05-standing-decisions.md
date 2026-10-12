@@ -45,8 +45,7 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
 - Generated tiers (`data/interim/`, `data/processed/`) are not versioned;
   `raw/` is.
 - Provenance (source URL + retrieval date) is mandatory for every raw file.
-- The vintage harvest must run **weekly during the transmission season** —
-  unharvested weeks are lost permanently.
+- ECDC aggregate data is open via the Atlas REST API (NUTS3 × week CSV, human cases plus bird and equid counts, 2015–2020); no data request is needed, and case-level requests are suspended. The programme does not depend on a request.
 
 ## Novelty policy
 
@@ -70,6 +69,12 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
   redistribute their data; our own panel is the redistributed artifact.
 - Strict-ordering decision (hold Paper 3 until Paper 2 submits vs take the
   bridge) is pending with the supervisor.
+- Interim real data for the prototype: the public **Farooq & Semenza panel**
+  (NUTS3 × year, 2007–2024) can be used immediately while the programme's own
+  panel is built.
+- Canonical home of the synthetic prototype is
+  `papers/paper-2-transferability/sandbox/`; `docs/prototype/WNV_codes/` holds a
+  pointer only — never keep a second copy.
 
 ## Evidence on record
 
