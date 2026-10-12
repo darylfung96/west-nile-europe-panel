@@ -1,7 +1,7 @@
 # Master Plan — West Nile Virus in Europe
 
 **Status:** Active. Plans complete for all three papers; execution begins October 2026.
-**Last updated:** 9 October 2026.
+**Last updated:** 12 October 2026.
 **Audience:** anyone joining or reviewing the programme — supervisor, clinician, new collaborator, future session.
 
 ---
@@ -78,7 +78,7 @@ Two consequences that shape the work plan:
 
 ---
 
-## 6. Current status (9 October 2026)
+## 6. Current status (12 October 2026)
 
 **Done:**
 - Feasibility verified: ECDC's weekly report application is archivable and parseable; two 2025 vintages harvested, parsed by `src/wnv/vintages.py`, and compared (`data/raw/ecdc_weekly/`), with the revision reproduced by the test suite (`make test`).
@@ -86,6 +86,7 @@ Two consequences that shape the work plan:
 - Alternative real data sources verified, including ECDC's queryable ArcGIS *hosted* layers and an independent published NUTS3 panel (Farooq & Semenza) for cross-validation.
 - Water-feature datasets identified and their novelty checked (no European study uses seasonal satellite water dynamics as WNV features; the closest work is Californian).
 - Plans written for all three papers; document structure refactored (this file).
+- Repository organised for execution (2026-10-12): data tiers (`raw/` versioned, `interim/`/`processed/` regenerable), `src/wnv/` package with a working vintage parser and passing tests (`make test`), `docs/architecture.md`, and `notes/` indexed by memory as the `west-nile` collection.
 
 **Next, in order:**
 1. Freeze the five scope decisions (`papers/paper-1-data-panel/PLAN.md` §2) into `SCOPE.md`.
