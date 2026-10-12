@@ -89,7 +89,7 @@ Two consequences that shape the work plan:
 - Repository organised for execution (2026-10-12): data tiers (`raw/` versioned, `interim/`/`processed/` regenerable), `src/wnv/` package with a working vintage parser and passing tests (`make test`), `docs/architecture.md`, and `notes/` indexed by memory as the `west-nile` collection.
 
 **Next, in order:**
-1. Freeze the five scope decisions (`papers/paper-1-data-panel/PLAN.md` §2) into `SCOPE.md`.
+1. Sign off `papers/paper-1-data-panel/SCOPE.md` — draft ready as of 2026-10-12 (five decisions; derived from the Paper 1 plan §2).
 2. Create repository, accounts (Copernicus CDS, Earth Engine, Zenodo), and pipeline skeleton.
 3. Submit the ECDC data request (running in the background).
 4. Build the Italy × 2024 vertical slice end-to-end.
@@ -132,6 +132,7 @@ Two consequences that shape the work plan:
 | Understand the repository architecture and data flow | `docs/architecture.md` |
 | Recall settled decisions (indexed by memory) | `notes/05-standing-decisions.md` |
 | See the vision for Paper 1 in detail (scope, sources, water features, phases) | `papers/paper-1-data-panel/PLAN.md` |
+| Sign off (or review) the Paper 1 scope — draft ready | `papers/paper-1-data-panel/SCOPE.md` |
 | See Paper 3's full methods (nowcasting), phases, glossary | `papers/paper-3-nowcasting/PLAN.md` |
 | See the nowcasting clinical evidence and how it maps to the four requirements | `papers/paper-3-nowcasting/SCIENTIFIC-CASE.md` |
 | See what is already published on nowcasting and where the novelty sits | `papers/paper-3-nowcasting/LITERATURE-REVIEW.md` |

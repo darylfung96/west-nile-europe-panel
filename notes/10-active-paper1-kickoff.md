@@ -17,7 +17,7 @@ Current workstream state. Supersedes nothing; update or replace when the phase m
 
 ## Next actions, in order
 
-1. **Freeze scope** — sign off the five decisions (Paper 1 plan §2) into `SCOPE.md`. Blocks everything else.
+1. **Freeze scope** — sign off the five decisions (draft ready at `papers/paper-1-data-panel/SCOPE.md`, 2026-10-12). Blocks everything else.
 2. **Accounts + skeleton** — Copernicus CDS, Earth Engine, Zenodo; `config/sources.yml`.
 3. **Submit the ECDC data request** (one hour; runs in the background; could shortcut the human-case track).
 4. **Build the Italy × 2024 vertical slice** end-to-end — the hard gate before scaling.
