@@ -1,0 +1,1022 @@
+{
+  "2016-W41.WNF.WEEKLY": {
+    "id": 333,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 146743,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 146741,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 146739,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 146740,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 146738,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 146742,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2016-W42.WNF.WEEKLY": {
+    "id": 339,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 146886,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 146884,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 146882,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 146883,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 146881,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 146885,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2016-W43.WNF.WEEKLY": {
+    "id": 342,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 146947,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 146945,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 146943,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 146944,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 146942,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 146946,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2016-W44.WNF.WEEKLY": {
+    "id": 351,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 158704,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 158702,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 158700,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 158701,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 158699,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 158703,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2016-W45.WNF.WEEKLY": {
+    "id": 358,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 159083,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 159081,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 159079,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 159080,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 159078,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 159082,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2016-W46.WNF.WEEKLY": {
+    "id": 365,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 159544,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 159542,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 159540,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 159541,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 159539,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 159543,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2016-W47.WNF.WEEKLY": {
+    "id": 371,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 159714,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 159712,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 159710,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 159711,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 159709,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 159713,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2016-W48.WNF.WEEKLY": {
+    "id": 376,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 159847,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 159845,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 159843,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 159844,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 159842,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 159846,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2016-W49.WNF.WEEKLY": {
+    "id": 381,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 159942,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 159940,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 159938,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 159939,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 159937,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 159941,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W23.WNF.WEEKLY": {
+    "id": 480,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 175489,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 175487,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 175485,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 175486,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 175484,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 175488,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W24.WNF.WEEKLY": {
+    "id": 482,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 175509,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 175507,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 175505,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 175506,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 175504,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 175508,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W25.WNF.WEEKLY": {
+    "id": 485,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 175710,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 175708,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 175706,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 175707,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 175705,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 175709,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W26.WNF.WEEKLY": {
+    "id": 490,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 187785,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 187783,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 187781,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 187782,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 187780,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 187784,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W27.WNF.WEEKLY": {
+    "id": 495,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 187971,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 187969,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 187967,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 187968,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 187966,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 187970,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W28.WNF.WEEKLY": {
+    "id": 498,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188054,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188052,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188050,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188051,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188049,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188053,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W29.WNF.WEEKLY": {
+    "id": 502,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188133,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188131,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188129,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188130,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188128,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188132,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W30.WNF.WEEKLY": {
+    "id": 505,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188229,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188227,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188225,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188226,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188224,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188228,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W32.WNF.WEEKLY": {
+    "id": 508,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188259,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 188260,
+          "label": "Equidae cases ",
+          "unit": "N"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188257,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188255,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188256,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188254,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188258,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W33.WNF.WEEKLY": {
+    "id": 515,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188474,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 188475,
+          "label": "Equidae cases ",
+          "unit": "N"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188472,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188470,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188471,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188469,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188473,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W34.WNF.WEEKLY": {
+    "id": 517,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188526,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188524,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188522,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188523,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188521,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188525,
+          "label": "Population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 188527,
+          "label": "Equidae cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W35.WNF.WEEKLY": {
+    "id": 522,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188603,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 188602,
+          "label": "Equidae cases ",
+          "unit": "N"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188600,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188598,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188599,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188597,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188601,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W36.WNF.WEEKLY": {
+    "id": 525,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188635,
+          "label": "Affected current and past seasons",
+          "unit": "-"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 188634,
+          "label": "Equidae cases ",
+          "unit": "N"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188632,
+          "label": "Confirmed cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188630,
+          "label": "Cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188631,
+          "label": "Cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188629,
+          "label": "First case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188633,
+          "label": "Population",
+          "unit": "N"
+        }
+      ]
+    }
+  }
+}

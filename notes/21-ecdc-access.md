@@ -16,7 +16,8 @@ request. The Atlas web application calls exactly these endpoints.
 | `GetIndicatorMeasuresForHealthTopicDatasetAndPopulation?datasetId=138&healthtopicId=60&measurePopulation=Current season` | the measures (see below) |
 | `GetMeasuresResultsExportFile?healthTopicId=60&datasetId=138&measurePopulation=…&measureIds=…&measureTypes=I,Q&geoCodes=…&geoLevel=1&timeUnit=W&downloadTokenId=…` | **CSV export** |
 
-**Measures available for WNV:** `ALL.CONFIRMED.CUMULATIVE.COUNT`,
+**Measures available for WNV (2020-era datasets; the 2016–2017 snapshots use
+different labels — see the vintage archive below):** `ALL.CONFIRMED.CUMULATIVE.COUNT`,
 `ALL.COUNT`, `ALL.CUMULATIVE.COUNT`, `ALL.FIRSTCASEREPORTED`, `ALL.POPULATION`,
 and — importantly — `BIRDS.CUMULATIVE.COUNT` and `EQUIDAE.CUMULATIVE.COUNT`
 (the animal/One-Health data).
@@ -34,10 +35,25 @@ transient 503s during rapid probing; the extractor must pace requests.
 
 ## The official vintage archive
 
-`GetDatasets` lists ~159 WNV datasets: one **per week for 2015–2020**
-(`2018-W46.WNF.WEEKLY`, Id 766, …) plus `CURRENT.WNF.WEEKLY`.
-These are ECDC's own stored weekly snapshots — the revision history, with better
-provenance than web-archive captures. **Coverage gap: no 2011–2014 datasets.**
+`GetDatasets` advertises 159 WNV datasets, but only **117 carry data**: the
+`<year>-W<week>.WNF.WEEKLY` family (**2016-W41 → 2020-W49**) plus
+`CURRENT.WNF.WEEKLY` (Id 138). Each dated dataset is the picture **as of that
+week** and carries the season's series back to its first reported week, so
+consecutive snapshots measure the revision process — the official counterpart of
+the weekly-app vintages. `CURRENT` is stale: it still holds the 2020 season.
+
+**The other 42 are empty shells** — the 2015–2016 `*.WNF` family (2015-W26 →
+2016-W40) and one yearly dataset: no measures, header-only export. Nothing to
+extract, and **no 2011–2014 datasets exist**.
+
+The schema changes with the era, so measures and populations are read per
+dataset rather than assumed: the 2016 snapshots publish "Affected current and
+past seasons" under `All seasons` and "Cases current season" / "Confirmed cases
+current season" / "First case reported" under `Current season`, while the 2020
+snapshots use the `ALL.*` codes listed above. Extractor:
+[`../scripts/extract_atlas.py`](../scripts/extract_atlas.py); raw CSVs, the
+per-dataset measure catalogue and the retrieval manifest live in
+`data/raw/ecdc_atlas/`.
 
 ## The current era: weekly and monthly report apps
 

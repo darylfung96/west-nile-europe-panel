@@ -1,0 +1,8 @@
+﻿"HealthTopic","Population","Indicator","Unit","Time","RegionCode","RegionName","NumValue","TxtValue"
+"West Nile virus infection","Current season","Cases current season","N","2017-W27","ILG11611","Haifa",1.000000000,""
+"West Nile virus infection","Current season","Cases current season","N","2017-W28","ILG11611","Haifa",1.000000000,""
+"West Nile virus infection","Current season","Cases current time period","N","2017-W27","ILG11611","Haifa",1.000000000,""
+"West Nile virus infection","Current season","Confirmed cases current season","N","2017-W27","ILG11611","Haifa",0.000000000,""
+"West Nile virus infection","Current season","Confirmed cases current season","N","2017-W28","ILG11611","Haifa",0.000000000,""
+"West Nile virus infection","Current season","First case reported (day/month)","-","2017-W27","ILG11611","Haifa",1.000000000,"03/07"
+"West Nile virus infection","Current season","First case reported (day/month)","-","2017-W28","ILG11611","Haifa",1.000000000,"03/07"

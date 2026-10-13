@@ -15,7 +15,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-panel = ["pandas>=2.2", "pyarrow", "geopandas>=1.0", "rioxarray", "xarray", "cdsapi", "earthengine-api", "requests", "certifi"]
+panel = ["pandas>=2.2", "pyarrow", "geopandas>=1.0", "rioxarray", "xarray", "cdsapi", "earthengine-api", "requests", "certifi", "h5netcdf", "h5py"]
 models = ["scikit-learn>=1.5", "xgboost", "epinowcast"]
 dev = ["pytest>=8", "ruff"]
 

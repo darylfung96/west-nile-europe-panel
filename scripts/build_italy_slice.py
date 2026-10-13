@@ -365,6 +365,20 @@ def main() -> int:
     outcome, meta = load_outcome(args.year, args.country)
     print(f"  {len(outcome)} affected regions in the final vintage {meta['last_vintage']}")
 
+    climate_path = INTERIM / f"italy_{args.year}_climate_season.csv"
+    climate_meta: dict = {}
+    climate: dict[str, dict] = {}
+    if climate_path.exists():
+        with climate_path.open() as handle:
+            climate = {row["region"]: row for row in csv.DictReader(handle)}
+        meta_path = climate_path.with_suffix(".meta.json")
+        if meta_path.exists():
+            climate_meta = json.loads(meta_path.read_text())
+        print(f"  climate: {len(climate)} regions from {climate_path.name} "
+              f"({climate_meta.get('source', 'source unrecorded')})")
+    else:
+        print("  climate: not built yet — run `make climate`")
+
     print("5/5 join + coverage report")
     fields = [
         "code",
@@ -379,9 +393,21 @@ def main() -> int:
         "summer_wet_months",
         "summer_water_std",
         "summer_water_km2",
+        "spring_t2m_mean",
+        "spring_precip_sum",
+        "jjas_t2m_mean",
+        "jjas_t2m_max",
+        "jjas_precip_sum",
         "affected",
         "first_reported",
         "region_name_ecdc",
+    ]
+    climate_fields = [
+        "spring_t2m_mean",
+        "spring_precip_sum",
+        "jjas_t2m_mean",
+        "jjas_t2m_max",
+        "jjas_precip_sum",
     ]
     rows = []
     for region in regions:
@@ -409,6 +435,7 @@ def main() -> int:
                 "summer_wet_months": rnd(record.get("summer_wet_months")),
                 "summer_water_std": rnd(record.get("summer_water_std"), 4),
                 "summer_water_km2": rnd(water_km2),
+                **{field: climate.get(code, {}).get(field, "") for field in climate_fields},
                 "affected": outcome.get(code, {}).get("affected", 0),
                 "first_reported": outcome.get(code, {}).get("first_reported", ""),
                 "region_name_ecdc": outcome.get(code, {}).get("region_name_ecdc", ""),
@@ -438,6 +465,7 @@ the Earth Engine layer.
 | Boundaries | GISCO NUTS 2021, 1:1M, level 3 (areas computed geodesically — GISCO leaves `AREA_KM2` empty for Italy) | `{GISCO_PATH.name}`, sha256 `{sha_digest(GISCO_PATH)[:16]}…` |
 | Population | Eurostat `demo_r_pjanaggr3`, 1 Jan {args.year} | sha256 `{sha_digest(EUROSTAT_PATH)[:16]}…` |
 | Water | JRC Global Surface Water `GSW1_4` via Earth Engine | annual bands + Jul–Sep {WATER_WINDOW[0]}–{WATER_WINDOW[1]} climatology, scale {args.water_scale} m |
+| Climate | {climate_meta.get("dataset", "not built")} | spring (Apr–May) and summer (Jun–Sep) summaries, {len(climate)} regions |
 | Outcome | ECDC weekly report vintages ({meta['vintages']} captures, final {meta['last_vintage']}) | `data/interim/vintages_long.csv` |
 
 ## Joins
@@ -447,6 +475,7 @@ the Earth Engine layer.
 | NUTS3 regions in the boundary file | **{len(regions)}** |
 | … with a population figure | **{len(regions) - len(missing_pop)}** |
 | … with water statistics | **{with_water}** |
+| … with climate statistics | **{len(climate)}** |
 | … reported affected in {args.year} | **{affected}** ({affected / len(regions):.0%} of regions) |
 | ECDC codes with no matching boundary | **{len(unmatched)}** |
 | Boundary regions with no population row | **{len(missing_pop)}** |
@@ -464,6 +493,10 @@ the Earth Engine layer.
   check on Italian regions showed regional means agreeing to within a few per cent.
 - **Water in cities is invisible.** These bands see open surface water only —
   not containers, drains or sewers, which matter for urban *Culex* breeding.
+- **Climate is a season summary so far.** Spring and Jun–Sep aggregates are
+  joined; the region × ISO-week climate table needs the Copernicus download,
+  which CDS queues for a long time (it runs as a background job and the layer
+  rebuilds from it via `--source cds` when it lands).
 - **Outcome is binary for {args.year}.** Counts are only available from the 2025 season
   onward, so {args.year} supports "≥1 human case" but not count models.
 

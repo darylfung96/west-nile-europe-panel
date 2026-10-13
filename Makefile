@@ -1,4 +1,4 @@
-.PHONY: help env test extract capture capture-archive clean
+.PHONY: help env test extract capture capture-archive atlas climate slice clean
 
 # All runs go through the uv-managed environment (house toolchain rule).
 PY := .venv/bin/python
@@ -9,6 +9,9 @@ help:
 	@echo "make capture         - capture this week live report + rebuild the vintage table"
 	@echo "make capture-archive - recover archived weekly reports from the Internet Archive"
 	@echo "make extract         - parse archived vintages into data/interim/vintages_long.csv"
+	@echo "make atlas           - extract the official 2016-2020 Atlas snapshots"
+	@echo "make climate         - fetch ERA5-Land and build the Italy climate layer"
+	@echo "make slice           - build the Italy x 2024 slice (joins every source)"
 	@echo "make clean           - remove generated interim outputs"
 
 env:
@@ -27,6 +30,16 @@ capture-archive:
 
 extract:
 	$(PY) scripts/extract_vintages.py --input data/raw/ecdc_weekly --output data/interim/vintages_long.csv
+
+atlas:
+	$(PY) scripts/extract_atlas.py
+
+climate:
+	$(PY) scripts/fetch_era5_land.py --year 2024
+	$(PY) scripts/build_italy_climate.py --year 2024
+
+slice:
+	$(PY) scripts/build_italy_slice.py
 
 clean:
 	rm -f data/interim/vintages_long.csv

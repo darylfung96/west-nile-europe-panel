@@ -108,3 +108,17 @@ per-deliverable status column and per-paper link rows removed in favour of
 pointers to MASTER-PLAN §6 and the wiki index; AGENTS.md no longer carries a test
 count; docs/architecture.md now separates what runs today (Italy slice) from what
 is planned. One fact, one home holds again.
+
+## [2026-10-13] discovery | Climate layer joins the slice; Atlas schema mapped
+ERA5-Land is now in the gate: the Italy slice carries spring (Apr–May) and summer
+(Jun–Sep) temperature and rainfall per NUTS3, 107/107 regions, from Earth Engine's
+daily aggregates of the same product while the Copernicus download clears its
+queue. The signal is rainfall, not heat — affected regions had 293 vs 167 mm of
+spring rain (summer 421 vs 275), temperature differs by nothing. First look only.
+
+The Atlas REST API was mapped properly and two earlier notes corrected: only 117
+of the 159 advertised WNV datasets carry data (weekly snapshots 2016-W41 →
+2020-W49 plus a stale CURRENT holding 2020), each dated one being the picture as
+of that week with the season's series behind it — the official revision archive.
+The 2015–2016 era family and the yearly dataset are empty shells. The schema
+changes by era, so the extractor reads measures and populations per dataset.
