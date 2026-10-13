@@ -48,7 +48,7 @@ two minutes when refreshed, the climate summary 20 s). Regenerable with
 | NUTS3 regions | 107 |
 | … with population | 107 |
 | … with water statistics | 107 |
-| … with land cover | 107 (CORINE 2018 + SRTM) |
+| … with land cover | 107 (CORINE 2018 + SRTM) |
 | … with climate statistics | 107 (season summaries; the region × week table waits on the CDS download) |
 | … affected in 2024 | 38 (36 %) |
 | ECDC codes unmatched to a boundary | **0** |
