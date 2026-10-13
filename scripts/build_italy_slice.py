@@ -73,7 +73,7 @@ WATER_FIELDS = [
     "gsw_recurrence",
     "summer_wet_fraction",
     "summer_wet_months",
-    "summer_water_years",
+    "summer_water_std",
 ]
 
 COUNTRY_NAMES = {"IT": "Italy"}
@@ -256,7 +256,13 @@ def compute_water(regions: list[dict], scale: int, chunk: int) -> dict[str, dict
         ee.ImageCollection("JRC/GSW1_4/MonthlyHistory")
         .filterDate(f"{first}-01-01", f"{last + 1}-01-01")
         .filter(ee.Filter.calendarRange(7, 9, "month"))
-        .map(lambda image: image.select("water").eq(2).rename("wet"))
+        .map(
+            lambda image: image.select("water")
+            .eq(2)
+            .rename("wet")
+            # eq() drops system:time_start, which the per-year split below needs
+            .copyProperties(image, ["system:time_start"])
+        )
     )
     n_months = summer_months.size().getInfo()
     expected = (last - first + 1) * 3
@@ -266,10 +272,21 @@ def compute_water(regions: list[dict], scale: int, chunk: int) -> dict[str, dict
         summer_months.filterDate(f"{y}-01-01", f"{y + 1}-01-01").max()
         for y in range(first, last + 1)
     ]
+    years_present = [
+        summer_months.filterDate(f"{y}-01-01", f"{y + 1}-01-01").size().getInfo()
+        for y in range(first, last + 1)
+    ]
+    if any(count == 0 for count in years_present):
+        raise SystemExit(f"summer window incomplete, months per year: {years_present}")
     seasonal = (
         summer_months.mean().rename("summer_wet_fraction")
+        # within-summer persistence: how many of the 21 summer months held water
         .addBands(summer_months.sum().rename("summer_wet_months"))
-        .addBands(ee.ImageCollection(per_year).mean().rename("summer_water_years"))
+        # between-year variability: permanent water barely moves, temporary water
+        # swings with the rain -- the axis a climatology normally hides
+        .addBands(
+            ee.ImageCollection(per_year).reduce(ee.Reducer.stdDev()).rename("summer_water_std")
+        )
     )
     seasonal_stats = zonal_mean(seasonal, regions, scale, chunk)
     print(f"  summer window: Jul-Sep {first}-{last} ({n_months} months), scale {scale} m")
@@ -284,7 +301,7 @@ def compute_water(regions: list[dict], scale: int, chunk: int) -> dict[str, dict
             "gsw_recurrence": a.get("recurrence"),
             "summer_wet_fraction": s.get("summer_wet_fraction"),
             "summer_wet_months": s.get("summer_wet_months"),
-            "summer_water_years": s.get("summer_water_years"),
+            "summer_water_std": s.get("summer_water_std"),
         }
     return out
 
@@ -294,7 +311,8 @@ def read_water_cache() -> dict[str, dict] | None:
         return None
     with WATER_CACHE.open() as fh:
         rows = list(csv.DictReader(fh))
-    if not rows or any(row["summer_wet_fraction"] == "" for row in rows):
+    wanted = [field for field in WATER_FIELDS if field != "code"]
+    if not rows or any(not row.get(field) for row in rows for field in wanted):
         return None
     return {row["code"]: row for row in rows}
 
@@ -359,7 +377,7 @@ def main() -> int:
         "gsw_recurrence",
         "summer_wet_fraction",
         "summer_wet_months",
-        "summer_water_years",
+        "summer_water_std",
         "summer_water_km2",
         "affected",
         "first_reported",
@@ -389,7 +407,7 @@ def main() -> int:
                 "gsw_recurrence": rnd(record.get("gsw_recurrence")),
                 "summer_wet_fraction": rnd(record.get("summer_wet_fraction"), 4),
                 "summer_wet_months": rnd(record.get("summer_wet_months")),
-                "summer_water_years": rnd(record.get("summer_water_years"), 2),
+                "summer_water_std": rnd(record.get("summer_water_std"), 4),
                 "summer_water_km2": rnd(water_km2),
                 "affected": outcome.get(code, {}).get("affected", 0),
                 "first_reported": outcome.get(code, {}).get("first_reported", ""),

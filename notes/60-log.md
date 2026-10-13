@@ -82,3 +82,14 @@ water layer recovers the known water bodies (Garda → Brescia 239 km², Po delt
 Ferrara 147 km²), 2,717 km² of summer water nationally. Two constraints surfaced:
 the 2024 vintages carry no counts (binary outcome only) and JRC GSW ends December
 2021 (summer water is a 2015–2021 climatology). Method: `notes/42-methods-panel.md`.
+
+## [2026-10-13] discovery | Inter-annual water variability separates affected regions
+Two EE bugs fixed in the slice builder (per-year time filtering lost
+`system:time_start` after `eq()`; unsupported `bestEffort`/`maxPixels` args), and
+the redundant persistence band was replaced by `summer_water_std`, the
+between-year variability of summer water. That feature does work: the 38 affected
+Italian regions have twice the inter-annual water variability of the 69
+unaffected (median 0.0008 vs 0.0004), and the most unstable water sits in the
+irrigated, riverine north (Gorizia, Venezia, Rovigo, Pavia — the rice paddies).
+Consistent with the clinician's temporary-water hypothesis. One country-season is
+not evidence; it sets the hypothesis for the multi-country analysis.
