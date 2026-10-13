@@ -30,6 +30,7 @@ import argparse
 import gzip
 import json
 import re
+import ssl
 import sys
 import time
 import urllib.error
@@ -50,10 +51,25 @@ USER_AGENT = "Mozilla/5.0 (compatible; wnv-europe research archiver; +local)"
 REQUEST_DELAY_SECONDS = 2.0
 
 
+def _ssl_context() -> ssl.SSLContext:
+    """TLS context, preferring certifi's CA bundle over the system one.
+
+    macOS ships OpenSSL a certificate bundle at /private/etc/ssl/cert.pem that
+    lags behind: in October 2026 ECDC moved to a GlobalSign intermediate issued
+    in 2025, and urllib then failed with "self-signed certificate in certificate
+    chain" while curl (which uses the system keychain) kept working.
+    """
+    try:
+        import certifi
+    except ImportError:
+        return ssl.create_default_context()
+    return ssl.create_default_context(cafile=certifi.where())
+
+
 def _fetch(url: str, timeout: int = 120) -> bytes:
     """Fetch a URL and transparently decompress gzip payloads."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with urllib.request.urlopen(request, timeout=timeout, context=_ssl_context()) as response:
         payload = response.read()
     if payload[:2] == b"\x1f\x8b":  # gzip magic number
         payload = gzip.decompress(payload)

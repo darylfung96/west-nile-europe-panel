@@ -1,7 +1,7 @@
 # 22 — Environment sources (climate, water, land, population)
 
 These are the predictor families for Paper 1's panel. Access details verified
-2026-10-12; novelty position checked 2026-10-09.
+2026-10-12 and 2026-10-13; novelty position checked 2026-10-09.
 
 ## Climate — ERA5-Land (Copernicus CDS)
 

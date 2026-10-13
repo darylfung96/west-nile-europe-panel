@@ -67,7 +67,7 @@ missing cross-references, and gaps worth a web search. Log the pass.
 
 ## Code and data rules
 
-- `make test` (5/5 expected) before committing; `make extract` regenerates the
+- `make test` must pass before committing; `make extract` regenerates the
   interim vintage table.
 - `data/raw/` is immutable and versioned; `data/interim/` and `data/processed/`
   are regenerable and not versioned.

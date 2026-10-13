@@ -93,3 +93,18 @@ unaffected (median 0.0008 vs 0.0004), and the most unstable water sits in the
 irrigated, riverine north (Gorizia, Venezia, Rovigo, Pavia — the rice paddies).
 Consistent with the clinician's temporary-water hypothesis. One country-season is
 not evidence; it sets the hypothesis for the multi-country analysis.
+
+## [2026-10-13] housekeeping | Archive brought current; documentation de-duplicated
+Live capture plus the Wayback backfill (which found no further weeks) bring the
+archive to 31 captures / 25 distinct snapshots, current to today. Two properties
+recorded: the report app is frozen outside the season (off-season captures repeat
+the last table byte for byte, so they carry no information) and the live fetch
+needed a certifi CA bundle because macOS's OpenSSL bundle predates ECDC's 2025
+intermediate. Decision: capture runs on demand, not on a schedule.
+
+Lint pass over the docs: archive inventory now lives only in `data/README.md`
+(10-active, MASTER-PLAN §6 and README had each restated it); the README's
+per-deliverable status column and per-paper link rows removed in favour of
+pointers to MASTER-PLAN §6 and the wiki index; AGENTS.md no longer carries a test
+count; docs/architecture.md now separates what runs today (Italy slice) from what
+is planned. One fact, one home holds again.

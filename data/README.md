@@ -25,19 +25,26 @@ vintages measures how much the official picture is revised upward after the
 fact — the core evidence for Paper 3 (nowcasting), and the source of the
 "as reported at the time" labels used by Paper 2 (transferability).
 
-**Coverage** (as of 13 October 2026): **30 vintages spanning three seasons**, all
-parsed by `make extract`:
+**Coverage** (as of 13 October 2026): **31 captures across three seasons**
+(9 in 2024, 10 in 2025, 12 in 2026), all parsed by
+`make extract`. They hold **25 distinct snapshots**: the report app is frozen
+outside the transmission season, so off-season captures repeat the last table byte
+for byte (`2025-12-23` = `2026-01-23` = `2026-03-03` = `2026-03-11`, and
+`2024-12-25` = `2024-12-30`, `2025-10-04` = `2025-10-06`, `2026-10-12` =
+`2026-10-13`). Only in-season captures carry new information.
 
-| Season | Vintages | Affected regions, first → last capture |
+| Season | Captures | Affected regions, first → last in-season capture |
 |---|---|---|
 | 2024 | 9 (25 Jul – 30 Dec) | 7 → 211 |
-| 2025 | 11 (5 Jul – 23 Dec) | 0 → 157 |
-| 2026 | 10 (23 Jan – 12 Oct) | 1 → 208 (season ongoing) |
+| 2025 | 10 (13 Jan – 23 Dec) | 0 → 157 |
+| 2026 | 12 (23 Jan – 13 Oct) | 1 → 208 (season ongoing) |
 
-Each file is named by the report's as-of date (live captures use the capture
-date, which is a close proxy). The 7 August 2025 capture arrived
-gzip-compressed from the archive and is stored decompressed; the rest are stored
-as retrieved.
+`vintages_long.csv` therefore holds 30 dated tables and 3,310 rows — the
+`2025-07-05` capture is the season's opening week shown as an empty table, so it
+parses to zero rows rather than an error. Each file is named by the report's
+as-of date (live captures use the capture date, a close proxy). The 7 August 2025
+capture arrived gzip-compressed from the archive and is stored decompressed; the
+rest are stored as retrieved.
 
 **Provenance.** The `.html` files are captures of ECDC's public weekly report
 application (`wnv-weekly.ecdc.europa.eu`) — live fetches for the current season,
@@ -69,14 +76,17 @@ Two routes, both open — no data request is needed.
 `scripts/harvest_ecdc_vintages.py`:
 
 ```bash
-python3 scripts/harvest_ecdc_vintages.py --mode live     # this week's snapshot
-python3 scripts/harvest_ecdc_vintages.py --mode wayback  # recover past captures
-make capture                                             # live capture + rebuild the table
+.venv/bin/python scripts/harvest_ecdc_vintages.py --mode live   # today's snapshot
+.venv/bin/python scripts/harvest_ecdc_vintages.py --mode wayback # backfill the gaps
+make capture                                                     # live capture + rebuild the table
 ```
 
-Run the live capture **every week of the transmission season** — unarchived weeks
-are lost permanently. The script never overwrites an existing vintage, skips
-captures already on disk, and paces its archive requests.
+Capture is **on demand, not scheduled** (decision 2026-10-13): run the live
+capture and then the Wayback backfill whenever the archive is to be brought up to
+date. The script never overwrites an existing vintage, skips captures already on
+disk, and paces its archive requests. The live fetch needs a current CA bundle —
+macOS's own OpenSSL bundle lags ECDC's 2025 intermediate, so the script prefers
+`certifi` ([`../notes/21-ecdc-access.md`](../notes/21-ecdc-access.md)).
 
 **ECDC Atlas REST API (2015–2020 official).** NUTS3 × week human cases plus bird
 and equid outbreak counts (`atlas.ecdc.europa.eu/public/AtlasService/rest`).
@@ -87,6 +97,17 @@ The parser (`src/wnv/vintages.py`) is layout-agnostic: it names columns from
 their contents, so all three page layouts seen since 2024 map to one schema, and
 an early-season week with no affected regions parses as an empty vintage rather
 than an error.
+
+## Other raw inputs
+
+| Directory | Contents | Provenance |
+|---|---|---|
+| `raw/gisco/` | NUTS 2021 level-3 boundaries, 1:1M (27 MB — kept out of git, re-downloadable) | `MANIFEST.md` (URL + sha256) |
+| `raw/eurostat/` | Population on 1 January by NUTS3 (`demo_r_pjanaggr3`, JSON-stat) | `MANIFEST.md` |
+| `raw/ecdc_atlas/` | *planned*: the 2015–2020 official weekly counts | — |
+
+The first two were added by `scripts/build_italy_slice.py` for the Italy × 2024
+slice ([`../notes/42-methods-panel.md`](../notes/42-methods-panel.md)).
 
 ## Rules for this directory
 

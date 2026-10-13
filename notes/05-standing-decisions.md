@@ -44,6 +44,10 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
 - Provenance (source URL + retrieval date) is mandatory for every raw file.
 - ECDC aggregate data is open (Atlas REST API) — the programme depends on no
   data request. Mechanics: [21-ecdc-access](21-ecdc-access.md).
+- **Capture cadence (2026-10-13):** the weekly report archive is captured **on
+  demand, not on a schedule**. Off-season captures repeat a frozen table, so only
+  in-season weekly captures carry new information; the Wayback backfill recovers
+  any week the Internet Archive holds. Inventory: `data/README.md`.
 
 ## Novelty policy
 

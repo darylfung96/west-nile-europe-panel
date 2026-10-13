@@ -6,11 +6,13 @@
 
 ## The three deliverables, in the order we build them
 
-| # | Deliverable | The question it answers | Output | Status |
-|---|---|---|---|---|
-| 1 | **The dataset** (Paper 1) | Can we build one trustworthy Europe-wide WNV panel? | NUTS3 × week, 2015–2025 (2011–2014 only where verifiable): human cases, climate, water/wetland, land cover, population. CC-BY, Zenodo DOI | Contract drafted in `papers/paper-1-data-panel/SCOPE.md`, awaiting sign-off |
-| 2 | **The forecasting paper** (Paper 2) — *the programme email calls this "the first paper"* | Can we predict which regions report cases next season, and keep it reliable in places the model never saw? | Transferable seasonal risk model, calibrated uncertainty, surveillance-budget value | Real-data work can start now on the public panel |
-| 3 | **The delay-aware follow-on** (Paper 3) | How many cases already exist but are not yet reported? | One- to four-week corrected estimates; prospective validation in the 2027 season | Plans complete; data collection running |
+| # | Deliverable | The question it answers | Output |
+|---|---|---|---|
+| 1 | **The dataset** (Paper 1) | Can we build one trustworthy Europe-wide WNV panel? | NUTS3 × week, 2015–2025 (2011–2014 only where verifiable): human cases, climate, water/wetland, land cover, population. CC-BY, Zenodo DOI |
+| 2 | **The forecasting paper** (Paper 2) — *the programme email calls this "the first paper"* | Can we predict which regions report cases next season, and keep it reliable in places the model never saw? | Transferable seasonal risk model, calibrated uncertainty, surveillance-budget value |
+| 3 | **The delay-aware follow-on** (Paper 3) | How many cases already exist but are not yet reported? | One- to four-week corrected estimates; prospective validation in the 2027 season |
+
+Current stage of each deliverable: [`MASTER-PLAN.md`](MASTER-PLAN.md) §6. Live task list: [`notes/10-active.md`](notes/10-active.md).
 
 **Why the numbers look confusing, once and for all:** in this repository Paper 1 is the *dataset*, so the forecasting paper that the email calls "first" is Paper 2 here, and the delay work is Paper 3. Whether the dataset becomes its own publication (a data descriptor) or a supporting artifact of the forecasting paper is an open decision — the build is the same either way.
 
@@ -20,11 +22,9 @@
 
 | You want… | Read |
 |---|---|
-| Your next actions, and the live state | **`notes/10-active.md`** ← the single canonical list |
+| The wiki — every page, one line each | **`notes/00-index.md`** |
+| Your next actions, and the live state | `notes/10-active.md` ← the single canonical list |
 | The plan behind everything (timeline, risks, decisions, doc map) | `MASTER-PLAN.md` |
-| The dataset contract | `papers/paper-1-data-panel/SCOPE.md` (plan: `PLAN.md` beside it) |
-| The forecasting paper | `papers/paper-2-transferability/PLAN.md` |
-| The delay-aware follow-on | `papers/paper-3-nowcasting/PLAN.md` |
 | Settled decisions, with dates | `notes/05-standing-decisions.md` |
 | Code and data layout, data flow | `docs/architecture.md`, `data/README.md` |
 | How this wiki is maintained | `AGENTS.md` |

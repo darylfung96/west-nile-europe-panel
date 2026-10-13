@@ -49,7 +49,14 @@ provenance than web-archive captures. **Coverage gap: no 2011–2014 datasets.**
   country, region, place code and newly affected (no numbers), the 2025 captures
   add probable and confirmed cases, and 2026 adds a total.
 - `wnv-monthly.ecdc.europa.eu` — monthly, with animal-outbreak context.
-- Both must be **captured weekly during the season**; unharvested weeks are lost.
+- **Capture mechanics** (verified 2026-10-13): the page is served through a
+  GlobalSign intermediate issued in 2025, so `urllib` with macOS's own bundle
+  (`/private/etc/ssl/cert.pem`) fails — "self-signed certificate in certificate
+  chain" — while `curl` succeeds; the harvester therefore prefers `certifi`.
+  Outside the transmission season the app is **frozen**: captures between
+  December and March repeat the previous season's last table byte for byte, so
+  only in-season captures add information. Capture is on demand, not scheduled
+  (`data/README.md`).
 
 ## Secondary routes
 

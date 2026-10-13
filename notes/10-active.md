@@ -9,12 +9,14 @@ Current workstream state. **This is the single canonical list of next actions**;
   `scripts/`, `tests/`, `docs/architecture.md`, memory collection `west-nile`.
 - **Working code**: `src/wnv/vintages.py` parses the archived ECDC weekly
   snapshots; `make test` passes 8/8 (including the revision reproduction);
-  `make extract` writes `data/interim/vintages_long.csv` (30 vintages, 3,102 rows).
-- **Weekly capture built, archive pulled** (2026-10-13):
-  `scripts/harvest_ecdc_vintages.py` captures the live report and recovers
-  archived ones; **30 vintages** now cover the 2024, 2025 and 2026 seasons in
-  `data/raw/ecdc_weekly/`, all parsed by `make extract`. The parser handles every
-  page layout seen since 2024 — including empty early-season weeks.
+  `make extract` rebuilds `data/interim/vintages_long.csv`.
+- **Archive current to 13 October 2026** (2026-10-13): `scripts/harvest_ecdc_vintages.py`
+  holds the live capture and the Wayback backfill (which found no further weeks);
+  the parser handles every page layout since 2024, including empty early-season
+  weeks. Capture is **on demand, not scheduled** (decision 2026-10-13) — off-season
+  captures repeat a frozen table, so only in-season weeks add information. The live
+  fetch needed a `certifi` CA bundle: macOS's bundle predates ECDC's 2025
+  intermediate ([21-ecdc-access](21-ecdc-access.md)). Inventory: `data/README.md`.
 - **Plans**: complete for all three papers; numbering settled 2026-10-09
   (Paper 1 panel, Paper 2 transferability, Paper 3 nowcasting).
 - **Real data secured without a request** (2026-10-12): the ECDC Atlas REST API
@@ -38,7 +40,7 @@ Current workstream state. **This is the single canonical list of next actions**;
 1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
 3. **Add the climate layer to the slice** — ERA5-Land weekly temperature and precipitation per NUTS3, the last source outside the gate ([42-methods-panel](42-methods-panel.md)); then repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
-4. **Schedule the weekly live capture** (`make capture`; the 2026 season is still running) and **build the Atlas API extractor** (2015–2020 human + animal) — the capture is the only time-critical piece.
+4. **Build the Atlas API extractor** (2015–2020 official human + animal counts) — the last acquisition piece before the European build. The archive itself is current to 13 October and capture runs on demand (decision 2026-10-13, above).
 5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
 6. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
 

@@ -90,7 +90,7 @@ Papers 2 and 3 have frozen plans and their data lined up, but no results yet.
 |---|---|
 | 1 — Data panel | **Build and validation.** Scope approved by the programme lead; every source accessible; the first end-to-end slice is built and passes. Remaining: the climate layer, then all countries. |
 | 2 — Transferability | **Ready to start.** Plans frozen, the public panel is in hand; work begins on that panel while Paper 1's own panel is finished. |
-| 3 — Nowcasting | **Capture running, analysis not started.** Its irreplaceable input — the weekly report archive — is being collected (30 vintages covering 2024–2026). |
+| 3 — Nowcasting | **Collection current, analysis not started.** Its irreplaceable input — the weekly report archive — is up to date as of 13 October 2026 ([`data/README.md`](data/README.md)); no results yet. |
 
 **Done:**
 - Every data route verified without a data request: the ECDC Atlas REST API
@@ -110,9 +110,9 @@ Papers 2 and 3 have frozen plans and their data lined up, but no results yet.
   recorded as a hypothesis, not a finding.
 
 **Next:** the climate layer joins the slice, then a second country — where
-non-Italian region codes are actually tested — then the European build. The
-weekly capture must keep running meanwhile: unharvested weeks are lost forever.
-The live task list is [`notes/10-active.md`](notes/10-active.md).
+non-Italian region codes are actually tested — then the European build. Capture is
+on demand, not scheduled (decision 2026-10-13). The live task list is
+[`notes/10-active.md`](notes/10-active.md).
 
 ---
 
