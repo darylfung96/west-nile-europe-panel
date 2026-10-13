@@ -45,3 +45,11 @@ prototype copy at `docs/prototype/WNV_codes/` reduced to a pointer.
 Each project keeps an agent-maintained wiki under `notes/`, indexed by a qmd
 collection (`west-nile`), with the schema in the project `AGENTS.md`. The wiki
 layer was built out on this date (index, entities, concepts, sources, log).
+
+## [2026-10-12] decision | Paper 1 scope approved by the programme lead
+`papers/paper-1-data-panel/SCOPE.md` approved by the programme lead on
+2026-10-12. The five decisions (geography, time, spatial unit, v1 layers,
+licence/outputs) plus the modelling target (≥1 locally acquired case) and the
+forecast-date safety rule are now frozen. The supervisor's counter-signature
+remains pending and does not block the build. Any in-scope additions go to the
+v2 wishlist rather than into v1.

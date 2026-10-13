@@ -18,13 +18,13 @@ Current workstream state. **This is the single canonical list of next actions**;
   exports NUTS3 × week CSV (human cases + bird/equid counts, 2015–2020); the
   weekly app covers 2021–2026; the public Farooq & Semenza panel (2007–2024)
   is usable immediately. The data request is dropped.
-- **Prototype consolidated** (2026-10-12): canonical copy at
-  `papers/paper-2-transferability/sandbox/`; `docs/prototype/WNV_codes/` is a
-  pointer only (a stale duplicate was removed).
+- **Scope approved** (2026-10-12): `papers/paper-1-data-panel/SCOPE.md` signed
+  by the programme lead; supervisor's counter-signature pending and not blocking.
+  The five decisions plus the modelling target and forecast-date rule are frozen.
 
 ## Next actions, in order
 
-1. **Sign off scope** — `papers/paper-1-data-panel/SCOPE.md` (five decisions, plus the modelling target and the forecast-date rule).
+1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
 3. **Create the accounts** — Copernicus CDS, Earth Engine, Zenodo.
 4. **Build the Atlas API extractor** (2015–2020 human + animal) and keep the 2021+ weekly capture running — **the only time-critical item** (the season is ending; unarchived weeks are lost).
@@ -36,7 +36,7 @@ Current workstream state. **This is the single canonical list of next actions**;
 
 | Decision | Owner | Status |
 |---|---|---|
-| Scope freeze (five decisions) | Programme lead | Pending |
+| Supervisor's counter-signature on the scope | Supervisor | Programme lead approved 2026-10-12; counter-signature pending |
 | Dataset publication status (own descriptor vs supporting artifact) | Programme lead + supervisor | **Recommended: own descriptor** — fastest, lowest-risk win; makes the other papers' data credible and citable; costs no modelling time, since the forecasting work starts on the public panel. Pending sign-off |
 | Animal/vector follow-on scope | Supervisor | Pending |
 | Collaborator outreach (epidemiological, veterinary, entomological) | Zoi | Pending |

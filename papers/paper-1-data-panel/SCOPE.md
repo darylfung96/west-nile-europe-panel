@@ -1,14 +1,16 @@
 # SCOPE — Paper 1 (the data panel)
 
-**Status:** DRAFT for sign-off, drafted 2026-10-12. Derived from
+**Status:** APPROVED by the programme lead on 2026-10-12; supervisor's
+counter-signature pending (it does not block the build). The decisions below are
+treated as frozen from this date. Derived from
 `papers/paper-1-data-panel/PLAN.md` §2.
-**Rule:** once signed, this is frozen. Anything not listed here goes to the v2
-wishlist at the bottom, not into the build.
+**Rule:** once frozen, anything not listed here goes to the v2 wishlist at the
+bottom, not into the build.
 
 | Sign-off | Name | Date |
 |---|---|---|
-| Programme lead | | |
-| Supervisor | | |
+| Programme lead | *(name to complete)* | **2026-10-12 — approved** |
+| Supervisor | | pending |
 
 ---
 
