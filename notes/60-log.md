@@ -64,3 +64,11 @@ contents, so all three page layouts since 2024 map to one schema) and treats an
 empty early-season week as an empty vintage rather than an error. Tooling:
 `scripts/harvest_ecdc_vintages.py` (`--mode live`, `--mode wayback`),
 `make capture`, `make capture-archive`; 8/8 tests pass.
+
+## [2026-10-13] discovery | All data-platform accounts live
+Zenodo token verified (HTTP 200); CDS ERA5-Land licence accepted and a test
+download succeeded; Earth Engine project `westnile` registered and verified with
+a real zonal statistic over the Po Valley (JRC Global Surface Water: mean
+seasonality 9.6 months, mean occurrence 77%). Environment is uv-managed
+(Python 3.11); climate and standing-water layers are now reachable from the
+project environment.

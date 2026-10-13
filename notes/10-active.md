@@ -21,6 +21,9 @@ Current workstream state. **This is the single canonical list of next actions**;
   exports NUTS3 × week CSV (human cases + bird/equid counts, 2015–2020); the
   weekly app covers 2021–2026; the public Farooq & Semenza panel (2007–2024)
   is usable immediately. The data request is dropped.
+- **All three accounts live** (2026-10-13): Zenodo (verified), CDS (test ERA5-Land download
+  succeeded), and Earth Engine (project `westnile`; verified with a Global Surface Water zonal
+  statistic over the Po Valley: mean seasonality 9.6 months, mean occurrence 77%).
 - **Scope approved** (2026-10-12): `papers/paper-1-data-panel/SCOPE.md` signed
   by the programme lead; supervisor's counter-signature pending and not blocking.
   The five decisions plus the modelling target and forecast-date rule are frozen.
