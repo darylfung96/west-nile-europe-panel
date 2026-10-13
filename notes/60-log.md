@@ -198,3 +198,18 @@ are artefacts of the generator; and the lag/anomaly/rolling-mean columns, which
 are modelling features rather than panel columns. The water block is richer than
 the prototype's two columns: seven GSW series plus CORINE water, wetland, rice and
 irrigated fractions.
+
+## [2026-10-13] discovery | Case counts: what exists, what does not, and the 2021–2024 hole
+Answering "is there a case column" produced the counts matrix. The slice has no
+`wnv_cases` and cannot for 2024: those vintages carry a region list and nothing
+else, so the outcome is the binary flag plus the first-report date. Counts do
+exist — the Atlas archive for 2016–2020 (region × week, cumulative, 132,759
+counted rows), the app vintages for 2025 (confirmed + probable) and 2026 (plus
+total), and the public Farooq & Semenza panel as `wnf_sum` for 2007–2024 at annual
+grain. 2021–2023 have no source at all: the weekly app captures begin in 2024, so
+the earlier belief that the app covers "2021–2026 with counts" was wrong and note
+23 is corrected.
+
+The 2025 season also demonstrates the revision process at country scale: Italian
+confirmed cases climb 77 → 168 → 577 → 676 → 714 → 787 across the captures while
+the region list grows 15 → 64.

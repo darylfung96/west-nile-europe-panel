@@ -43,7 +43,8 @@ layer for the One-Health extension.
 |---|---|
 | Real features **now**, annual | Farooq & Semenza panel |
 | Official human + animal counts 2015–2020 | ECDC Atlas API |
-| Human counts 2021–2026 | Weekly app captures |
+| Human counts **2025–2026** | Weekly app captures (confirmed + probable; `total_cases` from 2026) |
+| Human counts 2021–2024 | Farooq & Semenza panel, **annual only** — the app captures start in 2024 and the 2024 vintages carry no counts at all |
 | Pre-2015 human counts | Farooq & Semenza panel (annual); Italy-level: Fania 2025 |
 | Animals 2021+ | Monthly app, WAHIS, EFSA/ECDC reports |
 | Vectors | VectorNet via GBIF |

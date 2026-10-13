@@ -35,6 +35,26 @@ Source caveats live on the source pages ([21](21-ecdc-access.md),
 
 ## Outcome definition
 
+**Counts are not in this slice, and for 2024 they cannot be.** The 2024 vintages
+carry four columns — a region list — with no case numbers, so the season outcome
+is the binary flag plus the date the region first appeared. Case counts exist
+elsewhere and reach the panel only when a season has them:
+
+| Season | Source | Grain | Counts |
+|---|---|---|---|
+| 2016–2020 | ECDC Atlas archive | region × week, cumulative as of that week | confirmed + all cases |
+| 2021–2023 | **nothing yet** | — | none |
+| 2024 | weekly app vintages | region × season | none (binary only) |
+| 2025 | weekly app vintages | region × season | confirmed + probable |
+| 2026 | weekly app vintages | region × season | confirmed + probable + total |
+| 2007–2024 | Farooq & Semenza public panel | region × **year** | `wnf_sum` (annual) |
+
+The 2025 season shows how the counts behave: Italian confirmed cases climb
+77 → 168 → 577 → 676 → 714 → 787 across the captures, with the region list
+growing 15 → 64 — the Napoli 4 → 72 revision at country scale. When a counts
+column is added it therefore needs a per-season source recorded beside it, the
+same way the climate tables carry a provenance sidecar.
+
 `affected = 1` if the region appears in the season's **final weekly vintage**
 (2024: the 30 December capture, from 9 archived snapshots). Regions that appear
 mid-season and are dropped from the final table are listed in the coverage
