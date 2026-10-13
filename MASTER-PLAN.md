@@ -81,18 +81,38 @@ Two consequences that shape the work plan:
 
 ---
 
-## 6. Current status (12 October 2026)
+## 6. Current status (13 October 2026)
+
+**Where the programme stands.** Paper 1 (the dataset) is under construction;
+Papers 2 and 3 have frozen plans and their data lined up, but no results yet.
+
+| Paper | Stage reached |
+|---|---|
+| 1 — Data panel | **Build and validation.** Scope approved by the programme lead; every source accessible; the first end-to-end slice is built and passes. Remaining: the climate layer, then all countries. |
+| 2 — Transferability | **Ready to start.** Plans frozen, the public panel is in hand; work begins on that panel while Paper 1's own panel is finished. |
+| 3 — Nowcasting | **Capture running, analysis not started.** Its irreplaceable input — the weekly report archive — is being collected (30 vintages covering 2024–2026). |
 
 **Done:**
-- Feasibility verified: ECDC's weekly report application is archivable and parseable; two 2025 vintages harvested, parsed by `src/wnv/vintages.py`, and compared (`data/raw/ecdc_weekly/`), with the revision reproduced by the test suite (`make test`).
-- The revision evidence quantified (Napoli 4→72; 23 of 26 regions revised; 26→128 regions).
-- Alternative real data sources verified, including ECDC's queryable ArcGIS *hosted* layers and an independent published NUTS3 panel (Farooq & Semenza) for cross-validation.
-- Water-feature datasets identified and their novelty checked (no European study uses seasonal satellite water dynamics as WNV features; the closest work is Californian).
-- Plans written for all three papers; document structure refactored (this file).
-- Repository organised for execution (2026-10-12): data tiers (`raw/` versioned, `interim/`/`processed/` regenerable), `src/wnv/` package with a working vintage parser and passing tests (`make test`), `docs/architecture.md`, and `notes/` indexed by memory as the `west-nile` collection.
-- Open data route verified (2026-10-12): the ECDC Atlas REST API exports NUTS3 × week CSV — human cases plus bird and equid outbreak counts, 2015–2020 — with no data request. The planned request is dropped from the critical path.
+- Every data route verified without a data request: the ECDC Atlas REST API
+  (2015–2020, human plus bird and equid counts), the weekly report app (2021–2026),
+  and the published Farooq & Semenza panel, which makes Paper 2 startable now.
+- 30 weekly vintages archived (2024, 2025, 2026) and parsed; the revision evidence
+  reproduced in the test suite (`make test`, 8/8) — Napoli 4→72, 23 of 26 regions
+  revised, 26→128 regions.
+- All three platform accounts live and verified: Copernicus CDS (climate), Google
+  Earth Engine (water), Zenodo (release).
+- The Italy × 2024 vertical slice built and passing: 107 of 107 regions joined
+  across boundaries, population, water and outcome with zero unmatched keys — the
+  proof that the panel assembles at European scale
+  ([`notes/42-methods-panel.md`](notes/42-methods-panel.md)).
+- Water features validated against the water bodies they should find; the first
+  signal (affected Italian regions carry twice the inter-annual water variability)
+  recorded as a hypothesis, not a finding.
 
-**Next actions are maintained in one place** — the wiki's active page, [`notes/10-active.md`](notes/10-active.md) — so this plan states the programme and does not duplicate the live task list.
+**Next:** the climate layer joins the slice, then a second country — where
+non-Italian region codes are actually tested — then the European build. The
+weekly capture must keep running meanwhile: unharvested weeks are lost forever.
+The live task list is [`notes/10-active.md`](notes/10-active.md).
 
 ---
 

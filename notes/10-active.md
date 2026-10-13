@@ -1,4 +1,4 @@
-# Active — Paper 1 kickoff (as of 2026-10-12)
+# Active — Paper 1 kickoff (as of 2026-10-13)
 
 Current workstream state. **This is the single canonical list of next actions**; other documents point here rather than repeating it. Update or replace when the phase moves on.
 
