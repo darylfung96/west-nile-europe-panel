@@ -53,7 +53,32 @@ current season" / "First case reported" under `Current season`, while the 2020
 snapshots use the `ALL.*` codes listed above. Extractor:
 [`../scripts/extract_atlas.py`](../scripts/extract_atlas.py); raw CSVs, the
 per-dataset measure catalogue and the retrieval manifest live in
-`data/raw/ecdc_atlas/`.
+`data/raw/ecdc_atlas/` (234 CSVs, 123 MB, out of git — `make atlas` re-fetches).
+
+### What the harvested archive contains (2026-10-13)
+
+863,130 parsed rows from 234 exports, tidy in `data/interim/atlas_long.csv`:
+`snapshot, snapshot_week, population, indicator, unit, time, region_code,
+region_name, num_value, txt_value`.
+
+- **Region × week grids, cumulative within a season.** "Confirmed human cases
+  current season" carries one row per affected region per week from its first
+  report onwards, the value being the count **as of that week**. In the final
+  2020 snapshot Lodi climbs 10 → 16 and Milano 3 → 13 across 2020-W34 → W49 —
+  the same revision behaviour our app vintages captured for Napoli in 2025.
+- **Season totals check out.** The 2020-W49 snapshot sums to **333 human cases
+  across 64 regions** (207 of them confirmed, 42 regions with equid outbreaks,
+  185 outbreaks) — the low-season figure ECDC published for 2020, so the archive
+  reproduces the official annual totals rather than something smaller.
+- **The `All seasons` population is a categorical memory, and it reaches back to
+  2011.** "Human cases in current and past seasons" marks each region against
+  labels like `Cases reported in 2018`, `Cases reported during 2011–2016`. This
+  is the only ECDC source we have that touches **2011–2014**, whose weekly
+  datasets do not exist: the historical *presence* of cases is recoverable even
+  where the counts are not.
+- **Animal layers are thin and country-dependent.** Equid outbreaks appear for
+  42 regions in the 2020 snapshot, bird outbreaks for one; coverage varies by
+  reporting country, so they are usable as context, not as a primary outcome.
 
 ## The current era: weekly and monthly report apps
 

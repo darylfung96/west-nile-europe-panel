@@ -64,9 +64,11 @@ their reuse policy.
 
 ```bash
 make extract        # data/raw/ecdc_weekly/*.html -> data/interim/vintages_long.csv
+make atlas          # data/raw/ecdc_atlas/*.csv   -> data/interim/atlas_long.csv
 ```
 
-The parser lives in `src/wnv/vintages.py` and is standard-library only.
+The parsers live in `src/wnv/vintages.py` and `scripts/extract_atlas.py`, both
+standard-library only.
 
 ## Harvesting
 
@@ -88,10 +90,14 @@ disk, and paces its archive requests. The live fetch needs a current CA bundle �
 macOS's own OpenSSL bundle lags ECDC's 2025 intermediate, so the script prefers
 `certifi` ([`../notes/21-ecdc-access.md`](../notes/21-ecdc-access.md)).
 
-**ECDC Atlas REST API (2015–2020 official).** NUTS3 × week human cases plus bird
-and equid outbreak counts (`atlas.ecdc.europa.eu/public/AtlasService/rest`).
-Extractor to be built (`scripts/extract_atlas.py`), exporting to
-`raw/ecdc_atlas/`.
+**ECDC Atlas REST API (2016–2020 official).** The service
+(`atlas.ecdc.europa.eu/public/AtlasService/rest`) advertises 159 WNV datasets but
+only **117 carry data**: the weekly snapshots **2016-W41 → 2020-W49** plus a
+`CURRENT` that still holds 2020. Each dated dataset is the picture *as of that
+week* and carries that season's series behind it, so the set is ECDC's own
+revision archive ([`../notes/21-ecdc-access.md`](../notes/21-ecdc-access.md)).
+`make atlas` harvests both populations per dataset — 234 CSVs, 863,130 parsed
+rows — with the export URLs, sha256 and row counts in `MANIFEST.md`.
 
 The parser (`src/wnv/vintages.py`) is layout-agnostic: it names columns from
 their contents, so all three page layouts seen since 2024 map to one schema, and
@@ -104,7 +110,7 @@ than an error.
 |---|---|---|
 | `raw/gisco/` | NUTS 2021 level-3 boundaries, 1:1M (27 MB — kept out of git, re-downloadable) | `MANIFEST.md` (URL + sha256) |
 | `raw/eurostat/` | Population on 1 January by NUTS3 (`demo_r_pjanaggr3`, JSON-stat) | `MANIFEST.md` |
-| `raw/ecdc_atlas/` | *planned*: the 2015–2020 official weekly counts | — |
+| `raw/ecdc_atlas/` | The 117 official weekly snapshots, each as two population exports (123 MB of CSV — kept out of git; re-fetchable with `make atlas`) | `MANIFEST.md` (one row per export: URL, sha256, size, rows) + `measures.json` (measures and populations per dataset) |
 
 The first two were added by `scripts/build_italy_slice.py` for the Italy × 2024
 slice ([`../notes/42-methods-panel.md`](../notes/42-methods-panel.md)).

@@ -122,3 +122,19 @@ of the 159 advertised WNV datasets carry data (weekly snapshots 2016-W41 →
 of that week with the season's series behind it — the official revision archive.
 The 2015–2016 era family and the yearly dataset are empty shells. The schema
 changes by era, so the extractor reads measures and populations per dataset.
+
+## [2026-10-13] ingest | Official Atlas archive harvested: 117 snapshots, 863,130 rows
+The ECDC REST archive is on disk: both populations for all 117 usable weekly
+datasets (2016-W41 → 2020-W49; the 2015–2016 family and the yearly dataset export
+as empty shells). Tidy in `data/interim/atlas_long.csv`; raw CSVs (123 MB) stay
+out of git with URLs, sha256 and row counts in the manifest, re-fetchable with
+`make atlas`.
+
+Verified semantics: each dated dataset carries its season's region × week series
+cumulative as of that week (Lodi 10 → 16, Milano 3 → 13 through 2020-W34 → W49) —
+the official counterpart of the Napoli 4 → 72 revision we captured from the app.
+The 2020 snapshot sums to 333 human cases across 64 regions, matching the
+published season. The `All seasons` population is a categorical memory ("Cases
+reported during 2011–2016") and is the only source we hold that touches
+2011–2014, where weekly datasets do not exist. Animal layers are thin and
+country-dependent (2020: 42 regions with equid outbreaks, one with bird).

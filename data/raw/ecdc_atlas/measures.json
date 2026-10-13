@@ -1171,5 +1171,4931 @@
         }
       ]
     }
+  },
+  "2017-W40.WNF.WEEKLY": {
+    "id": 534,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 188894,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 188891,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 188889,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 188890,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 188888,
+          "label": "First human case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 188892,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 188893,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W41.WNF.WEEKLY": {
+    "id": 539,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 189054,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 189051,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 189049,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 189050,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 189048,
+          "label": "First human case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 189052,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 189053,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W42.WNF.WEEKLY": {
+    "id": 544,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 189152,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 189149,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 189147,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 189148,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 189146,
+          "label": "First human case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 189150,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 189151,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W43.WNF.WEEKLY": {
+    "id": 549,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 189540,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 189537,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 189535,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 189536,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 189534,
+          "label": "First human case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 189538,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 189539,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W44.WNF.WEEKLY": {
+    "id": 554,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 189610,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 189607,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 189605,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 189606,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 189604,
+          "label": "First human case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 189608,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 189609,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W45.WNF.WEEKLY": {
+    "id": 561,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 201844,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 201841,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 201839,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 201840,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 201838,
+          "label": "First human case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 201842,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 201843,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W46.WNF.WEEKLY": {
+    "id": 569,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 214189,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 214186,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 214184,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 214185,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 214183,
+          "label": "First human case reported (day/month)",
+          "unit": "-"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 214187,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 214188,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2017-W47.WNF.WEEKLY": {
+    "id": 573,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 214292,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 214289,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 214287,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 214288,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 214286,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 214290,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 214291,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W22.WNF.WEEKLY": {
+    "id": 671,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 245550,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 245547,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 245545,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 245546,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 245544,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 245548,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 245549,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W23.WNF.WEEKLY": {
+    "id": 672,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 245557,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 245554,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 245552,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 245553,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 245551,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 245555,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 245556,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W24.WNF.WEEKLY": {
+    "id": 677,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 245696,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 245693,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 245691,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 245692,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 245690,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 245694,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 245695,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W25.WNF.WEEKLY": {
+    "id": 679,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 245737,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 245734,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 245732,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 245733,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 245731,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 245735,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 245736,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W26.WNF.WEEKLY": {
+    "id": 684,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 257972,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 257969,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 257967,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 257968,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 257966,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 257970,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 257971,
+          "label": "Equine cases ",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W27.WNF.WEEKLY": {
+    "id": 686,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 258235,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 258232,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 258230,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 258231,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 258229,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 258233,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 258234,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W28.WNF.WEEKLY": {
+    "id": 687,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 258242,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 258239,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 258237,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 258238,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 258236,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 258240,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 258241,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W29.WNF.WEEKLY": {
+    "id": 693,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 258402,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 258399,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 258397,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 258398,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 258396,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 258400,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 258401,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W30.WNF.WEEKLY": {
+    "id": 697,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 258518,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 258515,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 258513,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 258514,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 258512,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 258516,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 258517,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W31.WNF.WEEKLY": {
+    "id": 699,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 258570,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 258567,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 258565,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 258566,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 258564,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 258568,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 258569,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W32.WNF.WEEKLY": {
+    "id": 703,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 258677,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 258674,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 258672,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 258673,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 258671,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 258675,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 258676,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W33.WNF.WEEKLY": {
+    "id": 707,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 258771,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 258768,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 258766,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 258767,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 258765,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 258769,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 258770,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W34.WNF.WEEKLY": {
+    "id": 709,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 258823,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 258820,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 258818,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 258819,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 258817,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 258821,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 258822,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W35.WNF.WEEKLY": {
+    "id": 713,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 283328,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 283325,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 283323,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 283324,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 283322,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 283326,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 283327,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W36.WNF.WEEKLY": {
+    "id": 716,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 283386,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 283383,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 283381,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 283382,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 283380,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 283384,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 283385,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W37.WNF.WEEKLY": {
+    "id": 719,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 283473,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 283470,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 283468,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 283469,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 283467,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 283471,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 283472,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W38.WNF.WEEKLY": {
+    "id": 725,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 298644,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 298641,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 298639,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 298640,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 298638,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 298642,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 298643,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W39.WNF.WEEKLY": {
+    "id": 726,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 298651,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 298648,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 298646,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 298647,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 298645,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 298649,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 298650,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W40.WNF.WEEKLY": {
+    "id": 729,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 298935,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 298932,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 298930,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 298931,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 298929,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 298933,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 298934,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W41.WNF.WEEKLY": {
+    "id": 734,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 299534,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 299531,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 299529,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 299530,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 299528,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 299532,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 299533,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W42.WNF.WEEKLY": {
+    "id": 741,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 300386,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 300383,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 300381,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 300382,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 300380,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 300384,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 300385,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W43.WNF.WEEKLY": {
+    "id": 745,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 300480,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 300477,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 300475,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 300476,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 300474,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 300478,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 300479,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W44.WNF.WEEKLY": {
+    "id": 748,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 300951,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 300948,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 300946,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 300947,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 300945,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 300949,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 300950,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W45.WNF.WEEKLY": {
+    "id": 755,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 313744,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 313741,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 313739,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 313740,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 313738,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 313742,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 313743,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W46.WNF.WEEKLY": {
+    "id": 762,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 314387,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 314384,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 314382,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 314383,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 314381,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 314385,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 314386,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W47.WNF.WEEKLY": {
+    "id": 766,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 314592,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 314589,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 314587,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 314588,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 314586,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 314590,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 314591,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W48.WNF.WEEKLY": {
+    "id": 775,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 314908,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 314905,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 314903,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 314904,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 314902,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 314906,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 314907,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W49.WNF.WEEKLY": {
+    "id": 780,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 315445,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 315442,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 315440,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 315441,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 315439,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 315443,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 315444,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2018-W50.WNF.WEEKLY": {
+    "id": 791,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 316750,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 316747,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 316745,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 316746,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 316744,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 316748,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 316749,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W23.WNF.WEEKLY": {
+    "id": 887,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 322567,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 322564,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 322562,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 322563,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 322561,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 322565,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 322566,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W24.WNF.WEEKLY": {
+    "id": 891,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 322652,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 322649,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 322647,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 322648,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 322646,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 322650,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 322651,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W25.WNF.WEEKLY": {
+    "id": 892,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 322659,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 322656,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 322654,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 322655,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 322653,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 322657,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 322658,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W26.WNF.WEEKLY": {
+    "id": 896,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 336300,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 336297,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 336295,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 336296,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 336294,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 336298,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 336299,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W27.WNF.WEEKLY": {
+    "id": 905,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 336458,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 336455,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 336453,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 336454,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 336452,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 336456,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 336457,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W28.WNF.WEEKLY": {
+    "id": 908,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 336900,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 336897,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 336895,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 336896,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 336894,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 336898,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 336899,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W29.WNF.WEEKLY": {
+    "id": 911,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 336992,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 336996,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 336994,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 336995,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 336993,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 336990,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 336991,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W30.WNF.WEEKLY": {
+    "id": 914,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 337241,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 337238,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 337236,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 337237,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 337235,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 337239,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 337240,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W31.WNF.WEEKLY": {
+    "id": 915,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 337248,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 337245,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 337243,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 337244,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 337242,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 337246,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 337247,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W32.WNF.WEEKLY": {
+    "id": 916,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 337255,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 337252,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 337250,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 337251,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 337249,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 337253,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 337254,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W33.WNF.WEEKLY": {
+    "id": 920,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 337396,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 337393,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 337391,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 337392,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 337390,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 337394,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 337395,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W34.WNF.WEEKLY": {
+    "id": 922,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 337430,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 337427,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 337425,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 337426,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 337424,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 337428,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 337429,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W35.WNF.WEEKLY": {
+    "id": 924,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 337499,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 337496,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 337494,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 337495,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 337493,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 337497,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 337498,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W36.WNF.WEEKLY": {
+    "id": 927,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 352169,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 352166,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 352164,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 352165,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 352163,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 352167,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 352168,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W37.WNF.WEEKLY": {
+    "id": 932,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 365337,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 365334,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 365332,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 365333,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 365331,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 365335,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 365336,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W38.WNF.WEEKLY": {
+    "id": 936,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 390427,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 390424,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 390422,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 390423,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 390421,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 390425,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 390426,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W39.WNF.WEEKLY": {
+    "id": 944,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 390647,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 390643,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 390641,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 390642,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 390640,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 390644,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 390646,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 390645,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W40.WNF.WEEKLY": {
+    "id": 949,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 390835,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 390831,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 390829,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 390830,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 390828,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 390832,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 390834,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 390833,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W41.WNF.WEEKLY": {
+    "id": 958,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 391356,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 391352,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 391350,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 391351,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 391349,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 391353,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 391355,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 391354,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W42.WNF.WEEKLY": {
+    "id": 965,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 391784,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 391780,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 391778,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 391779,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 391777,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 391781,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 391783,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 391782,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W43.WNF.WEEKLY": {
+    "id": 971,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 392113,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 392109,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 392107,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 392108,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 392106,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 392110,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 392112,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 392111,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W44.WNF.WEEKLY": {
+    "id": 975,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 392284,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 392280,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 392278,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 392279,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 392277,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 392281,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 392283,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 392282,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W45.WNF.WEEKLY": {
+    "id": 980,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 392838,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 392834,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 392832,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 392833,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 392831,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 392835,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 392837,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 392836,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W46.WNF.WEEKLY": {
+    "id": 985,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 393088,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 393084,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 393082,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 393083,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 393081,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 393085,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 393087,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 393086,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W47.WNF.WEEKLY": {
+    "id": 989,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 393186,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 393182,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 393180,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 393181,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 393179,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 393183,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 393185,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 393184,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2019-W48.WNF.WEEKLY": {
+    "id": 994,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 393384,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 393380,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 393378,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 393379,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 393377,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 393381,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 393383,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 393382,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W22.WNF.WEEKLY": {
+    "id": 1101,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 409483,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 409479,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 409477,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 409478,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 409476,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 409480,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 409482,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 409481,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W23.WNF.WEEKLY": {
+    "id": 1103,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 409550,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 409546,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 409544,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 409545,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 409543,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 409547,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 409549,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 409548,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W24.WNF.WEEKLY": {
+    "id": 1105,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 409617,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 409613,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 409611,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 409612,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 409610,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 409614,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 409616,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 409615,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W25.WNF.WEEKLY": {
+    "id": 1106,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 409625,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 409621,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 409619,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 409620,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 409618,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 409622,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 409624,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 409623,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W26.WNF.WEEKLY": {
+    "id": 1109,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 409737,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 409733,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 409731,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 409732,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 409730,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 409734,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 409736,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 409735,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W27.WNF.WEEKLY": {
+    "id": 1117,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 423047,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 423043,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 423041,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 423042,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 423040,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 423044,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 423046,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 423045,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W28.WNF.WEEKLY": {
+    "id": 1122,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 423178,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 423174,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 423172,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 423173,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 423171,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 423175,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 423177,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 423176,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W29.WNF.WEEKLY": {
+    "id": 1126,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 423269,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 423265,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 423263,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 423264,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 423262,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 423266,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 423268,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 423267,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W30.WNF.WEEKLY": {
+    "id": 1129,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 423406,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 423402,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 423400,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 423401,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 423399,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 423403,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 423405,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 423404,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W31.WNF.WEEKLY": {
+    "id": 1136,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 424100,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 424096,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 424094,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 424095,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 424093,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 424097,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 424099,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 424098,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W32.WNF.WEEKLY": {
+    "id": 1139,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 424180,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 424176,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 424174,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 424175,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 424173,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 424177,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 424179,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 424178,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W33.WNF.WEEKLY": {
+    "id": 1142,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 424263,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 424259,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 424257,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 424258,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 424256,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 424260,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 424262,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 424261,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W34.WNF.WEEKLY": {
+    "id": 1144,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 424316,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 424312,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 424310,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 424311,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 424309,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 424313,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 424315,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 424314,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W35.WNF.WEEKLY": {
+    "id": 1151,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 424691,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 424687,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 424685,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 424686,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 424684,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 424688,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 424690,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 424689,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W36.WNF.WEEKLY": {
+    "id": 1158,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 426079,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 426075,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 426073,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 426074,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 426072,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 426076,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 426078,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 426077,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W37.WNF.WEEKLY": {
+    "id": 1163,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 439306,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 439302,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 439300,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 439301,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 439299,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 439303,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 439305,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 439304,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W38.WNF.WEEKLY": {
+    "id": 1165,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 439359,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 439355,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 439353,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 439354,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 439352,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 439356,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 439358,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 439357,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W39.WNF.WEEKLY": {
+    "id": 1168,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 439624,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 439620,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 439618,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 439619,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 439617,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 439621,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 439623,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 439622,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W40.WNF.WEEKLY": {
+    "id": 1173,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 439827,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 439823,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 439821,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 439822,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 439820,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 439824,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 439826,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 439825,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W41.WNF.WEEKLY": {
+    "id": 1180,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 453198,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 453194,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 453192,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 453193,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 453191,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 453195,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 453197,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 453196,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W42.WNF.WEEKLY": {
+    "id": 1185,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 453713,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 453709,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 453707,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 453708,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 453706,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 453710,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 453712,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 453711,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W43.WNF.WEEKLY": {
+    "id": 1189,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 454005,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 454001,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 453999,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 454000,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 453998,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 454002,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 454004,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 454003,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W44.WNF.WEEKLY": {
+    "id": 1196,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 454321,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 454317,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 454315,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 454316,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 454314,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 454318,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 454320,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 454319,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W45.WNF.WEEKLY": {
+    "id": 1199,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 454401,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 454397,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 454395,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 454396,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 454394,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 454398,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 454400,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 454399,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W46.WNF.WEEKLY": {
+    "id": 1203,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 454511,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 454507,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 454505,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 454506,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 454504,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 454508,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 454510,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 454509,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W47.WNF.WEEKLY": {
+    "id": 1206,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 454591,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 454587,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 454585,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 454586,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 454584,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 454588,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 454590,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 454589,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W48.WNF.WEEKLY": {
+    "id": 1211,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 454789,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 454785,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 454783,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 454784,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 454782,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 454786,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 454788,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 454787,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "2020-W49.WNF.WEEKLY": {
+    "id": 1216,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 454987,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 454983,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 454981,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 454982,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 454980,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 454984,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 454986,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 454985,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
+  },
+  "CURRENT.WNF.WEEKLY": {
+    "id": 138,
+    "populations": {
+      "All seasons": [
+        {
+          "code": "ALL.AFFECTEDAREASCURRPREV",
+          "id": 454987,
+          "label": "Human cases in current and past seasons",
+          "unit": "-"
+        }
+      ],
+      "Current season": [
+        {
+          "code": "ALL.CONFIRMED.CUMULATIVE.COUNT",
+          "id": 454983,
+          "label": "Confirmed human cases current season",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.COUNT",
+          "id": 454981,
+          "label": "Human cases current time period",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.CUMULATIVE.COUNT",
+          "id": 454982,
+          "label": "Human cases",
+          "unit": "N"
+        },
+        {
+          "code": "ALL.FIRSTCASEREPORTED",
+          "id": 454980,
+          "label": "First human case reported",
+          "unit": "day/month"
+        },
+        {
+          "code": "ALL.POPULATION",
+          "id": 454984,
+          "label": "Human population",
+          "unit": "N"
+        },
+        {
+          "code": "BIRDS.CUMULATIVE.COUNT",
+          "id": 454986,
+          "label": "Outbreaks among birds",
+          "unit": "N"
+        },
+        {
+          "code": "EQUIDAE.CUMULATIVE.COUNT",
+          "id": 454985,
+          "label": "Outbreaks among equids",
+          "unit": "N"
+        }
+      ]
+    }
   }
 }

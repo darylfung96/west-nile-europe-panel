@@ -42,5 +42,6 @@ data/raw/era5/
 data/raw/corine/
 data/raw/clms/
 
-# Large re-downloadable geodata (provenance in the MANIFEST.md beside it)
+# Large re-downloadable inputs (provenance: the MANIFEST.md beside them)
 data/raw/gisco/*.geojson
+data/raw/ecdc_atlas/*.csv
