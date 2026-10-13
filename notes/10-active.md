@@ -37,7 +37,7 @@ Current workstream state. **This is the single canonical list of next actions**;
 | Decision | Owner | Status |
 |---|---|---|
 | Scope freeze (five decisions) | Programme lead | Pending |
-| Dataset publication status (own descriptor vs supporting artifact) | Programme lead + supervisor | Pending |
+| Dataset publication status (own descriptor vs supporting artifact) | Programme lead + supervisor | **Recommended: own descriptor** — fastest, lowest-risk win; makes the other papers' data credible and citable; costs no modelling time, since the forecasting work starts on the public panel. Pending sign-off |
 | Animal/vector follow-on scope | Supervisor | Pending |
 | Collaborator outreach (epidemiological, veterinary, entomological) | Zoi | Pending |
 | Journal targets per paper | Supervisor | Pending |
