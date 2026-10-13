@@ -64,11 +64,13 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
 ## Paper 2 real-data start
 
 - **Real data starts now** (2026-10-12): the transferability framework runs on
-  the public Farooq & Semenza panel (NUTS3 × year, 2007–2024) immediately and
-  re-runs on the programme's own panel when it lands (target December 2026).
-- Licence of that public panel is unstated: use with full citation, do **not**
-  redistribute their data; our own panel is the redistributed artifact
-  ([23-other-datasets](23-other-datasets.md)).
+  the public Farooq & Semenza panel (NUTS3 × year *at risk*, 2007–2024)
+  immediately and re-runs on the programme's own panel when it lands (target
+  December 2026).
+- That panel is **MIT-licensed** (release `v2-revision`) and is **not a case
+  panel** — its rows stop at each region's first invasion, so it supplies
+  first-invasion history rather than annual counts. Cite it; keep our own panel
+  the redistributed artifact ([23-other-datasets](23-other-datasets.md)).
 - Sequencing follows the programme email: transferable forecasting first,
   delay-aware short-term forecasting as a follow-on, with prospective validation
   in the 2027 season (the only hard deadline).

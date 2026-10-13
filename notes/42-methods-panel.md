@@ -159,18 +159,16 @@ week table comes from the same module once the Copernicus download clears.
 - **GISCO leaves `AREA_KM2` empty for Italy**, so region areas are computed
   geodesically from the boundary geometry (validated against published province
   areas: within 0.3 %).
-- **Copernicus queues large requests.** A year of ERA5-Land daily statistics for
-  one country is *accepted* and then waits — observed at hours on 2026-10-13,
-  congestion on their side rather than a fault — and several at once are rejected
-  outright ("number of queued requests is temporarily limited"). So the fetch runs
-  as one background job, and the slice takes its climate from Earth Engine's copy
-  of the same product (`ECMWF/ERA5_LAND/DAILY_AGGR`), recording the route in a
-  provenance sidecar beside each table.
-- **Land cover is a 2018 snapshot and structural.** It says what a region is made
-  of (CORINE v20.18, a fixed classification), not what the forecast season looked
-  like, which is why it can be reused every year without leaking.
-  `lc_agriculture_fraction` **contains** `lc_irrigated_fraction`, which contains
-  `lc_rice_fraction` — nested, not exclusive.
+- **The slice's climate comes from Earth Engine, not from CDS.** Copernicus holds
+  year-long requests in its queue for hours, so the slice uses Earth Engine's copy
+  of the same ECMWF product (`ECMWF/ERA5_LAND/DAILY_AGGR`) and records the route in
+  a provenance sidecar beside each table; the queue mechanics and how to check them
+  live in [22](22-environment-sources.md).
+- **Do not read the land-cover columns as independent inputs.** They are nested
+  shares of one classification (see the column note above, and the grouping in
+  [22](22-environment-sources.md)), so their coefficients cannot be interpreted
+  separately; the same holds for reading a 2018 land-cover map as anything other
+  than structural — which is what lets it be reused every year without leaking.
 - **What the synthetic prototype carried and this panel does not**, each for a
   reason: `wnv_deaths` (**no death or fatality measure exists anywhere in the
   Atlas WNF catalogue** — severity needs another source), `surveillance_intensity`

@@ -25,20 +25,14 @@ Current workstream state. **This is the single canonical list of next actions**;
   The official archive is now **harvested**: 117 snapshots (2016-W41 → 2020-W49),
   863,130 rows, cumulative-within-season counts plus a categorical memory that
   reaches back to 2011 ([21-ecdc-access](21-ecdc-access.md)).
-- **The panel's feature groups are built** (2026-10-13): population and age
-  structure, water, land cover and terrain, climate (season **and** ISO week) and
-  vegetation — 34 columns per region, zero unmatched keys
-  ([42-methods-panel](42-methods-panel.md)).
 - **All three accounts live and verified** (2026-10-13): Zenodo (HTTP 200), CDS
   (ERA5-Land licence accepted; test download succeeded), Earth Engine (project
   `westnile`, registered; Global Surface Water zonal statistics return).
-- **Italy × 2024 vertical slice built** (2026-10-13): 107 NUTS3 regions joined to
-  population, water, land cover, climate and outcome with **zero unmatched keys**;
-  38 regions (36 %) affected in 2024. Affected regions are the lowland
-  agricultural plain — agriculture 66 % vs 50 %, mean elevation 242 m vs 485 m,
-  half the lowlands affected against a quarter of the uplands — with more rain and
-  more unstable seasonal water, and no temperature difference. Method, validation
-  and constraints: [42-methods-panel](42-methods-panel.md).
+- **The Italy × 2024 slice is built** (2026-10-13): 107 NUTS3 regions joined to
+  population and age structure, water, land cover and terrain, climate (season
+  **and** ISO week) and vegetation, with **zero unmatched keys**; 38 regions
+  (36 %) were affected in 2024. Columns, validation and the first-look signal:
+  [42-methods-panel](42-methods-panel.md).
 - **Scope approved** (2026-10-12): `papers/paper-1-data-panel/SCOPE.md` signed
   by the programme lead; supervisor's counter-signature pending and not blocking.
   The five decisions plus the modelling target and forecast-date rule are frozen.
@@ -47,14 +41,8 @@ Current workstream state. **This is the single canonical list of next actions**;
 
 1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
-3. **Finish the climate layer, then scale the slice.** The season summary is joined; the region × week table lands when the background CDS download clears (`make climate`, then `--source cds`). Then repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
-   Closed since: the weekly climate grain, humidity, elderly share and NDVI are all in.
-   What is *not* in the panel is there by decision, not omission — 2024 case counts
-   (binary only) and history/lag features (modelling, not panel). **Open gap:** no
-   source yet for case counts 2021–2024; the public panel cannot fill it (it holds
-   counts only in invasion years), so the options are ECDC's published tables for
-   2021–2023 or accepting annual counts for those seasons from elsewhere.
-4. **Verify the Atlas archive against a published annual figure, then fold it into the panel.** Harvested 2026-10-13; the 2020 total already matches the published season (333 cases, 64 regions). Remaining: reconcile its region codes with the app vintages at the season boundary (the two overlap in 2020, and CURRENT is stale), then treat it as the pre-2021 outcome series.
+3. **Repeat the slice on a second country.** This is the real test that the joins are not an Italy-only accident: it exercises non-Italian codes and the boundary revisions [23-other-datasets](23-other-datasets.md) documents.
+4. **Decide what to do about counted outcomes for 2021–2024.** The app captures carry counts only from 2025 and the public panel only in invasion years, so the remaining route is ECDC's own region-level tables (2011–2026). Binary affected/not is unaffected — this only matters where counts are needed.
 5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
 6. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
 

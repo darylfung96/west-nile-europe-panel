@@ -32,7 +32,7 @@ published panels, animals, vectors [23-other-datasets](23-other-datasets.md).
 | Source | One line |
 |---|---|
 | EYWA / NOA Greece (e.g. Sainidis et al. 2026, *GeoHealth*) | Greece-scoped explainable risk modelling — nearest group in this space |
-| Farooq & Semenza "v2-revision" | Updated panel/analysis in the pipeline; raises urgency on Paper 2 |
+| Farooq & Semenza "v2-revision" (2026) | Released and retrieved 2026-10-13 (MIT): 323 first invasions in 1,084 NUTS3 regions, under review at *The Lancet Regional Health – Europe* — the direct competitor, and the reason Paper 2 must move |
 
 ## Programme documents (not sources, but the reading order)
 

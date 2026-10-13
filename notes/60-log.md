@@ -242,3 +242,13 @@ Atlas REST archive publishes a narrower region list than ECDC's own tables in so
 seasons (Austria 2017 listed 3 of 35 regions), uses GAUL codes for the Western
 Balkans, and renumbered regions in NUTS 2021 — which is precisely why the public
 panel needed an 81-row repair file.
+
+## [2026-10-13] housekeeping | Consolidation pass over the day's memory writes
+Step 5 of the memory policy: every rule and fact written today was grepped across
+the indexed files and reduced to one full statement in its owner, with the rest as
+pointers. Merged in `10-active` (two overlapping slice bullets, a stale 34-column
+count, and a climate action that still said the weekly table was waiting on CDS);
+corrected a wrong licence fact in `05-standing-decisions` (the public panel is MIT,
+and it is a survival dataset, not a case panel); refreshed the stale competitor row
+in `50-sources`; moved the CDS queue mechanics out of `42` into their source home
+`22`; and stated the CORINE nesting once instead of three times.
