@@ -31,6 +31,18 @@ Source caveats live on the source pages ([21](21-ecdc-access.md),
 | `spring_rh_mean`, `jjas_rh_mean` | relative humidity from the ERA5 dewpoint (Magnus formula) |
 | `spring_wind_mean`, `jjas_wind_mean` | 10 m wind speed from the ERA5 u/v components (m/s) |
 | `spring_t2m_mean`, `spring_precip_sum` | April–May temperature and rainfall — the early-season breeding window |
+
+**Column check (2026-10-13).** `make check-slice` compares the slice against every
+consumer that needs a column — the prototype's feature list, the water columns
+proposed in the Paper 1 plan, the five v1 layers, and the delay study — and writes
+`data/interim/italy_2024_schema_check.md`. Result: 19/19 integrity checks pass
+(row count, blanks, ranges, nested land-cover groups, and the weekly grain
+covering every region and every day of the leap year), 29 required items present,
+7 absent by a recorded decision, and **three water questions still open**: the
+direct temporary-vs-permanent fractions (CLMS Water & Wetness, which
+[22](22-environment-sources.md) lists as a scope source but the slice replaced with
+GSW proxies — the substitution needs recording either way), terrain/distance
+wetness (TWI, distance to permanent water), and counted history for 2021–2024.
 | `jjas_t2m_mean`, `jjas_t2m_max`, `jjas_precip_sum` | June–September temperature and rainfall — the transmission window |
 
 ## Outcome definition

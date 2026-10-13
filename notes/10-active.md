@@ -43,8 +43,9 @@ Current workstream state. **This is the single canonical list of next actions**;
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
 3. **Repeat the slice on a second country.** This is the real test that the joins are not an Italy-only accident: it exercises non-Italian codes and the boundary revisions [23-other-datasets](23-other-datasets.md) documents.
 4. **Decide what to do about counted outcomes for 2021–2024.** The app captures carry counts only from 2025 and the public panel only in invasion years, so the remaining route is ECDC's own region-level tables (2011–2026). Binary affected/not is unaffected — this only matters where counts are needed.
-5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
-6. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
+5. **Settle the three water questions** the column check raised (`make check-slice`; report: `data/interim/italy_2024_schema_check.md`) before the v1 column set freezes: the direct temporary-vs-permanent fractions, terrain/distance wetness, and whether the GSW-only substitution stands.
+6. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
+7. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
 
 ## Open decisions
 

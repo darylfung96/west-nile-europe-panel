@@ -252,3 +252,18 @@ corrected a wrong licence fact in `05-standing-decisions` (the public panel is M
 and it is a survival dataset, not a case panel); refreshed the stale competitor row
 in `50-sources`; moved the CDS queue mechanics out of `42` into their source home
 `22`; and stated the CORINE nesting once instead of three times.
+
+## [2026-10-13] discovery | Column check: the slice carries the modelling contract, three water questions open
+`scripts/check_slice_schema.py` (`make check-slice`) compares the Italy slice against
+every consumer that needs a column. Integrity: 19/19 — including the weekly grain
+covering all 107 regions and every day of the leap year (52 full ISO weeks of 2024
+plus the two-day tail correctly labelled 2025-W01, which the first version of the
+check got wrong, not the data). Of the required items, 29 are satisfied: every
+Paper 2 feature maps to a real column, the two prototype placeholders included.
+Seven are absent by recorded decision. Ten await a decision, but they are only
+three questions: CLMS Water & Wetness for direct temporary-vs-permanent water (the
+slice used GSW proxies, so either the product is added or the substitution is
+recorded), terrain/distance wetness (TWI, distance to permanent water), and counted
+history 2021–2024 — which sharpens rather than changes the known counts gap, since
+the count-based lag features cannot be built for those seasons while the binary
+history can. Report: `data/interim/italy_2024_schema_check.md`.
