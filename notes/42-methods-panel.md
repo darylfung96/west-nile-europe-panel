@@ -23,6 +23,8 @@ Source caveats live on the source pages ([21](21-ecdc-access.md),
 | `summer_wet_months` | within-summer persistence: how many of the 21 summer months held water |
 | `summer_water_std` | between-year variability — permanent water barely moves, temporary water swings with the rain |
 | `summer_water_km2` | mean summer water extent in km² |
+| `spring_t2m_mean`, `spring_precip_sum` | April–May temperature and rainfall — the early-season breeding window |
+| `jjas_t2m_mean`, `jjas_t2m_max`, `jjas_precip_sum` | June–September temperature and rainfall — the transmission window |
 
 ## Outcome definition
 
@@ -34,7 +36,8 @@ union across vintages is carried alongside as a check.
 
 ## The Italy × 2024 gate (2026-10-13)
 
-75 s end to end at 100 m water sampling. Regenerable with
+Rebuilds in seconds from cached layers (the Earth Engine water pass costs about
+two minutes when refreshed, the climate summary 20 s). Regenerable with
 `python scripts/build_italy_slice.py`; coverage report at
 `data/interim/italy_2024_coverage.md`.
 
@@ -43,6 +46,7 @@ union across vintages is carried alongside as a check.
 | NUTS3 regions | 107 |
 | … with population | 107 |
 | … with water statistics | 107 |
+| … with climate statistics | 107 (season summaries; the region × week table waits on the CDS download) |
 | … affected in 2024 | 38 (36 %) |
 | ECDC codes unmatched to a boundary | **0** |
 | Region names agree between GISCO and ECDC | verified by eye, see below |
@@ -56,29 +60,32 @@ total: 2,717 km², 0.91 % of land.
 
 **First look, not a finding.** Comparing the 38 affected against the 69
 unaffected regions (medians): population density 212 vs 162 per km², summer
-water 10.4 vs 8.0 km², and **inter-annual water variability 0.0008 vs 0.0004 —
-twice as unstable in affected regions**. The most unstable summer water sits in
+water 10.4 vs 8.0 km², **inter-annual water variability 0.0008 vs 0.0004 — twice
+as unstable in affected regions** — and **spring rainfall 293 vs 167 mm**
+(summer 421 vs 275 mm). Temperature separates nothing: spring 14.8 vs 14.6 °C,
+summer 23.05 vs 23.12 °C. The most unstable summer water sits in
 the irrigated and riverine north (Gorizia, Venezia, Rovigo, Pavia — the rice
 paddies, Udine); the most stable is in urbanised or dry regions (Monza, Pescara,
 Isernia). Long-term water *occurrence* runs the other way — 77.9 % vs 85.1 % —
 and seasonality is nearly equal (9.1 vs 9.7 months).
 
-The shape of the signal is therefore **people plus unstable, seasonal water, not
-permanent water** — which is the mechanism the clinician predicted and the
-Californian work found (irrigation decoupling local water from rainfall). One
-country-season cannot carry that claim; it sets the hypothesis for the
-multi-country, multi-year analysis.
+The shape of the signal is therefore **people, rain, and unstable seasonal water
+— not permanent water, and not temperature** — which is the mechanism the
+clinician predicted and the Californian work found (irrigation decoupling local
+water from rainfall). One country-season cannot carry that claim; it sets the
+hypothesis for the multi-country, multi-year analysis.
 
 ## What the gate proved, and what it did not
 
 Proved: every source joins on a key we already hold; the region key survives
 between GISCO, Eurostat and ECDC without a code map; the water features are real
-and interpretable; the whole slice rebuilds in about a minute.
+and interpretable; the climate layer joins too; the whole slice rebuilds in
+seconds from cache.
 
-Not yet tested: the **climate layer** (ERA5-Land) is the one source still outside
-the gate; non-Italian `place_code`s (GAUL-style codes for non-EU countries,
-border revisions) will need a map that Italy did not; and animal/host layers are
-absent.
+Not yet tested: non-Italian `place_code`s (GAUL-style codes for non-EU countries,
+border revisions) will need a map that Italy did not; animal/host layers are
+absent; and climate currently proves the **season summary** only — the region ×
+week table comes from the same module once the Copernicus download clears.
 
 ## Constraints the gate found
 
@@ -90,3 +97,10 @@ absent.
 - **GISCO leaves `AREA_KM2` empty for Italy**, so region areas are computed
   geodesically from the boundary geometry (validated against published province
   areas: within 0.3 %).
+- **Copernicus queues large requests.** A year of ERA5-Land daily statistics for
+  one country waits tens of minutes in the CDS queue, and several at once are
+  rejected outright ("number of queued requests is temporarily limited"), so the
+  fetch runs as one background job. The slice takes its season climate from Earth
+  Engine's copy of the same product (`ECMWF/ERA5_LAND/DAILY_AGGR`) — 19 s for 107
+  regions — and records which route produced the numbers in
+  `italy_2024_climate_season.meta.json`.

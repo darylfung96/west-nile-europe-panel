@@ -27,10 +27,10 @@ Current workstream state. **This is the single canonical list of next actions**;
   (ERA5-Land licence accepted; test download succeeded), Earth Engine (project
   `westnile`, registered; Global Surface Water zonal statistics return).
 - **Italy × 2024 vertical slice built** (2026-10-13): 107 NUTS3 regions joined to
-  population, water and outcome with **zero unmatched keys**; 38 regions (36 %)
-  affected in 2024. Method, validation and constraints:
-  [42-methods-panel](42-methods-panel.md). The climate layer is the one source
-  still outside the gate.
+  population, water, climate and outcome with **zero unmatched keys**; 38 regions
+  (36 %) affected in 2024. The first look separates affected regions by rainfall
+  and unstable seasonal water rather than by permanent water or temperature.
+  Method, validation and constraints: [42-methods-panel](42-methods-panel.md).
 - **Scope approved** (2026-10-12): `papers/paper-1-data-panel/SCOPE.md` signed
   by the programme lead; supervisor's counter-signature pending and not blocking.
   The five decisions plus the modelling target and forecast-date rule are frozen.
@@ -39,7 +39,7 @@ Current workstream state. **This is the single canonical list of next actions**;
 
 1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
-3. **Add the climate layer to the slice** — ERA5-Land weekly temperature and precipitation per NUTS3, the last source outside the gate ([42-methods-panel](42-methods-panel.md)); then repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
+3. **Finish the climate layer, then scale the slice.** The season summary is joined; the region × week table lands when the background CDS download clears (`make climate`, then `--source cds`). After that, repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
 4. **Build the Atlas API extractor** (2015–2020 official human + animal counts) — the last acquisition piece before the European build. The archive itself is current to 13 October and capture runs on demand (decision 2026-10-13, above).
 5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
 6. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.

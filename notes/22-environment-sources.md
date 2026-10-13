@@ -3,12 +3,28 @@
 These are the predictor families for Paper 1's panel. Access details verified
 2026-10-12 and 2026-10-13; novelty position checked 2026-10-09.
 
-## Climate — ERA5-Land (Copernicus CDS)
+## Climate — ERA5-Land
 
-Hourly land-surface reanalysis, ~9 km, 1940–present: air temperature (mean/min/
-max), precipitation, soil moisture, relative humidity. Aggregated to weekly
-per-NUTS3 values. Requires a free CDS account and a one-time licence
-acceptance; accessed with `cdsapi`.
+Land-surface reanalysis, ~9 km (0.1° grid), 1940–present. Verified 2026-10-13.
+
+- **Variables** (daily statistics of the hourly fields): 2 m temperature
+  (mean/max/min), 2 m dewpoint temperature, total precipitation. Values arrive in
+  kelvin and metres; the module converts to °C and mm.
+- **Two routes to the same ECMWF product.** Copernicus CDS
+  (`derived-era5-land-daily-statistics`, `cdsapi`) is the source of record —
+  authoritative, and the only route that also exposes hourly fields for heat
+  metrics. Earth Engine's `ECMWF/ERA5_LAND/DAILY_AGGR` is the same daily product
+  and answers in seconds, so the Italy slice takes its season summary from there
+  while the CDS download runs in the background; the provenance sidecar
+  (`italy_<year>_climate_season.meta.json`) records which route produced a table.
+- **CDS queue behaviour.** A year-long request for one country waits tens of
+  minutes, and several at once are rejected ("number of queued requests … is
+  temporarily limited"): fetch sequentially, as a resumable background job
+  (files cache under `data/raw/era5/`, which is not versioned).
+- **Aggregation.** Grid-cell centres inside each NUTS3 polygon, weighted by
+  cosine latitude; then ISO weeks, plus spring (April–May) and summer
+  (June–September) summaries for the season-level panel. Code:
+  [`../src/wnv/climate.py`](../src/wnv/climate.py).
 
 ## Water — the stagnant-water features (clinician request, 2026-10-09)
 
