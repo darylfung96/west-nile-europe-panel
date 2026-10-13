@@ -72,3 +72,13 @@ a real zonal statistic over the Po Valley (JRC Global Surface Water: mean
 seasonality 9.6 months, mean occurrence 77%). Environment is uv-managed
 (Python 3.11); climate and standing-water layers are now reachable from the
 project environment.
+
+## [2026-10-13] discovery | Italy × 2024 vertical slice built — every join holds
+`scripts/build_italy_slice.py` builds the first end-to-end panel slice: GISCO
+NUTS3 boundaries + Eurostat population + JRC Global Surface Water zonal
+statistics via Earth Engine + the 2024 ECDC outcome. 107/107 regions joined,
+zero unmatched ECDC codes, 38 regions (36 %) affected; 75 s per rebuild. The
+water layer recovers the known water bodies (Garda → Brescia 239 km², Po delta →
+Ferrara 147 km²), 2,717 km² of summer water nationally. Two constraints surfaced:
+the 2024 vintages carry no counts (binary outcome only) and JRC GSW ends December
+2021 (summer water is a 2015–2021 climatology). Method: `notes/42-methods-panel.md`.

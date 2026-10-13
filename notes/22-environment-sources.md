@@ -15,7 +15,7 @@ acceptance; accessed with `cdsapi`.
 | Feature | Source | Notes |
 |---|---|---|
 | Permanent vs **temporary water**, permanent vs temporary **wetness** | Copernicus HRL **Water & Wetness** | 10/20/100 m; reference years 2015, 2018, 2021; tolerant of both optical and radar input |
-| **Seasonality** (months with water, 0–12), **summer occurrence**, recurrence, transition history | JRC **Global Surface Water v1.4** | 30 m, monthly 1984–2021; available via Google Earth Engine (`JRC/GSW1_4/MonthlyHistory`, `.../GlobalSurfaceWater`) |
+| **Seasonality** (months with water, 0–12), **summer occurrence**, recurrence, transition history | JRC **Global Surface Water v1.4** | 30 m, monthly 1984-03 → 2021-12 (454 images, verified 2026-10-13); Google Earth Engine (`JRC/GSW1_4/MonthlyHistory`, `.../GlobalSurfaceWater`) in project `westnile` |
 | **Rice fields** (class 213) and inland/coastal **wetlands** | CORINE Land Cover | 100 m; rice is a major *Culex* breeding habitat in Mediterranean Europe |
 | Terrain wetness potential (TWI) | Copernicus DEM → computed | 30 m |
 | Small water bodies (ponds, basins) | OSM water features (optional) | vector, fine-scale |
@@ -27,6 +27,12 @@ containers, catch basins, drains and sewers where *Culex pipiens* also breeds.
 climatology** (e.g. "typical July standing water"), documented as such; upgrade
 when CLMS "Water Bodies" (2021/2024) lands.
 
+**Sampling check (2026-10-13).** Regional means of the water bands agree to
+within a few per cent between 30 m and 100 m sampling, so the panel computes at
+100 m; on Italy the layer recovers the expected water bodies (Garda/Iseo →
+Brescia 239 km², the Po delta → Ferrara 147 km², Trasimeno → Perugia 125 km²)
+for a national summer total of 2,717 km² (0.91 % of land).
+
 **Novelty position:** static land cover is already used for European WNV
 (*iScience* 2026); hydrology is used in California (Sambado et al. 2026, who show
 irrigation decouples local water from rainfall). **Seasonal, satellite-derived
@@ -36,9 +42,13 @@ water dynamics as features in a European NUTS3 panel: not found.**
 
 - **CORINE Land Cover** — wetlands, water bodies, rice, urban, agricultural,
   forest fractions per NUTS3.
-- **Eurostat + GISCO** — population, population density, share over 65, GDP per
-  capita, and the NUTS boundary geometries that define the spatial key. No
-  account needed.
+- **Eurostat + GISCO** — the region key and its population, verified 2026-10-13:
+  boundaries from `NUTS_RG_01M_2021_4326_LEVL_3.geojson` (GISCO v2, NUTS 2021,
+  1:1M — 107 Italian NUTS3 regions), population from the JSON-stat API
+  `demo_r_pjanaggr3?sex=T&age=TOTAL&time=2024`. **GISCO leaves `AREA_KM2` empty
+  for Italy**, so region areas are computed geodesically from the geometry
+  (within 0.3 % of published province areas). Still to add: share over 65, GDP
+  per capita. No account needed.
 
 ## Interface with the synthetic prototype
 

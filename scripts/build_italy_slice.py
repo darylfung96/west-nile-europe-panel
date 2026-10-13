@@ -1,0 +1,481 @@
+#!/usr/bin/env python3
+"""Build the Italy x 2024 vertical slice: the first end-to-end join of the panel.
+
+One country, one season, every source we intend to use at European scale:
+
+  boundaries   GISCO NUTS3 polygons (1:1M, NUTS 2021)      data/raw/gisco/
+  population   Eurostat demo_r_pjanaggr3 (1 Jan 2024)        data/raw/eurostat/
+  water        JRC Global Surface Water via Earth Engine     computed here
+  outcome      ECDC weekly report vintages for 2024          data/interim/vintages_long.csv
+
+The point is not the numbers yet -- it is to prove that the joins hold and to
+see, source by source, where they fail. Everything is written to
+``data/interim/`` (regenerable, not versioned) and described in the coverage
+report next to it.
+
+Two properties of the inputs shape the design:
+
+* JRC Global Surface Water 1.4 ends in 2021 (454 monthly images, 1984-03 to
+  2021-12), so summer water is a 2015-2021 July-September **climatology**, not a
+  measurement of the target season. That is also the forecast-safe choice: no
+  feature uses information from the season being predicted.
+* The 2024 ECDC vintages carry no case counts, only affected/not, so the
+  outcome is the paper's primary one: at least one human case in the season.
+
+Usage:
+    .venv/bin/python scripts/build_italy_slice.py            # build everything
+    .venv/bin/python scripts/build_italy_slice.py --refresh  # ignore caches
+    .venv/bin/python scripts/build_italy_slice.py --water-scale 30
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+INTERIM = ROOT / "data" / "interim"
+
+GISCO_URL = (
+    "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/"
+    "NUTS_RG_01M_2021_4326_LEVL_3.geojson"
+)
+GISCO_PATH = RAW / "gisco" / "NUTS_RG_01M_2021_4326_LEVL_3.geojson"
+EUROSTAT_URL = (
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+    "demo_r_pjanaggr3?format=JSON&lang=EN&sex=T&age=TOTAL&time=2024"
+)
+EUROSTAT_PATH = RAW / "eurostat" / "demo_r_pjanaggr3_2024.json"
+
+WATER_CACHE = INTERIM / "italy_2024_water.csv"
+SLICE_PATH = INTERIM / "italy_2024_slice.csv"
+COVERAGE_PATH = INTERIM / "italy_2024_coverage.md"
+
+#: July-September years used for the summer-water climatology (GSW ends 2021).
+WATER_WINDOW = (2015, 2021)
+
+#: At 100 m the regional means agree with 30 m to within a few per cent at a
+#: sixth of the cost -- checked on Italian regions before the full run.
+WATER_SCALE = 100
+
+WATER_FIELDS = [
+    "code",
+    "gsw_occurrence",
+    "gsw_seasonality",
+    "gsw_recurrence",
+    "summer_wet_fraction",
+    "summer_wet_months",
+    "summer_water_years",
+]
+
+COUNTRY_NAMES = {"IT": "Italy"}
+
+
+# --------------------------------------------------------------------------- io
+
+
+def fetch(url: str, path: Path) -> Path:
+    """Download ``url`` to ``path`` if absent, then record its provenance."""
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        print(f"  downloading {url.rsplit('/', 1)[-1]} ...", flush=True)
+        with urllib.request.urlopen(url, timeout=900) as response, path.open("wb") as out:
+            out.write(response.read())
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest = path.parent / "MANIFEST.md"
+    text = manifest.read_text() if manifest.exists() else ""
+    if f"`{path.name}`" not in text:
+        with manifest.open("a") as fh:
+            if not text:
+                fh.write("# Retrieval manifest\n\nWritten by `scripts/build_italy_slice.py`.\n\n")
+            fh.write(
+                f"- `{path.name}` — {path.stat().st_size:,} bytes — "
+                f"sha256 `{digest[:16]}…`\n  source: {url}\n"
+            )
+    return path
+
+
+def sha_digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+# ---------------------------------------------------------------- input layers
+
+
+#: Authalic radius of the Earth (m); matches ellipsoidal areas to within ~0.1 %.
+EARTH_RADIUS_M = 6_371_007.2
+
+
+def ring_area_m2(ring: list) -> float:
+    """Spherical area of a closed lon/lat ring (standard excess formula)."""
+    total = 0.0
+    for i in range(len(ring) - 1):
+        lon1, lat1 = math.radians(ring[i][0]), math.radians(ring[i][1])
+        lon2, lat2 = math.radians(ring[i + 1][0]), math.radians(ring[i + 1][1])
+        total += (lon2 - lon1) * (2 + math.sin(lat1) + math.sin(lat2))
+    return abs(total) * EARTH_RADIUS_M**2 / 2.0
+
+
+def geometry_area_km2(geometry: dict) -> float:
+    """Area of a GeoJSON Polygon or MultiPolygon, holes subtracted."""
+    polygons = (
+        geometry["coordinates"]
+        if geometry["type"] == "MultiPolygon"
+        else [geometry["coordinates"]]
+    )
+    total = 0.0
+    for polygon in polygons:
+        total += ring_area_m2(polygon[0])
+        for hole in polygon[1:]:
+            total -= ring_area_m2(hole)
+    return total / 1e6
+
+
+def load_regions(country: str) -> list[dict]:
+    """NUTS3 regions for one country: code, name, area, geometry.
+
+    GISCO leaves ``AREA_KM2`` empty for Italian NUTS3, so the area is computed
+    from the geometry (checked against published province areas: within 0.3 %).
+    """
+    data = json.loads(GISCO_PATH.read_text())
+    regions = []
+    for feature in data["features"]:
+        props = feature["properties"]
+        if props.get("CNTR_CODE") != country or props.get("LEVL_CODE") != 3:
+            continue
+        area = float(props.get("AREA_KM2") or 0.0) or geometry_area_km2(feature["geometry"])
+        regions.append(
+            {
+                "code": props["NUTS_ID"],
+                "name": props.get("NAME_LATN") or props.get("NUTS_NAME") or props["NUTS_ID"],
+                "geometry": feature["geometry"],
+                "area_km2": area,
+            }
+        )
+    regions.sort(key=lambda r: r["code"])
+    return regions
+
+
+def load_population() -> dict[str, int]:
+    """Eurostat JSON-stat -> {geo code: population on 1 January 2024}."""
+    data = json.loads(EUROSTAT_PATH.read_text())
+    varying = [d for d, s in zip(data["id"], data["size"]) if s > 1]
+    if varying != ["geo"]:
+        raise SystemExit(f"unexpected Eurostat dimensions vary: {varying}")
+    values = data["value"]
+    out: dict[str, int] = {}
+    for code, position in data["dimension"]["geo"]["category"]["index"].items():
+        value = values.get(str(position))
+        if value is not None:
+            out[code] = int(value)
+    return out
+
+
+def load_outcome(year: int, country: str) -> tuple[dict[str, dict], dict]:
+    """Region-season outcome from the archived ECDC weekly vintages."""
+    rows = list(csv.DictReader((INTERIM / "vintages_long.csv").open()))
+    seasons = sorted({r["vintage_date"][:4] for r in rows})
+    if str(year) not in seasons:
+        raise SystemExit(f"no vintages for {year}; have {seasons}")
+    season_rows = [r for r in rows if r["vintage_date"].startswith(str(year))]
+    last_date = max(r["vintage_date"] for r in season_rows)
+    country_rows = [r for r in season_rows if r["country"] == COUNTRY_NAMES[country]]
+
+    final = {r["place_code"]: r for r in country_rows if r["vintage_date"] == last_date}
+    first_seen: dict[str, str] = {}
+    for row in sorted(country_rows, key=lambda r: r["vintage_date"]):
+        first_seen.setdefault(row["place_code"], row["vintage_date"])
+
+    outcome = {
+        code: {
+            "affected": 1,
+            "first_reported": first_seen.get(code, ""),
+            "region_name_ecdc": row["region"],
+        }
+        for code, row in final.items()
+    }
+    meta = {
+        "last_vintage": last_date,
+        "vintages": len({r["vintage_date"] for r in season_rows}),
+        "union_codes": set(first_seen),
+        "final_codes": set(final),
+        "counts_available": any(r["confirmed_cases"] for r in season_rows),
+    }
+    return outcome, meta
+
+
+# ------------------------------------------------------------------ water layer
+
+
+def zonal_mean(image, regions: list[dict], scale: int, chunk: int) -> dict[str, dict]:
+    """Mean of every band over every region, in chunks to stay inside EE's limit."""
+    import ee
+
+    out: dict[str, dict] = {}
+    for start in range(0, len(regions), chunk):
+        batch = regions[start : start + chunk]
+        collection = ee.FeatureCollection(
+            [ee.Feature(ee.Geometry(r["geometry"]), {"code": r["code"]}) for r in batch]
+        )
+        payload = image.reduceRegions(
+            collection=collection,
+            reducer=ee.Reducer.mean(),
+            scale=scale,
+            tileScale=8,
+            maxPixelsPerRegion=int(1e9),
+        ).getInfo()
+        for feature in payload["features"]:
+            out[feature["properties"]["code"]] = feature["properties"]
+        print(f"    {min(start + chunk, len(regions))}/{len(regions)} regions", flush=True)
+    return out
+
+
+def compute_water(regions: list[dict], scale: int, chunk: int) -> dict[str, dict]:
+    """Zonal statistics of JRC Global Surface Water over each region."""
+    import ee
+
+    ee.Initialize()
+
+    # long-term surface-water character (1984-2021 climatology in the product)
+    annual = ee.Image("JRC/GSW1_4/GlobalSurfaceWater").select(
+        ["occurrence", "seasonality", "recurrence"]
+    )
+    annual_stats = zonal_mean(annual, regions, scale, chunk)
+
+    # summer water: July-September of the climatology window
+    first, last = WATER_WINDOW
+    summer_months = (
+        ee.ImageCollection("JRC/GSW1_4/MonthlyHistory")
+        .filterDate(f"{first}-01-01", f"{last + 1}-01-01")
+        .filter(ee.Filter.calendarRange(7, 9, "month"))
+        .map(lambda image: image.select("water").eq(2).rename("wet"))
+    )
+    n_months = summer_months.size().getInfo()
+    expected = (last - first + 1) * 3
+    if n_months != expected:
+        raise SystemExit(f"expected {expected} summer months, found {n_months}")
+    per_year = [
+        summer_months.filterDate(f"{y}-01-01", f"{y + 1}-01-01").max()
+        for y in range(first, last + 1)
+    ]
+    seasonal = (
+        summer_months.mean().rename("summer_wet_fraction")
+        .addBands(summer_months.sum().rename("summer_wet_months"))
+        .addBands(ee.ImageCollection(per_year).mean().rename("summer_water_years"))
+    )
+    seasonal_stats = zonal_mean(seasonal, regions, scale, chunk)
+    print(f"  summer window: Jul-Sep {first}-{last} ({n_months} months), scale {scale} m")
+
+    out: dict[str, dict] = {}
+    for region in regions:
+        code = region["code"]
+        a, s = annual_stats.get(code, {}), seasonal_stats.get(code, {})
+        out[code] = {
+            "gsw_occurrence": a.get("occurrence"),
+            "gsw_seasonality": a.get("seasonality"),
+            "gsw_recurrence": a.get("recurrence"),
+            "summer_wet_fraction": s.get("summer_wet_fraction"),
+            "summer_wet_months": s.get("summer_wet_months"),
+            "summer_water_years": s.get("summer_water_years"),
+        }
+    return out
+
+
+def read_water_cache() -> dict[str, dict] | None:
+    if not WATER_CACHE.exists():
+        return None
+    with WATER_CACHE.open() as fh:
+        rows = list(csv.DictReader(fh))
+    if not rows or any(row["summer_wet_fraction"] == "" for row in rows):
+        return None
+    return {row["code"]: row for row in rows}
+
+
+def write_water_cache(water: dict[str, dict]) -> None:
+    with WATER_CACHE.open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=WATER_FIELDS)
+        writer.writeheader()
+        for code in sorted(water):
+            writer.writerow({"code": code, **water[code]})
+
+
+# ------------------------------------------------------------------------ main
+
+
+def rnd(value, digits: int = 2):
+    if value is None or value == "":
+        return ""
+    return round(float(value), digits)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build the Italy x 2024 vertical slice.")
+    parser.add_argument("--year", type=int, default=2024)
+    parser.add_argument("--country", default="IT")
+    parser.add_argument("--water-scale", type=int, default=WATER_SCALE)
+    parser.add_argument("--chunk", type=int, default=20, help="regions per Earth Engine request")
+    parser.add_argument("--refresh", action="store_true", help="recompute cached layers")
+    args = parser.parse_args()
+
+    started = time.time()
+    print("1/5 sources")
+    fetch(GISCO_URL, GISCO_PATH)
+    fetch(EUROSTAT_URL, EUROSTAT_PATH)
+
+    print("2/5 regions and population")
+    regions = load_regions(args.country)
+    population = load_population()
+    print(f"  {len(regions)} NUTS3 regions in {args.country}; population rows: {len(population)}")
+
+    print("3/5 water features (Earth Engine)")
+    water = None if args.refresh else read_water_cache()
+    if water is None:
+        water = compute_water(regions, args.water_scale, args.chunk)
+        write_water_cache(water)
+    else:
+        print("  using cached zonal statistics")
+
+    print("4/5 outcome from the ECDC vintages")
+    outcome, meta = load_outcome(args.year, args.country)
+    print(f"  {len(outcome)} affected regions in the final vintage {meta['last_vintage']}")
+
+    print("5/5 join + coverage report")
+    fields = [
+        "code",
+        "name",
+        "area_km2",
+        "population",
+        "population_density",
+        "gsw_occurrence",
+        "gsw_seasonality",
+        "gsw_recurrence",
+        "summer_wet_fraction",
+        "summer_wet_months",
+        "summer_water_years",
+        "summer_water_km2",
+        "affected",
+        "first_reported",
+        "region_name_ecdc",
+    ]
+    rows = []
+    for region in regions:
+        code = region["code"]
+        record = water.get(code, {})
+        pop = population.get(code)
+        area = region["area_km2"]
+        # mean summer water extent: share of the region under water in an
+        # average July-September month, times the region's area
+        fraction = record.get("summer_wet_fraction")
+        water_km2 = (
+            float(fraction) * area if fraction not in (None, "") else ""
+        )
+        rows.append(
+            {
+                "code": code,
+                "name": region["name"],
+                "area_km2": round(area, 2),
+                "population": pop if pop is not None else "",
+                "population_density": round(pop / area, 2) if pop and area else "",
+                "gsw_occurrence": rnd(record.get("gsw_occurrence")),
+                "gsw_seasonality": rnd(record.get("gsw_seasonality")),
+                "gsw_recurrence": rnd(record.get("gsw_recurrence")),
+                "summer_wet_fraction": rnd(record.get("summer_wet_fraction"), 4),
+                "summer_wet_months": rnd(record.get("summer_wet_months")),
+                "summer_water_years": rnd(record.get("summer_water_years"), 2),
+                "summer_water_km2": rnd(water_km2),
+                "affected": outcome.get(code, {}).get("affected", 0),
+                "first_reported": outcome.get(code, {}).get("first_reported", ""),
+                "region_name_ecdc": outcome.get(code, {}).get("region_name_ecdc", ""),
+            }
+        )
+    with SLICE_PATH.open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    affected = sum(r["affected"] for r in rows)
+    with_water = sum(1 for r in rows if r["gsw_occurrence"] != "")
+    unmatched = sorted(set(outcome) - {r["code"] for r in regions})
+    missing_pop = sorted(r["code"] for r in regions if r["code"] not in population)
+    union_only = sorted(meta["union_codes"] - meta["final_codes"])
+
+    coverage = f"""# Italy × {args.year} vertical slice — coverage report
+
+Built by `scripts/build_italy_slice.py` in {time.time() - started:.0f} s.
+Regenerate with `python scripts/build_italy_slice.py`; add `--refresh` to recompute
+the Earth Engine layer.
+
+## Sources
+
+| Layer | Source | Fingerprint |
+|---|---|---|
+| Boundaries | GISCO NUTS 2021, 1:1M, level 3 (areas computed geodesically — GISCO leaves `AREA_KM2` empty for Italy) | `{GISCO_PATH.name}`, sha256 `{sha_digest(GISCO_PATH)[:16]}…` |
+| Population | Eurostat `demo_r_pjanaggr3`, 1 Jan {args.year} | sha256 `{sha_digest(EUROSTAT_PATH)[:16]}…` |
+| Water | JRC Global Surface Water `GSW1_4` via Earth Engine | annual bands + Jul–Sep {WATER_WINDOW[0]}–{WATER_WINDOW[1]} climatology, scale {args.water_scale} m |
+| Outcome | ECDC weekly report vintages ({meta['vintages']} captures, final {meta['last_vintage']}) | `data/interim/vintages_long.csv` |
+
+## Joins
+
+| Check | Result |
+|---|---|
+| NUTS3 regions in the boundary file | **{len(regions)}** |
+| … with a population figure | **{len(regions) - len(missing_pop)}** |
+| … with water statistics | **{with_water}** |
+| … reported affected in {args.year} | **{affected}** ({affected / len(regions):.0%} of regions) |
+| ECDC codes with no matching boundary | **{len(unmatched)}** |
+| Boundary regions with no population row | **{len(missing_pop)}** |
+| Case counts available for {args.year}? | {"yes" if meta['counts_available'] else "**no** — the 2024 vintages carry only affected/not"} |
+
+## Caveats baked into this slice
+
+- **Summer water is a climatology, not a measurement.** JRC GSW 1.4 ends in
+  December 2021, so the seasonal features describe Jul–Sep {WATER_WINDOW[0]}–{WATER_WINDOW[1]}.
+  This is forecast-safe (nothing uses the predicted season) but it cannot capture
+  year-to-year variation such as a drought summer — which is exactly the kind of
+  variation that drives WNV. A dynamic water source (Sentinel-2, CLMS) is the
+  upgrade path.
+- **Coarse scale.** Zonal statistics run at {args.water_scale} m rather than the native 30 m;
+  check on Italian regions showed regional means agreeing to within a few per cent.
+- **Water in cities is invisible.** These bands see open surface water only —
+  not containers, drains or sewers, which matter for urban *Culex* breeding.
+- **Outcome is binary for {args.year}.** Counts are only available from the 2025 season
+  onward, so {args.year} supports "≥1 human case" but not count models.
+
+"""
+    if unmatched:
+        coverage += (
+            "## ECDC codes that do not match a current NUTS3 boundary\n\n"
+            "These need a code map before the European build; likely causes are border\n"
+            "revisions and GAUL-style codes for non-EU countries.\n\n"
+        )
+        for code in unmatched:
+            entry = outcome[code]
+            coverage += f"- `{code}` — {entry['region_name_ecdc']} (first reported {entry['first_reported']})\n"
+        coverage += "\n"
+    if union_only:
+        coverage += (
+            "## Regions reported during the season but absent from the final vintage\n\n"
+            "Dropped from the table after the season, so an outcome built only from the\n"
+            "final capture would miss them:\n\n" + ", ".join(f"`{c}`" for c in union_only) + "\n\n"
+        )
+    if missing_pop:
+        coverage += "## Boundary regions without a population row\n\n" + ", ".join(
+            f"`{c}`" for c in missing_pop
+        ) + "\n"
+
+    COVERAGE_PATH.write_text(coverage)
+    print(f"  wrote {SLICE_PATH.relative_to(ROOT)} ({len(rows)} rows)")
+    print(f"  wrote {COVERAGE_PATH.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

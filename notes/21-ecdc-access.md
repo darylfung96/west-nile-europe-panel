@@ -44,9 +44,10 @@ provenance than web-archive captures. **Coverage gap: no 2011–2014 datasets.**
 - `wnv-weekly.ecdc.europa.eu` — 2021–2026 seasons. The page embeds its dataset
   as parallel JSON column arrays; parsed by
   [`../src/wnv/vintages.py`](../src/wnv/vintages.py), tested by
-  [`../tests/test_vintages.py`](../tests/test_vintages.py) (5/5, including the
-  revision reproduction). Columns: country, place code, region,
-  newly affected, probable cases, confirmed cases.
+  [`../tests/test_vintages.py`](../tests/test_vintages.py) (8/8, including the
+  revision reproduction). Columns vary by season: the 2024 captures carry only
+  country, region, place code and newly affected (no numbers), the 2025 captures
+  add probable and confirmed cases, and 2026 adds a total.
 - `wnv-monthly.ecdc.europa.eu` — monthly, with animal-outbreak context.
 - Both must be **captured weekly during the season**; unharvested weeks are lost.
 
@@ -61,6 +62,9 @@ provenance than web-archive captures. **Coverage gap: no 2011–2014 datasets.**
 
 ## What the data can and cannot support
 
+- **Counts exist only from the 2025 season.** The 2024 captures have no numeric
+  columns, so 2015–2024 outcomes are binary (region affected in that season);
+  the Atlas API supplies counts for 2015–2020, and the weekly app from 2025 on.
 - Region-level counts are **cumulative per season**, not tabulated by week of
   illness onset — so region-level work targets season totals, and week-level
   triangles are a country-level exercise (see [40-methods-nowcasting](40-methods-nowcasting.md)).

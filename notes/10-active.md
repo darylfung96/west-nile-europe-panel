@@ -8,8 +8,8 @@ Current workstream state. **This is the single canonical list of next actions**;
   (`raw/` versioned, `interim/` and `processed/` regenerable), `src/wnv/` package,
   `scripts/`, `tests/`, `docs/architecture.md`, memory collection `west-nile`.
 - **Working code**: `src/wnv/vintages.py` parses the archived ECDC weekly
-  snapshots; `make test` passes 5/5 (including the revision reproduction);
-  `make extract` writes `data/interim/vintages_long.csv` (2 vintages, 154 rows).
+  snapshots; `make test` passes 8/8 (including the revision reproduction);
+  `make extract` writes `data/interim/vintages_long.csv` (30 vintages, 3,102 rows).
 - **Weekly capture built, archive pulled** (2026-10-13):
   `scripts/harvest_ecdc_vintages.py` captures the live report and recovers
   archived ones; **30 vintages** now cover the 2024, 2025 and 2026 seasons in
@@ -21,9 +21,14 @@ Current workstream state. **This is the single canonical list of next actions**;
   exports NUTS3 × week CSV (human cases + bird/equid counts, 2015–2020); the
   weekly app covers 2021–2026; the public Farooq & Semenza panel (2007–2024)
   is usable immediately. The data request is dropped.
-- **All three accounts live** (2026-10-13): Zenodo (verified), CDS (test ERA5-Land download
-  succeeded), and Earth Engine (project `westnile`; verified with a Global Surface Water zonal
-  statistic over the Po Valley: mean seasonality 9.6 months, mean occurrence 77%).
+- **All three accounts live and verified** (2026-10-13): Zenodo (HTTP 200), CDS
+  (ERA5-Land licence accepted; test download succeeded), Earth Engine (project
+  `westnile`, registered; Global Surface Water zonal statistics return).
+- **Italy × 2024 vertical slice built** (2026-10-13): 107 NUTS3 regions joined to
+  population, water and outcome with **zero unmatched keys**; 38 regions (36 %)
+  affected in 2024. Method, validation and constraints:
+  [42-methods-panel](42-methods-panel.md). The climate layer is the one source
+  still outside the gate.
 - **Scope approved** (2026-10-12): `papers/paper-1-data-panel/SCOPE.md` signed
   by the programme lead; supervisor's counter-signature pending and not blocking.
   The five decisions plus the modelling target and forecast-date rule are frozen.
@@ -32,11 +37,10 @@ Current workstream state. **This is the single canonical list of next actions**;
 
 1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
-3. **Accounts** (13 Oct): **Zenodo ✓** (token in `~/.zshrc`, verified HTTP 200) and **CDS ✓** (ERA5-Land licence accepted; test download succeeded — the climate layer is live). **Earth Engine**: project id `westnile` (number 476679789074) saved locally via `earthengine set_project`; the final step is registering that project for Earth Engine at https://console.cloud.google.com/earth-engine/configuration?project=westnile (non-commercial / research).
+3. **Add the climate layer to the slice** — ERA5-Land weekly temperature and precipitation per NUTS3, the last source outside the gate ([42-methods-panel](42-methods-panel.md)); then repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
 4. **Schedule the weekly live capture** (`make capture`; the 2026 season is still running) and **build the Atlas API extractor** (2015–2020 human + animal) — the capture is the only time-critical piece.
 5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
-6. **Italy × 2024 vertical slice** — the dataset gate before scaling.
-7. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
+6. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
 
 ## Open decisions
 

@@ -19,6 +19,7 @@ The wiki links to them and synthesises; it does not restate them.
 | Environment sources and caveats | [`22-environment-sources.md`](22-environment-sources.md) |
 | Published panels, animals, vectors | [`23-other-datasets.md`](23-other-datasets.md) |
 | Papers: content, targets, status | [`30-papers.md`](30-papers.md) |
+| Panel construction and its validation gate | [`42-methods-panel.md`](42-methods-panel.md) |
 | Methods | [`40-methods-nowcasting.md`](40-methods-nowcasting.md), [`41-methods-transfer.md`](41-methods-transfer.md) |
 | Source catalogue | [`50-sources.md`](50-sources.md) |
 | Chronology | [`60-log.md`](60-log.md) |
@@ -46,6 +47,7 @@ The wiki links to them and synthesises; it does not restate them.
 |---|---|
 | [40-methods-nowcasting](40-methods-nowcasting.md) | Reporting delay, the nowcasting method family, and what we adopt |
 | [41-methods-transfer](41-methods-transfer.md) | Transfer-evaluation design, uncertainty, and surveillance value |
+| [42-methods-panel](42-methods-panel.md) | How the panel is assembled, and the Italy × 2024 gate that proved the joins |
 
 ## Sources
 
