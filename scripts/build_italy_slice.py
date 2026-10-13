@@ -54,6 +54,13 @@ EUROSTAT_URL = (
     "demo_r_pjanaggr3?format=JSON&lang=EN&sex=T&age=TOTAL&time=2024"
 )
 EUROSTAT_PATH = RAW / "eurostat" / "demo_r_pjanaggr3_2024.json"
+#: The same table also carries Y_LT15 / Y15-64 / Y_GE65: the elderly share is
+#: the one age structure that matters for West Nile severity.
+EUROSTAT_ELDERLY_URL = (
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+    "demo_r_pjanaggr3?format=JSON&lang=EN&sex=T&age=Y_GE65&time=2024"
+)
+EUROSTAT_ELDERLY_PATH = RAW / "eurostat" / "demo_r_pjanaggr3_2024_age65.json"
 
 WATER_CACHE = INTERIM / "italy_2024_water.csv"
 SLICE_PATH = INTERIM / "italy_2024_slice.csv"
@@ -82,12 +89,31 @@ COUNTRY_NAMES = {"IT": "Italy"}
 # --------------------------------------------------------------------------- io
 
 
+def _ssl_context():
+    """Prefer certifi: macOS's own bundle lags several 2025 intermediates.
+
+    Without this, a fresh Eurostat or GISCO download fails with
+    "[SSL: CERTIFICATE_VERIFY_FAILED] unable to get local issuer certificate"
+    while curl succeeds — the same trap the vintage harvester hit.
+    """
+    try:
+        import ssl
+
+        import certifi
+
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return None
+
+
 def fetch(url: str, path: Path) -> Path:
     """Download ``url`` to ``path`` if absent, then record its provenance."""
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         print(f"  downloading {url.rsplit('/', 1)[-1]} ...", flush=True)
-        with urllib.request.urlopen(url, timeout=900) as response, path.open("wb") as out:
+        with urllib.request.urlopen(
+            url, timeout=900, context=_ssl_context()
+        ) as response, path.open("wb") as out:
             out.write(response.read())
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     manifest = path.parent / "MANIFEST.md"
@@ -164,9 +190,9 @@ def load_regions(country: str) -> list[dict]:
     return regions
 
 
-def load_population() -> dict[str, int]:
+def load_population(path: Path | None = None) -> dict[str, int]:
     """Eurostat JSON-stat -> {geo code: population on 1 January 2024}."""
-    data = json.loads(EUROSTAT_PATH.read_text())
+    data = json.loads((path or EUROSTAT_PATH).read_text())
     varying = [d for d, s in zip(data["id"], data["size"]) if s > 1]
     if varying != ["geo"]:
         raise SystemExit(f"unexpected Eurostat dimensions vary: {varying}")
@@ -347,6 +373,7 @@ def main() -> int:
     print("1/5 sources")
     fetch(GISCO_URL, GISCO_PATH)
     fetch(EUROSTAT_URL, EUROSTAT_PATH)
+    fetch(EUROSTAT_ELDERLY_URL, EUROSTAT_ELDERLY_PATH)
 
     print("2/5 regions and population")
     regions = load_regions(args.country)
@@ -364,6 +391,22 @@ def main() -> int:
     print("4/5 outcome from the ECDC vintages")
     outcome, meta = load_outcome(args.year, args.country)
     print(f"  {len(outcome)} affected regions in the final vintage {meta['last_vintage']}")
+
+    elderly = load_population(EUROSTAT_ELDERLY_PATH)
+    elderly_here = sum(1 for r in regions if r["code"] in elderly)
+    print(f"  elderly: {elderly_here}/{len(regions)} regions (Eurostat returns the whole EU)")
+
+    vegetation_path = INTERIM / f"italy_{args.year}_vegetation.csv"
+    vegetation: dict[str, dict] = {}
+    vegetation_meta: dict = {}
+    if vegetation_path.exists():
+        with vegetation_path.open() as handle:
+            vegetation = {row["region"]: row for row in csv.DictReader(handle)}
+        if vegetation_path.with_suffix(".meta.json").exists():
+            vegetation_meta = json.loads(vegetation_path.with_suffix(".meta.json").read_text())
+        print(f"  vegetation: {len(vegetation)} regions from {vegetation_path.name}")
+    else:
+        print("  vegetation: not built yet — run `make vegetation`")
 
     cover_path = INTERIM / f"italy_{args.year}_landcover.csv"
     cover: dict[str, dict] = {}
@@ -397,6 +440,7 @@ def main() -> int:
         "area_km2",
         "population",
         "population_density",
+        "elderly_fraction",
         "gsw_occurrence",
         "gsw_seasonality",
         "gsw_recurrence",
@@ -414,10 +458,14 @@ def main() -> int:
         "elevation_mean_m",
         "elevation_min_m",
         "spring_t2m_mean",
+        "spring_rh_mean",
         "spring_precip_sum",
         "jjas_t2m_mean",
         "jjas_t2m_max",
+        "jjas_rh_mean",
         "jjas_precip_sum",
+        "spring_ndvi_mean",
+        "jjas_ndvi_mean",
         "affected",
         "first_reported",
         "region_name_ecdc",
@@ -433,12 +481,15 @@ def main() -> int:
         "elevation_mean_m",
         "elevation_min_m",
     ]
+    vegetation_fields = ["spring_ndvi_mean", "jjas_ndvi_mean"]
     climate_fields = [
         "spring_t2m_mean",
         "spring_precip_sum",
         "jjas_t2m_mean",
         "jjas_t2m_max",
         "jjas_precip_sum",
+        "spring_rh_mean",
+        "jjas_rh_mean",
     ]
     rows = []
     for region in regions:
@@ -466,6 +517,10 @@ def main() -> int:
                 "summer_wet_months": rnd(record.get("summer_wet_months")),
                 "summer_water_std": rnd(record.get("summer_water_std"), 4),
                 "summer_water_km2": rnd(water_km2),
+                "elderly_fraction": round(elderly[code] / population[code], 4)
+                if population.get(code) and elderly.get(code)
+                else "",
+                **{field: vegetation.get(code, {}).get(field, "") for field in vegetation_fields},
                 **{field: cover.get(code, {}).get(field, "") for field in cover_fields},
                 **{field: climate.get(code, {}).get(field, "") for field in climate_fields},
                 "affected": outcome.get(code, {}).get("affected", 0),
@@ -497,6 +552,7 @@ the Earth Engine layer.
 | Boundaries | GISCO NUTS 2021, 1:1M, level 3 (areas computed geodesically — GISCO leaves `AREA_KM2` empty for Italy) | `{GISCO_PATH.name}`, sha256 `{sha_digest(GISCO_PATH)[:16]}…` |
 | Population | Eurostat `demo_r_pjanaggr3`, 1 Jan {args.year} | sha256 `{sha_digest(EUROSTAT_PATH)[:16]}…` |
 | Water | JRC Global Surface Water `GSW1_4` via Earth Engine | annual bands + Jul–Sep {WATER_WINDOW[0]}–{WATER_WINDOW[1]} climatology, scale {args.water_scale} m |
+| Vegetation | {vegetation_meta.get("dataset", "not built")}, Earth Engine | spring and Jun–Sep mean NDVI per region |
 | Land cover | CORINE Land Cover 2018 (100 m) + CGIAR SRTM90 elevation, Earth Engine | fractions per region for agriculture, irrigated, rice, wetland, water, urban, forest |
 | Climate | {climate_meta.get("dataset", "not built")} | spring (Apr–May) and summer (Jun–Sep) summaries, {len(climate)} regions |
 | Outcome | ECDC weekly report vintages ({meta['vintages']} captures, final {meta['last_vintage']}) | `data/interim/vintages_long.csv` |
@@ -508,7 +564,9 @@ the Earth Engine layer.
 | NUTS3 regions in the boundary file | **{len(regions)}** |
 | … with a population figure | **{len(regions) - len(missing_pop)}** |
 | … with water statistics | **{with_water}** |
+| … with an elderly share | **{elderly_here}** |
 | … with land cover | **{len(cover)}** |
+| … with vegetation (NDVI) | **{len(vegetation)}** |
 | … with climate statistics | **{len(climate)}** |
 | … reported affected in {args.year} | **{affected}** ({affected / len(regions):.0%} of regions) |
 | ECDC codes with no matching boundary | **{len(unmatched)}** |

@@ -40,6 +40,24 @@ SUM_COLUMNS = {"precip_sum"}
 SEASON_WINDOWS = [("spring", 4, 5), ("jjas", 6, 9)]
 
 
+def relative_humidity(temperature_c: float, dewpoint_c: float) -> float:
+    """Relative humidity (%) from air temperature and dewpoint (Magnus formula).
+
+    Mosquito survival and virus replication both depend on humidity, and ERA5
+    gives dewpoint rather than humidity, so this is where the feature comes from.
+    """
+    import math
+
+    if temperature_c is None or dewpoint_c is None:
+        return None
+    saturation = 17.625
+    offset = 243.04
+    ratio = (saturation * dewpoint_c) / (offset + dewpoint_c) - (saturation * temperature_c) / (
+        offset + temperature_c
+    )
+    return max(0.0, min(100.0, 100.0 * math.exp(ratio)))
+
+
 def _client():
     import cdsapi
 
@@ -271,6 +289,21 @@ def season_summary(weekly_rows: list[dict]) -> list[dict]:
                     record[f"{label}_{column}"] = round(sum(values), 1)
                 else:
                     record[f"{label}_{column}"] = round(sum(values) / len(values), 2)
+            # Humidity: average the weekly values when the table carries them,
+            # otherwise derive it from the mean dewpoint against mean temperature
+            # (the row-level daily average is marginally more exact; the modern
+            # difference is a few tenths of a point).
+            humidity = [row["rh_mean"] for row in months.values() if row.get("rh_mean") not in ("", None)]
+            temperature = record.get(f"{label}_t2m_mean")
+            dewpoints = [row["d2m_mean"] for row in months.values() if row.get("d2m_mean") not in ("", None)]
+            if humidity:
+                record[f"{label}_rh_mean"] = round(sum(humidity) / len(humidity), 1)
+            elif dewpoints and temperature != "":
+                record[f"{label}_rh_mean"] = round(
+                    relative_humidity(temperature, sum(dewpoints) / len(dewpoints)), 1
+                )
+            else:
+                record[f"{label}_rh_mean"] = ""
         out.append(record)
     return out
 
@@ -302,6 +335,7 @@ def season_summary_from_ee(regions: list[dict], year: int, chunk: int = 20) -> l
             .addBands(
                 window.select("total_precipitation_sum").sum().multiply(1000).rename(f"{label}_precip_sum")
             )
+            .addBands(relative_humidity_collection(window).mean().rename(f"{label}_rh_mean"))
         )
         for start_index in range(0, len(regions), chunk):
             batch = regions[start_index : start_index + chunk]
@@ -322,6 +356,115 @@ def season_summary_from_ee(regions: list[dict], year: int, chunk: int = 20) -> l
                 )
         print(f"    {label} window done ({len(regions)} regions)", flush=True)
     return list(out.values())
+
+
+def relative_humidity_collection(collection: "ee.ImageCollection") -> "ee.ImageCollection":  # noqa: F821
+    """Per-day relative humidity for a daily ERA5-Land collection, in percent.
+
+    Computed day by day rather than from a window's mean temperature and
+    dewpoint, so the average is the average of the humidity itself.
+    """
+    def per_day(image):
+        import ee
+
+        temperature = image.select("temperature_2m").subtract(273.15)
+        dewpoint = image.select("dewpoint_temperature_2m").subtract(273.15)
+        return ee.Image(0).expression(
+            "100 * exp((17.625*td)/(243.04+td)) / exp((17.625*t)/(243.04+t))",
+            {"t": temperature, "td": dewpoint},
+        ).rename("rh")
+
+    return collection.map(per_day)
+
+
+def weekly_table_from_ee(
+    regions: list[dict], year: int, week_chunk: int = 13
+) -> list[dict]:
+    """Region x ISO week climate from Earth Engine's ERA5-Land daily aggregates.
+
+    The weekly grain is what the nowcasting paper works at, so it is built even
+    while the CDS download is still queued. Weeks are reduced in one server-side
+    call per chunk rather than one call each — 53 round trips become four.
+    """
+    import ee
+
+    ee.Initialize()
+    collection = ee.ImageCollection("ECMWF/ERA5_LAND/DAILY_AGGR").filterDate(
+        f"{year}-01-01", f"{year + 1}-01-01"
+    )
+
+    week_starts: list[dt.date] = []
+    day = dt.date(year, 1, 1)
+    day -= dt.timedelta(days=day.weekday())
+    while day < dt.date(year + 1, 1, 1):
+        week_starts.append(day)
+        day += dt.timedelta(days=7)
+
+    def week_image(start: dt.date):
+        window = collection.filterDate(start.isoformat(), (start + dt.timedelta(days=7)).isoformat())
+        return (
+            window.select("temperature_2m").mean().subtract(273.15).rename("t2m_mean")
+            .addBands(window.select("temperature_2m_max").mean().subtract(273.15).rename("t2m_max"))
+            .addBands(window.select("temperature_2m_min").mean().subtract(273.15).rename("t2m_min"))
+            .addBands(relative_humidity_collection(window).mean().rename("rh_mean"))
+            .addBands(window.select("total_precipitation_sum").sum().multiply(1000).rename("precip_sum"))
+            .set("week", start.isoformat())
+        )
+
+    region_features = ee.FeatureCollection(
+        [ee.Feature(ee.Geometry(r["geometry"]), {"code": r["code"]}) for r in regions]
+    )
+    rows: list[dict] = []
+    columns = ["t2m_mean", "t2m_max", "t2m_min", "rh_mean", "precip_sum"]
+
+    for start in range(0, len(week_starts), week_chunk):
+        batch = week_starts[start : start + week_chunk]
+        weeks = ee.ImageCollection([week_image(w) for w in batch])
+        payload = (
+            weeks.map(
+                lambda image: image.reduceRegions(
+                    collection=region_features,
+                    reducer=ee.Reducer.mean(),
+                    scale=11132,
+                    tileScale=8,
+                ).map(lambda feature: feature.set("week", image.get("week")))
+            )
+            .flatten()
+            .getInfo()
+        )
+        for feature in payload["features"]:
+            properties = feature["properties"]
+            if all(properties.get(c) is None for c in columns):
+                continue  # a week with no data (the turn of the year)
+            monday = dt.date.fromisoformat(properties["week"])
+            iso_year, iso_week, _ = monday.isocalendar()
+            days = sum(
+                1
+                for offset in range(7)
+                if (monday + dt.timedelta(days=offset)).year == year
+            )
+            rows.append(
+                {
+                    "region": properties["code"],
+                    "iso_year": iso_year,
+                    "iso_week": iso_week,
+                    "week_start": monday.isoformat(),
+                    "days": days,
+                    **{
+                        column: round(float(properties[column]), 3)
+                        if properties.get(column) is not None
+                        else ""
+                        for column in columns
+                    },
+                }
+            )
+        print(
+            f"    weeks {min(start + week_chunk, len(week_starts))}/{len(week_starts)} "
+            f"({len(rows)} rows)",
+            flush=True,
+        )
+    rows.sort(key=lambda r: (r["region"], r["week_start"]))
+    return rows
 
 
 def write_csv(rows: list[dict], path: Path, fields: list[str]) -> None:

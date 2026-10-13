@@ -40,6 +40,7 @@ WEEKLY_FIELDS = [
     "t2m_max",
     "t2m_min",
     "d2m_mean",
+    "rh_mean",
     "precip_sum",
 ]
 SEASON_FIELDS = [
@@ -50,6 +51,8 @@ SEASON_FIELDS = [
     "jjas_t2m_mean",
     "jjas_t2m_max",
     "jjas_precip_sum",
+    "spring_rh_mean",
+    "jjas_rh_mean",
 ]
 
 
@@ -102,8 +105,26 @@ def main() -> int:
         weeks = sorted({(row["iso_year"], row["iso_week"]) for row in weekly})
         print(f"  {len(regions)} regions x {len(weeks)} ISO weeks")
     else:
-        print("3/3 season summary (Earth Engine; weekly table needs the CDS download)")
-        climate.write_csv(climate.season_summary_from_ee(regions, args.year), season_path, SEASON_FIELDS)
+        print("3/3 weekly table + season summary (Earth Engine)")
+        weekly_path = ROOT / f"data/interim/italy_{args.year}_weekly_climate.csv"
+        weekly = climate.weekly_table_from_ee(regions, args.year)
+        climate.write_csv(weekly, weekly_path, WEEKLY_FIELDS)
+        season = climate.season_summary_from_ee(regions, args.year)
+        climate.write_csv(season, season_path, SEASON_FIELDS)
+        # Cross-check: the season summary rebuilt from the weekly table should
+        # match the one computed on the raw window. A large gap means one of the
+        # two aggregations is wrong, so it is reported rather than assumed.
+        derived = {row["region"]: row for row in climate.season_summary(weekly)}
+        for field in ("spring_t2m_mean", "jjas_t2m_mean", "jjas_precip_sum"):
+            direct = {row["region"]: row.get(field) for row in season}
+            gaps = [
+                abs(direct[code] - derived[code][field])
+                for code in direct
+                if isinstance(direct[code], (int, float))
+                and isinstance(derived.get(code, {}).get(field), (int, float))
+            ]
+            if gaps:
+                print(f"  check {field}: mean |weekly - window| = {sum(gaps)/len(gaps):.3f}, max {max(gaps):.3f}")
     season_path.with_suffix(".meta.json").write_text(json.dumps(provenance, indent=2))
     print(f"  provenance: {season_path.with_suffix('.meta.json').name} ({provenance['source']})")
     return 0

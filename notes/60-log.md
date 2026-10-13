@@ -159,3 +159,23 @@ them — which is the argument for the multi-country panel.
 Trap recorded: `reduceRegions` does not prefix a single band's output with the
 band name (`reduceRegion` does), so an unnamed combined reducer silently returned
 an empty elevation column until output names were set explicitly.
+
+## [2026-10-13] ingest | Panel feature groups closed: weekly climate, humidity, NDVI, elderly share
+Four columns finished the season slice (34 columns, 107 regions, no blanks) and
+built the weekly grain: elderly share (Eurostat Y_GE65 — median 25.2 %, and level
+between affected and unaffected at 24.7 vs 25.4 %), relative humidity from the
+ERA5 dewpoint (affected regions more humid in summer, 71.1 % vs 66.0 %), MODIS
+NDVI (spring 0.60 vs 0.65, summer 0.65 vs 0.62), and the region × ISO-week
+climate table — 5,671 rows, 53 s, from Earth Engine because the Copernicus
+request is still sitting accepted in their queue hours later.
+
+The weekly table exposed a real methodological seam, now measured rather than
+hidden: ISO-week windows run about four days wider than calendar seasons, so
+rebuilding the season summary from the weekly rows differs from the exact-window
+summary by 0.10 °C (spring), 0.28 °C (summer) and 37 mm of summer rain. Both
+grains are documented in 42.
+
+Two traps: Eurostat's five-year age bands do not exist in this dataset (a bad age
+code returns an empty selection, not an error), and the slice builder's fetch()
+had the same stale-CA-bundle exposure the vintage harvester hit — now fixed with
+a certifi-preferred context.
