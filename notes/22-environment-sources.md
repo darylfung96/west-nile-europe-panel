@@ -31,13 +31,37 @@ inside the boundary, divide by the region's pixels.
   [`../scripts/build_italy_landcover.py`](../scripts/build_italy_landcover.py) —
   29 s for 107 regions including elevation.
 
+## Vegetation — MODIS NDVI (Earth Engine)
+
+Verified 2026-10-13. `MODIS/061/MOD13Q1`: 16-day composites at 250 m from 2000
+onwards, so the same code runs for every year of the panel. DN × 1e-4 gives NDVI;
+window means are taken for the same seasons as the climate features (April–May,
+June–September) plus the growing-season peak. Chosen over Sentinel-2 because the
+record has to stretch back to 2011 — greenness averaged over a season is a habitat
+proxy, not a monitoring product.
+
+Validation: the greenest summer regions are the forested Ligurian Apennines and
+the Alpine provinces (Genova 0.82, Bolzano 0.81, Savona 0.80); the barest are the
+dry Sardinian provinces (0.26–0.34) — the gradient the geography predicts.
+
+## Population structure — Eurostat age bands
+
+`demo_r_pjanaggr3` carries four age classes (`Y_LT15`, `Y15-64`, `Y_GE65`, `UNK`)
+alongside `TOTAL`, so the elderly share is one extra request on the same table
+rather than a new source. The five-year bands are *not* in this dataset: asking
+for `Y65-69` returns an empty selection rather than an error, so the loader tests
+the response. 2024: median 25.2 %, range 19.3–30.1 % (highest in Biella).
+
 ## Climate — ERA5-Land
 
 Land-surface reanalysis, ~9 km (0.1° grid), 1940–present. Verified 2026-10-13.
 
 - **Variables** (daily statistics of the hourly fields): 2 m temperature
   (mean/max/min), 2 m dewpoint temperature, total precipitation. Values arrive in
-  kelvin and metres; the module converts to °C and mm.
+  kelvin and metres; the module converts to °C and mm. **Humidity is derived, not
+  requested**: the dewpoint goes through the Magnus formula, computed day by day
+  on the Earth Engine route so the average is an average of humidity rather than a
+  humidity of averages.
 - **Two routes to the same ECMWF product.** Copernicus CDS
   (`derived-era5-land-daily-statistics`, `cdsapi`) is the source of record —
   authoritative, and the only route that also exposes hourly fields for heat

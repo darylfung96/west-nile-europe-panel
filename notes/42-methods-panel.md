@@ -14,7 +14,7 @@ Source caveats live on the source pages ([21](21-ecdc-access.md),
 | Water | Earth Engine zonal statistic | region | 107 |
 | Outcome | ECDC `place_code` | region-season (cumulative) | 38 affected in 2024 |
 
-## Water features in the slice
+## Features in the slice
 
 | Column | Meaning |
 |---|---|
@@ -23,8 +23,11 @@ Source caveats live on the source pages ([21](21-ecdc-access.md),
 | `summer_wet_months` | within-summer persistence: how many of the 21 summer months held water |
 | `summer_water_std` | between-year variability — permanent water barely moves, temporary water swings with the rain |
 | `summer_water_km2` | mean summer water extent in km² |
+| `elderly_fraction` | share of the population aged 65+ (Eurostat `Y_GE65`), the group that carries WNV severity |
 | `lc_*_fraction` | CORINE 2018 share of the region in agriculture, irrigated land, rice paddies, wetland, water, urban, forest (nested: agriculture ⊃ irrigated ⊃ rice) |
 | `elevation_mean_m`, `elevation_min_m` | terrain from SRTM, which stratifies the lowland plains from the hills |
+| `spring_ndvi_mean`, `jjas_ndvi_mean` | MODIS NDVI for the same windows — seasonal vegetation, not land cover |
+| `spring_rh_mean`, `jjas_rh_mean` | relative humidity from the ERA5 dewpoint (Magnus formula) |
 | `spring_t2m_mean`, `spring_precip_sum` | April–May temperature and rainfall — the early-season breeding window |
 | `jjas_t2m_mean`, `jjas_t2m_max`, `jjas_precip_sum` | June–September temperature and rainfall — the transmission window |
 
@@ -48,7 +51,9 @@ two minutes when refreshed, the climate summary 20 s). Regenerable with
 | NUTS3 regions | 107 |
 | … with population | 107 |
 | … with water statistics | 107 |
+| … with an elderly share | 107 |
 | … with land cover | 107 (CORINE 2018 + SRTM) |
+| … with vegetation | 107 (MODIS NDVI) |
 | … with climate statistics | 107 (season summaries; the region × week table waits on the CDS download) |
 | … affected in 2024 | 38 (36 %) |
 | ECDC codes unmatched to a boundary | **0** |
@@ -67,6 +72,11 @@ water 10.4 vs 8.0 km², **inter-annual water variability 0.0008 vs 0.0004 — tw
 as unstable in affected regions** — and **spring rainfall 293 vs 167 mm**
 (summer 421 vs 275 mm). Temperature separates nothing: spring 14.8 vs 14.6 °C,
 summer 23.05 vs 23.12 °C.
+
+The newer columns separate them less, and that is informative: **elderly share
+is level** (24.7 % vs 25.4 %), **summer humidity is higher** in affected regions
+(71.1 % vs 66.0 %) while spring NDVI is *lower* (0.60 vs 0.65) — consistent with
+agricultural lowlands being greener later but less vegetated in April–May.
 
 Land cover separates them more sharply than anything else so far:
 **agriculture 66 % vs 50 %**, forest 23 % vs 33 %, **mean elevation 242 m vs
@@ -118,9 +128,22 @@ week table comes from the same module once the Copernicus download clears.
   geodesically from the boundary geometry (validated against published province
   areas: within 0.3 %).
 - **Copernicus queues large requests.** A year of ERA5-Land daily statistics for
-  one country waits tens of minutes in the CDS queue, and several at once are
-  rejected outright ("number of queued requests is temporarily limited"), so the
-  fetch runs as one background job. The slice takes its season climate from Earth
-  Engine's copy of the same product (`ECMWF/ERA5_LAND/DAILY_AGGR`) — 19 s for 107
-  regions — and records which route produced the numbers in
-  `italy_2024_climate_season.meta.json`.
+  one country is *accepted* and then waits — observed at hours on 2026-10-13,
+  congestion on their side rather than a fault — and several at once are rejected
+  outright ("number of queued requests is temporarily limited"). So the fetch runs
+  as one background job, and the slice takes its climate from Earth Engine's copy
+  of the same product (`ECMWF/ERA5_LAND/DAILY_AGGR`), recording the route in a
+  provenance sidecar beside each table.
+- **Land cover is a 2018 snapshot and structural.** It says what a region is made
+  of (CORINE v20.18, a fixed classification), not what the forecast season looked
+  like, which is why it can be reused every year without leaking.
+  `lc_agriculture_fraction` **contains** `lc_irrigated_fraction`, which contains
+  `lc_rice_fraction` — nested, not exclusive.
+- **Two climate grains, measured apart.** The season summary uses exact calendar
+  windows (April–May, June–September). The region × ISO-week table —
+  `italy_<year>_weekly_climate.csv`, the nowcasting grain — aggregates by ISO
+  week, whose Monday-based windows run about four days wider. Rebuilding the
+  season summary *from the weekly rows* differs by 0.10 °C (spring temperature),
+  0.28 °C (summer) and 37 mm of summer rain on average, all of it the window
+  edge. Both are kept and the gap is measured, because a reviewer will ask which
+  grain a feature came from.

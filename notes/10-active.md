@@ -25,6 +25,10 @@ Current workstream state. **This is the single canonical list of next actions**;
   The official archive is now **harvested**: 117 snapshots (2016-W41 → 2020-W49),
   863,130 rows, cumulative-within-season counts plus a categorical memory that
   reaches back to 2011 ([21-ecdc-access](21-ecdc-access.md)).
+- **The panel's feature groups are built** (2026-10-13): population and age
+  structure, water, land cover and terrain, climate (season **and** ISO week) and
+  vegetation — 34 columns per region, zero unmatched keys
+  ([42-methods-panel](42-methods-panel.md)).
 - **All three accounts live and verified** (2026-10-13): Zenodo (HTTP 200), CDS
   (ERA5-Land licence accepted; test download succeeded), Earth Engine (project
   `westnile`, registered; Global Surface Water zonal statistics return).
@@ -44,7 +48,7 @@ Current workstream state. **This is the single canonical list of next actions**;
 1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
 3. **Finish the climate layer, then scale the slice.** The season summary is joined; the region × week table lands when the background CDS download clears (`make climate`, then `--source cds`). Then repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
-   Remaining panel columns, all cheap: Eurostat age bands (elderly fraction), humidity surfaced from the dewpoint already downloaded, and the CORINE 2012 vintage if a land-cover *change* feature is ever wanted.
+   Closed since: the weekly climate grain, humidity, elderly share and NDVI are all in. What is *not* in the panel is there by decision, not omission — 2024 case counts (binary only) and history/lag features (modelling, not panel).
 4. **Verify the Atlas archive against a published annual figure, then fold it into the panel.** Harvested 2026-10-13; the 2020 total already matches the published season (333 cases, 64 regions). Remaining: reconcile its region codes with the app vintages at the season boundary (the two overlap in 2020, and CURRENT is stale), then treat it as the pre-2021 outcome series.
 5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
 6. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
