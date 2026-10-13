@@ -1,0 +1,78 @@
+# 21 — ECDC data access
+
+Everything the programme knows about obtaining ECDC West Nile virus data.
+Verified hands-on on **2026-10-12** unless stated otherwise.
+
+## The open route: Atlas REST API (primary)
+
+Base: `https://atlas.ecdc.europa.eu/public/AtlasService/rest` — no account, no
+request. The Atlas web application calls exactly these endpoints.
+
+| Endpoint | What it returns |
+|---|---|
+| `GetHealthTopics` | all topics; **West Nile virus infection = Id 60, Code `WNF`** |
+| `GetDatasets` | all datasets; **`CURRENT.WNF.WEEKLY` = Id 138**, plus ~159 dated WNV datasets |
+| `GetPopulationsForHealthTopicAndDataset?datasetId=138&healthtopicId=60` | `All seasons`, `Current season` |
+| `GetIndicatorMeasuresForHealthTopicDatasetAndPopulation?datasetId=138&healthtopicId=60&measurePopulation=Current season` | the measures (see below) |
+| `GetMeasuresResultsExportFile?healthTopicId=60&datasetId=138&measurePopulation=…&measureIds=…&measureTypes=I,Q&geoCodes=…&geoLevel=1&timeUnit=W&downloadTokenId=…` | **CSV export** |
+
+**Measures available for WNV:** `ALL.CONFIRMED.CUMULATIVE.COUNT`,
+`ALL.COUNT`, `ALL.CUMULATIVE.COUNT`, `ALL.FIRSTCASEREPORTED`, `ALL.POPULATION`,
+and — importantly — `BIRDS.CUMULATIVE.COUNT` and `EQUIDAE.CUMULATIVE.COUNT`
+(the animal/One-Health data).
+
+**Parameter quirks (learned the hard way):** `measurePopulation` takes the
+**label string** (`Current season`, `All seasons`), not its index;
+`measureIds` takes the numeric measure **Id** (e.g. 454983 for confirmed
+cumulative); `geoLevel=1` is *Subnational unit (NUTS3/GAUL1)*, `2` is Country;
+`timeUnit=W` is Week. CSV columns:
+`HealthTopic, Population, Indicator, Unit, Time, RegionCode, RegionName, NumValue, TxtValue`.
+
+**Demonstrated:** one call returned **802 rows** of confirmed human cases at
+NUTS3 × week (e.g. `RO222 Buzau, 2020-W25`). The service is rate-sensitive —
+transient 503s during rapid probing; the extractor must pace requests.
+
+## The official vintage archive
+
+`GetDatasets` lists ~159 WNV datasets: one **per week for 2015–2020**
+(`2018-W46.WNF.WEEKLY`, Id 766, …) plus `CURRENT.WNF.WEEKLY`.
+These are ECDC's own stored weekly snapshots — the revision history, with better
+provenance than web-archive captures. **Coverage gap: no 2011–2014 datasets.**
+
+## The current era: weekly and monthly report apps
+
+- `wnv-weekly.ecdc.europa.eu` — 2021–2026 seasons. The page embeds its dataset
+  as parallel JSON column arrays; parsed by
+  [`../src/wnv/vintages.py`](../src/wnv/vintages.py), tested by
+  [`../tests/test_vintages.py`](../tests/test_vintages.py) (5/5, including the
+  Napoli 4 → 72 revision). Columns: country, place code, region,
+  newly affected, probable cases, confirmed cases.
+- `wnv-monthly.ecdc.europa.eu` — monthly, with animal-outbreak context.
+- Both must be **captured weekly during the season**; unharvested weeks are lost.
+
+## Secondary routes
+
+- **Hosted ArcGIS layers** (queryable, cumulative snapshots with no time field):
+  `Hosted/Humaninfectionsrepo_from2013` (249 regions),
+  `Hosted/Human_cases_reported_past_season` (119),
+  `Hosted/Humaninfectionsreported_current_test` (154). Useful as cross-checks.
+- **Locked:** the `/WNV/` feature services expose schema but refuse queries.
+- **EU Open Data Portal** record for WNV is stale (last updated 2021).
+
+## What the data can and cannot support
+
+- Region-level counts are **cumulative per season**, not tabulated by week of
+  illness onset — so region-level work targets season totals, and week-level
+  triangles are a country-level exercise (see [40-methods-nowcasting](40-methods-nowcasting.md)).
+- ECDC **discards cases** missing `Imported`, `CaseClassification` or
+  `PlaceOfInfection` (NUTS3/GAUL2) from its weekly map — a completeness caveat.
+- **Request policy (ECDC, 2026):** third-party access to *case-based* data is
+  **suspended** (legal review, Regulation (EU) 2022/2371); *aggregate* requests
+  continue to be processed (form + `data.access@ecdc.europa.eu`; required credit:
+  *"Data provided by ECDC based on data reported by EU/EEA Member States."*).
+  The open API makes a request unnecessary for the quantities we need.
+
+## Harvest routes in the repo
+
+`raw/ecdc_atlas/` (API exports) and `raw/ecdc_weekly/` (app captures) →
+`interim/`. See [`../data/README.md`](../data/README.md).

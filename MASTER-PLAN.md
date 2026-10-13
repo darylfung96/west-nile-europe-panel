@@ -137,6 +137,7 @@ Two consequences that shape the work plan:
 | Understand the whole programme in 10 minutes | This file |
 | Understand the repository architecture and data flow | `docs/architecture.md` |
 | Recall settled decisions (indexed by memory) | `notes/05-standing-decisions.md` |
+| Browse the project wiki (agent-maintained knowledge layer; schema in `AGENTS.md`) | `notes/00-index.md` |
 | See the vision for Paper 1 in detail (scope, sources, water features, phases) | `papers/paper-1-data-panel/PLAN.md` |
 | Sign off (or review) the Paper 1 scope — draft ready | `papers/paper-1-data-panel/SCOPE.md` |
 | See Paper 3's full methods (nowcasting), phases, glossary | `papers/paper-3-nowcasting/PLAN.md` |
