@@ -10,8 +10,11 @@ Current workstream state. **This is the single canonical list of next actions**;
 - **Working code**: `src/wnv/vintages.py` parses the archived ECDC weekly
   snapshots; `make test` passes 5/5 (including the revision reproduction);
   `make extract` writes `data/interim/vintages_long.csv` (2 vintages, 154 rows).
-- **Data on disk**: two 2025 vintages in `data/raw/ecdc_weekly/` (7 Aug, 27 Sep);
-  the 7 Aug file was recovered from a gzip Wayback capture.
+- **Weekly capture built, archive pulled** (2026-10-13):
+  `scripts/harvest_ecdc_vintages.py` captures the live report and recovers
+  archived ones; **30 vintages** now cover the 2024, 2025 and 2026 seasons in
+  `data/raw/ecdc_weekly/`, all parsed by `make extract`. The parser handles every
+  page layout seen since 2024 — including empty early-season weeks.
 - **Plans**: complete for all three papers; numbering settled 2026-10-09
   (Paper 1 panel, Paper 2 transferability, Paper 3 nowcasting).
 - **Real data secured without a request** (2026-10-12): the ECDC Atlas REST API
@@ -27,7 +30,7 @@ Current workstream state. **This is the single canonical list of next actions**;
 1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
 3. **Create the accounts** — Copernicus CDS, Earth Engine, Zenodo.
-4. **Build the Atlas API extractor** (2015–2020 human + animal) and keep the 2021+ weekly capture running — **the only time-critical item** (the season is ending; unarchived weeks are lost).
+4. **Schedule the weekly live capture** (`make capture`; the 2026 season is still running) and **build the Atlas API extractor** (2015–2020 human + animal) — the capture is the only time-critical piece.
 5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
 6. **Italy × 2024 vertical slice** — the dataset gate before scaling.
 7. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.

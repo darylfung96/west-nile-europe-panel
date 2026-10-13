@@ -53,3 +53,14 @@ licence/outputs) plus the modelling target (≥1 locally acquired case) and the
 forecast-date safety rule are now frozen. The supervisor's counter-signature
 remains pending and does not block the build. Any in-scope additions go to the
 v2 wishlist rather than into v1.
+
+## [2026-10-13] ingest | 30 ECDC weekly vintages archived (2024–2026)
+Harvested every reachable capture of the weekly report app: 9 vintages for 2024,
+11 for 2025, 10 for 2026, plus the live capture of 12 October 2026 — 30 in
+total, all parsed by `make extract`. Region counts grow within each season
+(2024: 7→211, 2025: 0→157, 2026: 1→208 so far), which is the revision signal
+Paper 3 needs. The parser is now layout-agnostic (columns named from their
+contents, so all three page layouts since 2024 map to one schema) and treats an
+empty early-season week as an empty vintage rather than an error. Tooling:
+`scripts/harvest_ecdc_vintages.py` (`--mode live`, `--mode wayback`),
+`make capture`, `make capture-archive`; 8/8 tests pass.

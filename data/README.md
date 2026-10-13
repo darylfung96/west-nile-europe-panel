@@ -25,17 +25,25 @@ vintages measures how much the official picture is revised upward after the
 fact — the core evidence for Paper 3 (nowcasting), and the source of the
 "as reported at the time" labels used by Paper 2 (transferability).
 
-| File | What it is | As-of date |
-|---|---|---|
-| `vintage_2025-08-07.html` | Archived copy of the ECDC weekly report application, retrieved via the Internet Archive Wayback Machine (decompressed from the Wayback gzip capture — same bytes the browser received) | 7 August 2025 |
-| `vintage_2025-09-27.html` | Archived copy, same source, stored as retrieved | 27 September 2025 |
+**Coverage** (as of 13 October 2026): **30 vintages spanning three seasons**, all
+parsed by `make extract`:
 
-**Provenance.** The `.html` files are Wayback Machine captures of ECDC's public
-weekly report application (`wnv-weekly.ecdc.europa.eu`); the 7 August capture
-arrived gzip-compressed from the archive and is stored decompressed. The
-underlying data are ECDC surveillance figures, published openly; attribution to
-ECDC is required under their reuse policy. Capture timestamps can be recovered
-from the Internet Archive by searching the source URL.
+| Season | Vintages | Affected regions, first → last capture |
+|---|---|---|
+| 2024 | 9 (25 Jul – 30 Dec) | 7 → 211 |
+| 2025 | 11 (5 Jul – 23 Dec) | 0 → 157 |
+| 2026 | 10 (23 Jan – 12 Oct) | 1 → 208 (season ongoing) |
+
+Each file is named by the report's as-of date (live captures use the capture
+date, which is a close proxy). The 7 August 2025 capture arrived
+gzip-compressed from the archive and is stored decompressed; the rest are stored
+as retrieved.
+
+**Provenance.** The `.html` files are captures of ECDC's public weekly report
+application (`wnv-weekly.ecdc.europa.eu`) — live fetches for the current season,
+Internet Archive captures for earlier weeks. The underlying data are ECDC
+surveillance figures, published openly; attribution to ECDC is required under
+their reuse policy.
 
 **What the comparison shows** (measured 30 September 2026, reproduced by
 `tests/test_vintages.py`):
@@ -53,21 +61,32 @@ make extract        # data/raw/ecdc_weekly/*.html -> data/interim/vintages_long.
 
 The parser lives in `src/wnv/vintages.py` and is standard-library only.
 
-## Planned harvesting (Paper 1, Phase 0–2)
+## Harvesting
 
-Two routes, both open, no data request required:
+Two routes, both open — no data request is needed.
 
-1. **ECDC Atlas REST API (primary, 2015–2020).** Official NUTS3 × week export of
-   human cases plus bird and equid outbreak counts
-   (`atlas.ecdc.europa.eu/public/AtlasService/rest`). Pulled by an extractor
-   script, paced to respect the service.
-2. **Weekly report app (2021–2026).** Archived every week of the transmission
-   season while the season runs, plus web-archive snapshots for past weeks; the
-   monthly app (`wnv-monthly.ecdc.europa.eu`) adds the animal context.
+**Weekly report app (2021–2026, and every future season).** The capture tool is
+`scripts/harvest_ecdc_vintages.py`:
 
-Output conventions: `raw/ecdc_weekly/vintage_<as-of-date>.html` for app captures,
-`raw/ecdc_atlas/<dataset>_<retrieved>.csv` for API exports, both parsed into
-`interim/`.
+```bash
+python3 scripts/harvest_ecdc_vintages.py --mode live     # this week's snapshot
+python3 scripts/harvest_ecdc_vintages.py --mode wayback  # recover past captures
+make capture                                             # live capture + rebuild the table
+```
+
+Run the live capture **every week of the transmission season** — unarchived weeks
+are lost permanently. The script never overwrites an existing vintage, skips
+captures already on disk, and paces its archive requests.
+
+**ECDC Atlas REST API (2015–2020 official).** NUTS3 × week human cases plus bird
+and equid outbreak counts (`atlas.ecdc.europa.eu/public/AtlasService/rest`).
+Extractor to be built (`scripts/extract_atlas.py`), exporting to
+`raw/ecdc_atlas/`.
+
+The parser (`src/wnv/vintages.py`) is layout-agnostic: it names columns from
+their contents, so all three page layouts seen since 2024 map to one schema, and
+an early-season week with no affected regions parses as an empty vintage rather
+than an error.
 
 ## Rules for this directory
 
