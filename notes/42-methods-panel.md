@@ -23,6 +23,8 @@ Source caveats live on the source pages ([21](21-ecdc-access.md),
 | `summer_wet_months` | within-summer persistence: how many of the 21 summer months held water |
 | `summer_water_std` | between-year variability — permanent water barely moves, temporary water swings with the rain |
 | `summer_water_km2` | mean summer water extent in km² |
+| `lc_*_fraction` | CORINE 2018 share of the region in agriculture, irrigated land, rice paddies, wetland, water, urban, forest (nested: agriculture ⊃ irrigated ⊃ rice) |
+| `elevation_mean_m`, `elevation_min_m` | terrain from SRTM, which stratifies the lowland plains from the hills |
 | `spring_t2m_mean`, `spring_precip_sum` | April–May temperature and rainfall — the early-season breeding window |
 | `jjas_t2m_mean`, `jjas_t2m_max`, `jjas_precip_sum` | June–September temperature and rainfall — the transmission window |
 
@@ -46,6 +48,7 @@ two minutes when refreshed, the climate summary 20 s). Regenerable with
 | NUTS3 regions | 107 |
 | … with population | 107 |
 | … with water statistics | 107 |
+| … with land cover | 107 (CORINE 2018 + SRTM) |
 | … with climate statistics | 107 (season summaries; the region × week table waits on the CDS download) |
 | … affected in 2024 | 38 (36 %) |
 | ECDC codes unmatched to a boundary | **0** |
@@ -63,7 +66,16 @@ unaffected regions (medians): population density 212 vs 162 per km², summer
 water 10.4 vs 8.0 km², **inter-annual water variability 0.0008 vs 0.0004 — twice
 as unstable in affected regions** — and **spring rainfall 293 vs 167 mm**
 (summer 421 vs 275 mm). Temperature separates nothing: spring 14.8 vs 14.6 °C,
-summer 23.05 vs 23.12 °C. The most unstable summer water sits in
+summer 23.05 vs 23.12 °C.
+
+Land cover separates them more sharply than anything else so far:
+**agriculture 66 % vs 50 %**, forest 23 % vs 33 %, **mean elevation 242 m vs
+485 m**. Sorting by terrain alone: **51 % of the 43 lowland regions (< 300 m) were
+affected against 25 % of the 64 upland ones.** Sparse habitats behave as
+presence/absence rather than dose — rice paddies above 0.5 % of area in 24 % of
+affected regions vs 4 % of unaffected — and rice is *not* monotonic: the three
+most rice-heavy provinces (Vercelli 39 %, Novara 34 %, Biella 5 %) were all
+unaffected, while Pavia (36 %), Milano (10 %), Ferrara (6 %) were. The most unstable summer water sits in
 the irrigated and riverine north (Gorizia, Venezia, Rovigo, Pavia — the rice
 paddies, Udine); the most stable is in urbanised or dry regions (Monza, Pescara,
 Isernia). Long-term water *occurrence* runs the other way — 77.9 % vs 85.1 % —
@@ -72,8 +84,16 @@ and seasonality is nearly equal (9.1 vs 9.7 months).
 The shape of the signal is therefore **people, rain, and unstable seasonal water
 — not permanent water, and not temperature** — which is the mechanism the
 clinician predicted and the Californian work found (irrigation decoupling local
-water from rainfall). One country-season cannot carry that claim; it sets the
-hypothesis for the multi-country, multi-year analysis.
+water from rainfall).
+
+**The confound to keep in view.** Land cover shows that the affected set is
+essentially the *lowland agricultural plain*: an irrigated, densely populated
+flatland whose hills behind it are forested and unaffected. Elevation, land
+cover, rainfall and population are all pointing at the same place, so the single
+country-season cannot separate "irrigated habitat" from "lowland agriculture
+with people in it" — or from "the plain where the mosquito species lives". That
+is exactly what the multi-country, multi-year panel is for, and it is why the
+features are recorded separately rather than collapsed into an index.
 
 ## What the gate proved, and what it did not
 

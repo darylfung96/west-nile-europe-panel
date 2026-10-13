@@ -138,3 +138,24 @@ published season. The `All seasons` population is a categorical memory ("Cases
 reported during 2011–2016") and is the only source we hold that touches
 2011–2014, where weekly datasets do not exist. Animal layers are thin and
 country-dependent (2020: 42 regions with equid outbreaks, one with bird).
+
+## [2026-10-13] ingest | Land cover and terrain in the slice (CORINE 2018 + SRTM)
+The panel's land-cover group is built: CORINE 2018 fractions (agriculture,
+irrigated, rice, wetland, water, urban, forest) and SRTM elevation per NUTS3, 29 s
+for 107 regions, joined into the slice — 29 columns now, still zero unmatched
+keys. Validation: rice lights up the Po paddy belt (Vercelli 39 %, Pavia 36 %,
+Novara 34 %), inland water peaks on the lake provinces (Lecco 9.2 %, Varese
+8.8 %, Como 8.4 %), urban on Monza/Milano/Napoli, elevation on Aosta (2,102 m mean,
+4,658 m max) down to the Po delta at 0–1 m.
+
+What it changes: the affected regions are the lowland agricultural plain —
+agriculture 66 % vs 50 %, forest 23 % vs 33 %, mean elevation 242 m vs 485 m, and
+half the lowlands affected against a quarter of the uplands. Rice is not
+monotonic (the three most rice-heavy provinces were unaffected). The honest
+reading is a confound, not a mechanism: terrain, land cover, rainfall and
+population all point at the same plain, and one country-season cannot separate
+them — which is the argument for the multi-country panel.
+
+Trap recorded: `reduceRegions` does not prefix a single band's output with the
+band name (`reduceRegion` does), so an unnamed combined reducer silently returned
+an empty elevation column until output names were set explicitly.

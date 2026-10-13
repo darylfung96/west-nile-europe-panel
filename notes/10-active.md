@@ -29,10 +29,12 @@ Current workstream state. **This is the single canonical list of next actions**;
   (ERA5-Land licence accepted; test download succeeded), Earth Engine (project
   `westnile`, registered; Global Surface Water zonal statistics return).
 - **Italy × 2024 vertical slice built** (2026-10-13): 107 NUTS3 regions joined to
-  population, water, climate and outcome with **zero unmatched keys**; 38 regions
-  (36 %) affected in 2024. The first look separates affected regions by rainfall
-  and unstable seasonal water rather than by permanent water or temperature.
-  Method, validation and constraints: [42-methods-panel](42-methods-panel.md).
+  population, water, land cover, climate and outcome with **zero unmatched keys**;
+  38 regions (36 %) affected in 2024. Affected regions are the lowland
+  agricultural plain — agriculture 66 % vs 50 %, mean elevation 242 m vs 485 m,
+  half the lowlands affected against a quarter of the uplands — with more rain and
+  more unstable seasonal water, and no temperature difference. Method, validation
+  and constraints: [42-methods-panel](42-methods-panel.md).
 - **Scope approved** (2026-10-12): `papers/paper-1-data-panel/SCOPE.md` signed
   by the programme lead; supervisor's counter-signature pending and not blocking.
   The five decisions plus the modelling target and forecast-date rule are frozen.
@@ -41,7 +43,8 @@ Current workstream state. **This is the single canonical list of next actions**;
 
 1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
-3. **Finish the climate layer, then scale the slice.** The season summary is joined; the region × week table lands when the background CDS download clears (`make climate`, then `--source cds`). After that, repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
+3. **Finish the climate layer, then scale the slice.** The season summary is joined; the region × week table lands when the background CDS download clears (`make climate`, then `--source cds`). Then repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
+   Remaining panel columns, all cheap: Eurostat age bands (elderly fraction), humidity surfaced from the dewpoint already downloaded, and the CORINE 2012 vintage if a land-cover *change* feature is ever wanted.
 4. **Verify the Atlas archive against a published annual figure, then fold it into the panel.** Harvested 2026-10-13; the 2020 total already matches the published season (333 cases, 64 regions). Remaining: reconcile its region codes with the app vintages at the season boundary (the two overlap in 2020, and CURRENT is stale), then treat it as the pre-2021 outcome series.
 5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
 6. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.

@@ -365,6 +365,17 @@ def main() -> int:
     outcome, meta = load_outcome(args.year, args.country)
     print(f"  {len(outcome)} affected regions in the final vintage {meta['last_vintage']}")
 
+    cover_path = INTERIM / f"italy_{args.year}_landcover.csv"
+    cover: dict[str, dict] = {}
+    if cover_path.exists():
+        with cover_path.open() as handle:
+            cover = {row["region"]: row for row in csv.DictReader(handle)}
+        cover_meta = json.loads(cover_path.with_suffix(".meta.json").read_text()) if cover_path.with_suffix(".meta.json").exists() else {}
+        print(f"  land cover: {len(cover)} regions from {cover_path.name} "
+              f"({cover_meta.get('landcover', 'source unrecorded').split('/')[-1]})")
+    else:
+        print("  land cover: not built yet — run `make landcover`")
+
     climate_path = INTERIM / f"italy_{args.year}_climate_season.csv"
     climate_meta: dict = {}
     climate: dict[str, dict] = {}
@@ -393,6 +404,15 @@ def main() -> int:
         "summer_wet_months",
         "summer_water_std",
         "summer_water_km2",
+        "lc_agriculture_fraction",
+        "lc_irrigated_fraction",
+        "lc_rice_fraction",
+        "lc_wetland_fraction",
+        "lc_water_fraction",
+        "lc_urban_fraction",
+        "lc_forest_fraction",
+        "elevation_mean_m",
+        "elevation_min_m",
         "spring_t2m_mean",
         "spring_precip_sum",
         "jjas_t2m_mean",
@@ -401,6 +421,17 @@ def main() -> int:
         "affected",
         "first_reported",
         "region_name_ecdc",
+    ]
+    cover_fields = [
+        "lc_agriculture_fraction",
+        "lc_irrigated_fraction",
+        "lc_rice_fraction",
+        "lc_wetland_fraction",
+        "lc_water_fraction",
+        "lc_urban_fraction",
+        "lc_forest_fraction",
+        "elevation_mean_m",
+        "elevation_min_m",
     ]
     climate_fields = [
         "spring_t2m_mean",
@@ -435,6 +466,7 @@ def main() -> int:
                 "summer_wet_months": rnd(record.get("summer_wet_months")),
                 "summer_water_std": rnd(record.get("summer_water_std"), 4),
                 "summer_water_km2": rnd(water_km2),
+                **{field: cover.get(code, {}).get(field, "") for field in cover_fields},
                 **{field: climate.get(code, {}).get(field, "") for field in climate_fields},
                 "affected": outcome.get(code, {}).get("affected", 0),
                 "first_reported": outcome.get(code, {}).get("first_reported", ""),
@@ -465,6 +497,7 @@ the Earth Engine layer.
 | Boundaries | GISCO NUTS 2021, 1:1M, level 3 (areas computed geodesically — GISCO leaves `AREA_KM2` empty for Italy) | `{GISCO_PATH.name}`, sha256 `{sha_digest(GISCO_PATH)[:16]}…` |
 | Population | Eurostat `demo_r_pjanaggr3`, 1 Jan {args.year} | sha256 `{sha_digest(EUROSTAT_PATH)[:16]}…` |
 | Water | JRC Global Surface Water `GSW1_4` via Earth Engine | annual bands + Jul–Sep {WATER_WINDOW[0]}–{WATER_WINDOW[1]} climatology, scale {args.water_scale} m |
+| Land cover | CORINE Land Cover 2018 (100 m) + CGIAR SRTM90 elevation, Earth Engine | fractions per region for agriculture, irrigated, rice, wetland, water, urban, forest |
 | Climate | {climate_meta.get("dataset", "not built")} | spring (Apr–May) and summer (Jun–Sep) summaries, {len(climate)} regions |
 | Outcome | ECDC weekly report vintages ({meta['vintages']} captures, final {meta['last_vintage']}) | `data/interim/vintages_long.csv` |
 
@@ -475,6 +508,7 @@ the Earth Engine layer.
 | NUTS3 regions in the boundary file | **{len(regions)}** |
 | … with a population figure | **{len(regions) - len(missing_pop)}** |
 | … with water statistics | **{with_water}** |
+| … with land cover | **{len(cover)}** |
 | … with climate statistics | **{len(climate)}** |
 | … reported affected in {args.year} | **{affected}** ({affected / len(regions):.0%} of regions) |
 | ECDC codes with no matching boundary | **{len(unmatched)}** |
@@ -493,6 +527,11 @@ the Earth Engine layer.
   check on Italian regions showed regional means agreeing to within a few per cent.
 - **Water in cities is invisible.** These bands see open surface water only —
   not containers, drains or sewers, which matter for urban *Culex* breeding.
+- **Land cover is a 2018 snapshot and structural.** It says what a region is
+  made of (CORINE v20.18, fixed classification), not what the forecast season
+  looked like — which is why it can be reused every year without leaking.
+  `lc_agriculture_fraction` **contains** `lc_irrigated_fraction`, which contains
+  `lc_rice_fraction`; they are nested, not exclusive.
 - **Climate is a season summary so far.** Spring and Jun–Sep aggregates are
   joined; the region × ISO-week climate table needs the Copernicus download,
   which CDS queues for a long time (it runs as a background job and the layer

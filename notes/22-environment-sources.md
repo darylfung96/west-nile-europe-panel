@@ -3,6 +3,34 @@
 These are the predictor families for Paper 1's panel. Access details verified
 2026-10-12 and 2026-10-13; novelty position checked 2026-10-09.
 
+## Land cover and terrain — CORINE + SRTM (Earth Engine)
+
+Verified 2026-10-13. Both are EU/global rasters already hosted by Earth Engine, so
+a region's composition is a **zonal histogram**: count CORINE pixels per class
+inside the boundary, divide by the region's pixels.
+
+- **CORINE Land Cover 2018** (`COPERNICUS/CORINE/V20/100m/2018`, 100 m, 44
+  classes). Grouped into the covers the analysis reasons about: urban (111–142),
+  agriculture (211–244), **irrigated (212–213)**, **rice paddies (213)**,
+  wetland (411–412, 421–422), water (511–512, 521), forest (311–313, 324),
+  grassland (321), sparse/bare (331–335). The groups are **nested**, not
+  exclusive — agriculture contains irrigated, which contains rice.
+- **Elevation** from `CGIAR/SRTM90_V4` (90 m, sampled at 250 m): mean, minimum
+  and maximum per region. A DEM, not an analysis input — it stratifies.
+- **Structural, not seasonal.** A land-cover map describes what a region is made
+  of; it cannot leak the season being predicted, so it is computed once and
+  reused every year. The dynamic counterpart is the surface-water layer below.
+- **Earth Engine trap.** `reduceRegions` does **not** prefix a single band's
+  output with the band name, while `reduceRegion` does: an unnamed combined
+  reducer returns `mean`/`min`/`max`, and reading `elevation_mean` yields a
+  silently empty column. Set output names explicitly with `.setOutputs([...])`,
+  and fail loudly when a property is missing. (Two earlier traps, recorded in the
+  log: `eq()` drops `system:time_start`, and `Image.reduceRegions()` rejects
+  `bestEffort`/`maxPixels` in favour of `maxPixelsPerRegion`.)
+- **Code:** [`../src/wnv/landcover.py`](../src/wnv/landcover.py),
+  [`../scripts/build_italy_landcover.py`](../scripts/build_italy_landcover.py) —
+  29 s for 107 regions including elevation.
+
 ## Climate — ERA5-Land
 
 Land-surface reanalysis, ~9 km (0.1° grid), 1940–present. Verified 2026-10-13.
