@@ -6,8 +6,7 @@ A case appears in the database weeks after the person fell ill — laboratory
 confirmation, then notification through regional and national authorities, then
 ECDC. So the most recent weeks always look artificially low. Nowcasting
 estimates **the present correctly**, as opposed to forecasting, which predicts
-the future. The measured motivation: Napoli showed 4 confirmed cases on
-7 August 2025 and 72 by 27 September ([20-wnv-europe](20-wnv-europe.md)).
+the future. The measured motivation, with numbers: [20-wnv-europe](20-wnv-europe.md).
 
 Why modelling is unavoidable: the size of the eventual revision is essentially
 uncorrelated with the number of cases already visible (rank correlation 0.07
@@ -37,16 +36,13 @@ vector control) would have fired.
 
 ## What the state of the art says (reviewed 2026-10-08)
 
-- The dominant family is Bayesian hierarchical nowcasting on the reporting
-  triangle — **NobBS** (McGough et al., *PLoS Comput Biol* 2020) and the
-  **epinowcast** framework, which is the natural backbone for comparability.
-- Active frontier: **time-varying delay** (*Biometrics* 2026), standardised
-  baselines (`baselinenowcast` preprint 2026), probabilistic deep learning
-  (NowcastPNN, *Epidemics* 2026), and cross-country delay characterisation for
-  dengue in the Americas (*AJTMH* 2026).
-- Lesson adopted: do not invent an algorithm — adopt the established
-  architecture, extend it for changing delays and country heterogeneity, and be
-  first to apply it to this disease in this region.
+- **Adopted backbone:** Bayesian hierarchical nowcasting on the reporting
+  triangle in the style of **NobBS** (McGough et al. 2020) and **epinowcast** —
+  chosen for comparability with the published literature.
+- **Lesson adopted:** do not invent an algorithm; extend the established
+  architecture for changing delays and country heterogeneity, and be first to
+  apply it to this disease in this region.
+- Full frontier and citations: [50-sources](50-sources.md).
 
 Full review: [`../papers/paper-3-nowcasting/LITERATURE-REVIEW.md`](../papers/paper-3-nowcasting/LITERATURE-REVIEW.md).
 Data routes for the triangle: [21-ecdc-access](21-ecdc-access.md).

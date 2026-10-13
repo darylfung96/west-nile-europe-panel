@@ -44,9 +44,8 @@ intervals over regions.
 
 ## Real data now
 
-The public Farooq & Semenza panel (2007–2024, NUTS3 × year) lets experiments
-1–3 run immediately; Paper 1's panel later upgrades the features
-([23-other-datasets](23-other-datasets.md), [30-papers](30-papers.md)).
+Real data is available now, so experiments 1–3 can run immediately — see
+[23-other-datasets](23-other-datasets.md) and [30-papers](30-papers.md).
 
 Plan: [`../papers/paper-2-transferability/PLAN.md`](../papers/paper-2-transferability/PLAN.md).
 Prototype (synthetic, not evidence):

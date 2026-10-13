@@ -9,8 +9,8 @@ codebook, and ECDC verification spreadsheets. Public on GitHub
 `data/WNV_SurvivalDataset_withBalkans.csv`, ~4.5 MB). It is the **immediate
 real-data substrate for Paper 2** while Paper 1's panel is built.
 Caveats: licence unstated (use with citation, do not redistribute);
-annual only; its author's "v2-revision" is in the pipeline — a competitor watch
-item.
+annual only; its author's "v2-revision" is in the pipeline (competitor watch:
+[50-sources](50-sources.md)).
 
 **Fania et al. 2025** (*Scientific Data*) — standardised incidence ratios for
 human WNV in **Italy, 2012–2024**, NUTS-3. Proof that the data-descriptor genre

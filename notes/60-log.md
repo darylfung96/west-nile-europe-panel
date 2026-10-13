@@ -5,9 +5,8 @@ Chronological, append-only. Format: `## [YYYY-MM-DD] type | title`
 Tail: `grep "^## \[" notes/60-log.md | tail -5`.
 
 ## [2026-09-30] discovery | ECDC weekly reports are archivable and the revision is large
-The weekly report application embeds its dataset in the page. Comparing the
-7 Aug and 27 Sep 2025 captures: Napoli 4 → 72 confirmed; 23 of 26 regions
-revised upward; affected areas 26 → 128.
+The weekly report application embeds its dataset in the page. The two 2025
+captures showed a large upward revision; numbers in [20-wnv-europe](20-wnv-europe.md).
 
 ## [2026-09-30] discovery | Novelty position established
 Structured searches (PubMed, Europe PMC full text + preprints, GitHub, web)

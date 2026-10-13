@@ -12,7 +12,7 @@ Authoritative plans: [`../MASTER-PLAN.md`](../MASTER-PLAN.md) and each
 
 ## Paper 1 — the data panel
 
-One row per NUTS3 × week, 2015–2025 delivered (2011–2015 only where a verified
+One row per NUTS3 × week, 2015–2025 delivered (2011–2014 only where a verified
 source exists, gap documented), combining human cases, climate, water/wetland,
 land cover and population, with documented missingness. It adds the features
 nobody has shipped for Europe: **seasonal surface-water dynamics**
@@ -41,5 +41,4 @@ The programme email (October 2026) calls the transferable-forecasting paper the
 **first publication** and the delay-aware work a follow-on; here they are Paper 2
 and Paper 3 because Paper 1 is the dataset they consume. Whether the dataset is
 published as its own data descriptor is an **open decision** — tracked in
-[05-standing-decisions](05-standing-decisions.md) and
 [10-active](10-active.md).

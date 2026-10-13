@@ -24,7 +24,9 @@ The last group matters for modelling: it is invisible to satellites (see
 - The programme's measured evidence of that revision: between the ECDC weekly
   reports of **7 August 2025** and **27 September 2025**, Napoli rose from 4 to
   72 confirmed cases; 23 of the 26 regions already reporting in August were
-  revised upward; the number of affected areas grew from 26 to 128.
+  revised upward; the number of affected areas grew from 26 to 128. Reproduced
+  by [`../tests/test_vintages.py`](../tests/test_vintages.py) from the archived
+  captures.
 
 ## Why this matters for the programme
 

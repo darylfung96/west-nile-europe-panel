@@ -7,16 +7,10 @@ access details live in [21-ecdc-access](21-ecdc-access.md) and
 
 ## Data
 
-| Source | One line |
-|---|---|
-| ECDC Atlas REST API | Open NUTS3 × week CSV, human cases + bird/equid counts, 2015–2020 |
-| ECDC weekly app (`wnv-weekly`) | 2021–2026 seasonal cumulative counts per region; parsed by our code |
-| ECDC weekly snapshot datasets | ECDC's own per-week archived datasets, 2015–2020 — official revision history |
-| Farooq & Semenza panel | NUTS3 × year, 2007–2024, 1,084 regions, climate covariates, ECDC-verified |
-| Fania et al. 2025, *Scientific Data* | Italy SIR dataset, NUTS-3, 2012–2024 — the data-descriptor precedent |
-| JRC Global Surface Water v1.4 | Monthly water 1984–2021; seasonality and summer occurrence |
-| Copernicus HRL Water & Wetness | Permanent/temporary water and wetness, 2015/2018/2021 |
-| ERA5-Land (Copernicus CDS) | Hourly climate reanalysis, ~9 km, 1940–present |
+Data sources have canonical homes — do not duplicate them here:
+ECDC access [21-ecdc-access](21-ecdc-access.md) · environment (climate, water,
+land, population) [22-environment-sources](22-environment-sources.md) ·
+published panels, animals, vectors [23-other-datasets](23-other-datasets.md).
 
 ## Methods and precedents
 

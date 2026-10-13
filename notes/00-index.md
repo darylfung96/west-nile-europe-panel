@@ -8,14 +8,22 @@ Authoritative plans live outside the wiki — [`../MASTER-PLAN.md`](../MASTER-PL
 [`../papers/*/PLAN.md`](../papers/), [`../papers/paper-1-data-panel/SCOPE.md`](../papers/paper-1-data-panel/SCOPE.md).
 The wiki links to them and synthesises; it does not restate them.
 
-## Where state lives (roles — don't duplicate)
+## Canonical homes (state a fact once, then link)
 
-- [`05-standing-decisions.md`](05-standing-decisions.md) — durable rules.
-- [`10-active.md`](10-active.md) — current phase, next actions, open decisions.
-- [`../MASTER-PLAN.md`](../MASTER-PLAN.md) — the programme.
-- [`../data/README.md`](../data/README.md) — data provenance and harvest routes.
-- [`../docs/architecture.md`](../docs/architecture.md) — code and data layout.
-- [`60-log.md`](60-log.md) — chronological record.
+| Fact | Home |
+|---|---|
+| Durable rules and numbering | [`05-standing-decisions.md`](05-standing-decisions.md) |
+| Live phase, next actions, open decisions | [`10-active.md`](10-active.md) |
+| The disease and the measured revision evidence | [`20-wnv-europe.md`](20-wnv-europe.md) |
+| ECDC data access mechanics | [`21-ecdc-access.md`](21-ecdc-access.md) |
+| Environment sources and caveats | [`22-environment-sources.md`](22-environment-sources.md) |
+| Published panels, animals, vectors | [`23-other-datasets.md`](23-other-datasets.md) |
+| Papers: content, targets, status | [`30-papers.md`](30-papers.md) |
+| Methods | [`40-methods-nowcasting.md`](40-methods-nowcasting.md), [`41-methods-transfer.md`](41-methods-transfer.md) |
+| Source catalogue | [`50-sources.md`](50-sources.md) |
+| Chronology | [`60-log.md`](60-log.md) |
+| The programme (authoritative) | [`../MASTER-PLAN.md`](../MASTER-PLAN.md) |
+| Data provenance and code layout | [`../data/README.md`](../data/README.md), [`../docs/architecture.md`](../docs/architecture.md) |
 
 ## Entities — the disease and the data
 

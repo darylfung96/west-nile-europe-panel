@@ -45,7 +45,7 @@ provenance than web-archive captures. **Coverage gap: no 2011–2014 datasets.**
   as parallel JSON column arrays; parsed by
   [`../src/wnv/vintages.py`](../src/wnv/vintages.py), tested by
   [`../tests/test_vintages.py`](../tests/test_vintages.py) (5/5, including the
-  Napoli 4 → 72 revision). Columns: country, place code, region,
+  revision reproduction). Columns: country, place code, region,
   newly affected, probable cases, confirmed cases.
 - `wnv-monthly.ecdc.europa.eu` — monthly, with animal-outbreak context.
 - Both must be **captured weekly during the season**; unharvested weeks are lost.

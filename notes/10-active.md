@@ -8,7 +8,7 @@ Current workstream state. Supersedes nothing; update or replace when the phase m
   (`raw/` versioned, `interim/` and `processed/` regenerable), `src/wnv/` package,
   `scripts/`, `tests/`, `docs/architecture.md`, memory collection `west-nile`.
 - **Working code**: `src/wnv/vintages.py` parses the archived ECDC weekly
-  snapshots; `make test` passes 5/5 (including the Napoli 4 → 72 reproduction);
+  snapshots; `make test` passes 5/5 (including the revision reproduction);
   `make extract` writes `data/interim/vintages_long.csv` (2 vintages, 154 rows).
 - **Data on disk**: two 2025 vintages in `data/raw/ecdc_weekly/` (7 Aug, 27 Sep);
   the 7 Aug file was recovered from a gzip Wayback capture.
@@ -44,5 +44,5 @@ Current workstream state. Supersedes nothing; update or replace when the phase m
 
 ## Watch items
 
-- EYWA / NOA (Greece) and the Farooq & Semenza "v2-revision" are the nearest competitors; preprint early once results exist.
 - CLMS "Water Bodies" (2021/2024) expected on CDSE around Q4 2026 — upgrades the year-specific water features from climatology to observations.
+- Competitor watch lives in [05-standing-decisions](05-standing-decisions.md).

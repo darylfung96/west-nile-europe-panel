@@ -5,24 +5,15 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
 
 ## Programme structure
 
-- The programme is **three papers** (user decision 2026-10-09, superseding the
-  2026-10-08 numbering in which nowcasting was Paper 2). The programme email
-  (October 2026) calls the transferable-forecasting paper "the first paper":
-  here it is Paper 2, because Paper 1 is the dataset it consumes. Whether the
-  dataset is published separately is an open decision. Provisional title for
-  Paper 2: *Transferable forecasts of West Nile virus risk in Europe*.
-  1. **Paper 1 — data panel.** One harmonised, validated, openly licensed
-     dataset: NUTS3 × week, 2015–2025 (2011–2014 only where verifiable),
-     human cases + climate + water/wetland +
-     land cover + population, with documented missingness. Target: *Scientific
-     Data*. No prediction claims inside this paper.
-  2. **Paper 2 — transferability.** Cross-country temporal/spatial transfer
-     tests for WNV risk models, including evaluation against "as reported at
-     the time" labels versus final labels. Target: *GeoHealth* / *One Health* /
-     *BMC Infectious Diseases*.
-  3. **Paper 3 — nowcasting.** Delay-aware correction of European WNV
-     surveillance counts. Target: *Eurosurveillance*, extended version *PLOS
-     Computational Biology*.
+- **Three papers, numbered as settled on 2026-10-09** (superseding the
+  2026-10-08 numbering in which nowcasting was Paper 2): Paper 1 = data panel,
+  Paper 2 = transferability, Paper 3 = nowcasting. The programme email calls the
+  transferable-forecasting paper "the first paper": here it is Paper 2, because
+  Paper 1 is the dataset it consumes.
+- **Provisional title for Paper 2:** *Transferable forecasts of West Nile virus
+  risk in Europe*.
+- Content, targets and status of each paper: [30-papers](30-papers.md). Live
+  open decisions: [10-active](10-active.md).
 
 ## Paper 1 scope
 
@@ -51,7 +42,8 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
 - Generated tiers (`data/interim/`, `data/processed/`) are not versioned;
   `raw/` is.
 - Provenance (source URL + retrieval date) is mandatory for every raw file.
-- ECDC aggregate data is open via the Atlas REST API (NUTS3 × week CSV, human cases plus bird and equid counts, 2015–2020); no data request is needed, and case-level requests are suspended. The programme does not depend on a request.
+- ECDC aggregate data is open (Atlas REST API) — the programme depends on no
+  data request. Mechanics: [21-ecdc-access](21-ecdc-access.md).
 
 ## Novelty policy
 
@@ -62,30 +54,25 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
   cross-country WNV transfer evaluation (none indexed); seasonal satellite
   water dynamics as European WNV features (closest work is Californian —
   Sambado et al. 2026, irrigation decoupling).
-- Competitor watch: EYWA / NOA Greece (Greece-scoped XAI models); Farooq &
-  Semenza panel "v2-revision" in the pipeline. Preprint as soon as results
-  exist.
+- Competitor watch: keep the entries in [50-sources](50-sources.md) current;
+  preprint as soon as results exist.
 
 ## Paper 2 real-data start
 
 - **Real data starts now** (2026-10-12): the transferability framework runs on
-  the public Farooq & Semenza panel (NUTS3 × year, 2007–2024) immediately, then
+  the public Farooq & Semenza panel (NUTS3 × year, 2007–2024) immediately and
   re-runs on the programme's own panel when it lands (target December 2026).
-  The "bridge" is therefore the default, not an option.
 - Licence of that public panel is unstated: use with full citation, do **not**
-  redistribute their data; our own panel is the redistributed artifact.
+  redistribute their data; our own panel is the redistributed artifact
+  ([23-other-datasets](23-other-datasets.md)).
 - Sequencing follows the programme email: transferable forecasting first,
   delay-aware short-term forecasting as a follow-on, with prospective validation
   in the 2027 season (the only hard deadline).
-- Interim real data for the prototype: the public **Farooq & Semenza panel**
-  (NUTS3 × year, 2007–2024) can be used immediately while the programme's own
-  panel is built.
 - Canonical home of the synthetic prototype is
   `papers/paper-2-transferability/sandbox/`; `docs/prototype/WNV_codes/` holds a
   pointer only — never keep a second copy.
 
-## Evidence on record
+## Evidence
 
-- Revision magnitude, 2025 season: 26 affected regions on 7 Aug → 128 on
-  27 Sep; 23 of 26 shared regions revised upward; Napoli 4 → 72 confirmed.
-  Reproduced by `tests/test_vintages.py` from `data/raw/ecdc_weekly/`.
+The measured revision evidence lives in [20-wnv-europe](20-wnv-europe.md);
+the chronology of its discovery is in [60-log](60-log.md).
