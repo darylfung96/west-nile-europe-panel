@@ -1,4 +1,4 @@
-.PHONY: help env test extract capture capture-archive atlas climate landcover slice clean
+.PHONY: help env test extract capture capture-archive atlas climate landcover vegetation slice clean
 
 # All runs go through the uv-managed environment (house toolchain rule).
 PY := .venv/bin/python
@@ -12,6 +12,7 @@ help:
 	@echo "make atlas           - extract the official 2016-2020 Atlas snapshots"
 	@echo "make climate         - fetch ERA5-Land and build the Italy climate layer"
 	@echo "make landcover       - CORINE land cover + elevation per NUTS3 (Earth Engine)"
+	@echo "make vegetation      - MODIS NDVI per NUTS3 (Earth Engine)"
 	@echo "make slice           - build the Italy x 2024 slice (joins every source)"
 	@echo "make clean           - remove generated interim outputs"
 
@@ -41,6 +42,9 @@ climate:
 
 landcover:
 	$(PY) scripts/build_italy_landcover.py
+
+vegetation:
+	$(PY) scripts/build_italy_vegetation.py
 
 slice:
 	$(PY) scripts/build_italy_slice.py

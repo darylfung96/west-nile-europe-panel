@@ -101,6 +101,9 @@ def main() -> int:
         print("3/3 weekly + season tables")
         weekly_path = ROOT / f"data/interim/italy_{args.year}_weekly_climate.csv"
         climate.write_csv(weekly, weekly_path, WEEKLY_FIELDS)
+        weekly_path.with_suffix(".meta.json").write_text(
+            json.dumps(dict(provenance, table="weekly"), indent=2)
+        )
         climate.write_csv(climate.season_summary(weekly), season_path, SEASON_FIELDS)
         weeks = sorted({(row["iso_year"], row["iso_week"]) for row in weekly})
         print(f"  {len(regions)} regions x {len(weeks)} ISO weeks")
