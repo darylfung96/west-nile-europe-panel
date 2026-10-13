@@ -1,6 +1,8 @@
-# Paper 2 (Concept C) — Transferability of WNV Risk Models Across Europe
+# Paper 2 — Transferability of WNV Risk Models Across Europe
 
-**Status:** Planning complete. An optional early bridge — adapting the framework to the public Farooq & Semenza panel from October 2026 — allows work to begin before the Paper 1 panel lands (target December 2026). A synthetic prototype of the experiment framework already exists and runs.
+**Provisional title:** *Transferable forecasts of West Nile virus risk in Europe.*
+
+**Status:** Planning complete; real-data work can start immediately. The public Farooq & Semenza panel (2007–2024) is available now, so the framework runs on real data before the Paper 1 panel lands (target December 2026). A synthetic prototype of the experiment framework already exists and runs.
 **Deliverables:** one peer-reviewed publication, one public code repository, one preprint.
 **Target journals:** *GeoHealth* or *One Health* (primary); *BMC Infectious Diseases*; *The Lancet Regional Health – Europe* (ambitious).
 **Scoop risk:** medium — a Greek research group (EYWA/NOA, XAI risk models) is active in adjacent space; preprint as soon as results exist.
@@ -11,7 +13,9 @@
 
 Machine-learning risk models for West Nile virus are usually trained and tested on the same country, and validated with random splits that mix years and regions. That tells us almost nothing about whether a model is deployable. This paper asks the deployment question directly:
 
-> **Does a WNV risk model trained on some European countries and years work in regions and countries it has never seen — and can it tell us when it should not be trusted?**
+> **Can we predict which European regions will report human West Nile cases in a forthcoming season — and keep the prediction reliable when the model is applied to countries or regions excluded from its development?**
+
+The primary outcome is the **probability of at least one reported locally acquired human case** in a region-season; seasonal case counts are the secondary outcome where comparability permits. Two further programme requirements: credible uncertainty, and demonstrated value for surveillance planning.
 
 Three sub-questions, each a separate experiment family:
 
@@ -38,8 +42,8 @@ Framing rule: this is an **evaluation/methods contribution**, not a claim of a n
 
 | Source | Role |
 |---|---|
-| **Paper 1 panel** (NUTS3 × week, 2011–2025, climate + water + land cover + population, derived history features) | Primary feature matrix; aggregated to region-year for the main experiments |
-| **Farooq & Semenza panel** (NUTS3 × year, 2007–2024, published on GitHub with ECDC verification sheets) | Early-bridge substrate (Oct–Dec 2026); backfill for pre-2011 years; independent cross-check of our case counts |
+| **Farooq & Semenza panel** (NUTS3 × year, 2007–2024, published on GitHub with ECDC verification sheets) | **Primary feature matrix for the immediate real-data run**; backfill for pre-2015 years; independent cross-check of case counts |
+| **Paper 1 panel** (NUTS3 × week, 2015–2025, climate + water + land cover + population, derived history features) | Upgrade path: replaces the public panel's features once it lands (target December 2026) |
 | **Vintages archive** (`data/raw/ecdc_weekly/`) | Constructs the "as reported at the time" label set for the label-quality experiment |
 | **Eurostat / GISCO** | Population denominators and NUTS boundaries |
 
@@ -84,7 +88,7 @@ The sandbox at `sandbox/` already implements the full framework on synthetic dat
 
 | When | Milestone |
 |---|---|
-| Oct 2026 (optional bridge) | Sandbox script adapted to the public Farooq & Semenza panel; Experiments 1–3 smoke-tested on real data |
+| Oct–Nov 2026 | Sandbox script runs on the public panel (real data): Experiments 1–3 smoke-tested; feature-constructibility list finalised |
 | Dec 2026 | Panel v1 lands; final feature matrix built; experiments re-run on the programme's own panel |
 | Jan 2027 | Experiments 1–5 complete |
 | Feb 2027 | Experiments 6–9 complete; results tables and figures frozen |

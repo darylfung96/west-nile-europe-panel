@@ -1,6 +1,6 @@
 # Project Plan (Paper 3): Real-Time Correction of West Nile Virus Surveillance Counts in Europe
 
-**Status:** Approved to proceed after feasibility checks (30 September 2026).
+**Status:** Approved to proceed after feasibility checks (30 September 2026). In the programme's agreed order this is a follow-on to the transferable-forecasting paper, with prospective validation planned for the 2027 transmission season.
 **Target output:** One peer-reviewed publication, one open dataset, one public code repository.
 **Estimated duration:** 14 to 16 calendar weeks, assuming roughly half-time effort.
 
@@ -47,13 +47,13 @@ Analogous systems exist for the United States: a 2019 study in *JAMA Network Ope
 
 | Data | What it contains | Source | Status |
 |---|---|---|---|
-| Weekly report vintages, 2024–2026 | Cumulative probable and confirmed human case counts per region, as reported on each weekly date | Archived copies of the ECDC weekly report application (public web archive plus our own weekly archiving from now on) | **Verified available**; harvest script to be built |
-| Weekly report vintages, 2017–2023 | Same information, from older weekly report pages and PDF documents | Public web archive snapshots of the ECDC website | Verified partially available; density varies by season; spot check planned |
+| Weekly report vintages, 2021–2026 | Cumulative probable and confirmed human case counts per region, as reported on each weekly date | Archived copies of the ECDC weekly report application (public web archive plus our own weekly archiving from now on) | **Verified available**; harvest script to be built |
+| **Official weekly snapshots, 2015–2020** | The same season-cumulative counts as ECDC itself stored them — one dataset per week | ECDC Atlas open API (`CURRENT.WNF.WEEKLY` and the dated snapshot datasets) | **Verified available**; extractor to be built |
 | Country-level tables by week of illness onset | Cases tabulated by the week people fell ill, as known at each publication date | Older weekly PDF reports from 2018 and nearby seasons | Spot check planned in Phase 2 |
 | Population and region metadata | Region codes, country codes, population sizes | Eurostat and standard geographic reference tables | Publicly available |
 | Optional weather covariates | Weekly temperature and rainfall per region, used in the most advanced model variant | Copernicus climate data service | Publicly available; optional |
 
-Two clarifications about what the data can and cannot support. First, the weekly reports give cumulative season totals per region, not a breakdown by the week each person fell ill; therefore, at region level we will nowcast the region's eventual season total, and the classic week-by-week analysis will be done at country level using the older PDF reports, where possible. Second, snapshot density in the public archive is uneven across seasons (2018 is dense, 2024 and 2025 have several snapshots each); we will state exactly which seasons and dates are covered, and we start our own weekly archiving immediately so that every future season is fully covered.
+Two clarifications about what the data can and cannot support. First, the weekly reports give cumulative season totals per region, not a breakdown by the week each person fell ill; therefore, at region level we will nowcast the region's eventual season total, and the classic week-by-week analysis will be done at country level using the older PDF reports, where possible. Second, for 2015–2020 the revision history comes from ECDC's **own** stored weekly snapshots (better provenance than web-archive captures); for 2021 onward we archive the weekly report application ourselves, every week of the season, so that every future season is fully covered.
 
 ---
 
@@ -75,7 +75,7 @@ We will implement five methods, from simplest to most sophisticated, because the
 
 | Phase | Weeks | Work | Deliverable and milestone gate |
 |---|---|---|---|
-| Phase 0 — Harvesting infrastructure | 1–2 | Build the vintage harvester script; start weekly self-archiving of the live report immediately; pull all available public archive snapshots for 2024–2026 | Milestone M1: a tidy table of (region × as-of date × case counts) covering at least three seasons, stored in the repository |
+| Phase 0 — Harvesting infrastructure | 1–2 | Build the extractor for ECDC's official 2015–2020 weekly snapshot datasets (Atlas API) and the weekly capture script for the live 2021+ report; start weekly self-archiving immediately | Milestone M1: a tidy table of (region × as-of date × case counts) covering at least three seasons, stored in the repository |
 | Phase 1 — Historical recovery | 3–5 | Spot check 2018-era PDF reports for week-of-onset tables; digitize what is recoverable; document snapshot density per season | Milestone M2: written data inventory stating exactly which seasons, countries, and dates are covered, with gaps made explicit |
 | Phase 2 — Delay structure | 5–7 | Estimate revision and delay distributions by country and season; produce descriptive figures (the "Napoli curve" for each region) | Milestone M3: delay estimates with uncertainty, reviewed against known surveillance practice |
 | Phase 3 — Baselines and hierarchical model | 7–10 | Implement methods 1–3; run the full rolling-origin backtest | Milestone M4: results tables and calibration plots; go/no-go decision on whether the correction adds value over the naive baseline |
@@ -83,7 +83,7 @@ We will implement five methods, from simplest to most sophisticated, because the
 | Phase 5 — Manuscript | 12–14 | Write the paper (target: *Eurosurveillance* for the applied result, with an extended methods version for *PLOS Computational Biology* as a fallback); post a preprint to establish priority | Preprint published before journal submission |
 | Phase 6 — Submission and release | 14–16 | Journal submission; publish dataset with a permanent DOI on Zenodo; release code repository under an open license | Package submitted |
 
-Phases 1 and 2 partially overlap by design, and the go/no-go gate at Milestone M4 protects the project: if the classical correction adds nothing over the naive baseline (which the Napoli example makes unlikely), we stop, document the negative result, and redirect effort to Concept C of the research portfolio rather than forcing a weak paper.
+Phases 1 and 2 partially overlap by design, and the go/no-go gate at Milestone M4 protects the project: if the classical correction adds nothing over the naive baseline (which the Napoli example makes unlikely), we stop, document the negative result, and redirect effort to Paper 2 of the research portfolio rather than forcing a weak paper.
 
 ---
 

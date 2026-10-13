@@ -55,13 +55,19 @@ The parser lives in `src/wnv/vintages.py` and is standard-library only.
 
 ## Planned harvesting (Paper 1, Phase 0–2)
 
-- A harvester script will pull every available Wayback snapshot of the weekly
-  report for the 2024–2026 seasons, and the monthly report
-  (`wnv-monthly.ecdc.europa.eu`, which also carries animal-outbreak context).
-- Weekly self-archiving of the live application starts immediately and runs
-  every week of the transmission season, so future seasons are complete.
-- Output convention: `raw/ecdc_weekly/vintage_<as-of-date>.html`, parsed to
-  `interim/vintages_long.csv`.
+Two routes, both open, no data request required:
+
+1. **ECDC Atlas REST API (primary, 2015–2020).** Official NUTS3 × week export of
+   human cases plus bird and equid outbreak counts
+   (`atlas.ecdc.europa.eu/public/AtlasService/rest`). Pulled by an extractor
+   script, paced to respect the service.
+2. **Weekly report app (2021–2026).** Archived every week of the transmission
+   season while the season runs, plus web-archive snapshots for past weeks; the
+   monthly app (`wnv-monthly.ecdc.europa.eu`) adds the animal context.
+
+Output conventions: `raw/ecdc_weekly/vintage_<as-of-date>.html` for app captures,
+`raw/ecdc_atlas/<dataset>_<retrieved>.csv` for API exports, both parsed into
+`interim/`.
 
 ## Rules for this directory
 

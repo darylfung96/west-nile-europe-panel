@@ -17,6 +17,7 @@ West Nile virus is spreading northward in Europe and every summer poses the same
 - **It is already here and expanding.** Reported cases have moved northward into Germany, the Netherlands and Austria over the last decade, and 2018 and 2022–2024 were large seasons.
 - **The data exists but is fragmented across six systems** — human cases (ECDC), animal outbreaks (EFSA/ADIS, WOAH), mosquito occurrence (VectorNet), climate (Copernicus), land and water (Copernicus, CORINE), population (Eurostat). Nobody has merged them into one usable, documented panel.
 - **The methodological gaps are verified, not assumed.** Structured searches of PubMed, Europe PMC (including preprints and full text), GitHub and the open web were run on 30 September 2026 and 9 October 2026 and will be date-stamped in each paper's supplementary material.
+- **Alternatives were considered and deprioritised** (programme discussion, October 2026): respiratory-disease forecasting (ERVISS/RespiCast), antimicrobial-resistance prediction (EARS-Net/ESAC-Net) and Legionnaires' disease. West Nile virus was chosen as the first study.
 
 ---
 
@@ -24,9 +25,9 @@ West Nile virus is spreading northward in Europe and every summer poses the same
 
 | | **Paper 1 — The Data Panel** | **Paper 2 — Transferability** | **Paper 3 — Nowcasting** |
 |---|---|---|---|
-| **Question** | Can we build one trustworthy Europe-wide WNV panel? | Does a risk model trained here work there? | How many cases already exist but are not yet reported? |
-| **Contribution** | The dataset itself (a citable, reusable artifact) | First cross-country transferability test for European WNV | First delay-aware nowcasting system for European WNV |
-| **Data** | Six harmonised sources, NUTS3 × week, 2011–2025 | The Paper 1 panel; optional Farooq/Semenza panel as an interim bridge | Weekly report vintages (archived snapshots) |
+| **Question** | Can we build one trustworthy Europe-wide WNV panel? | Can we predict next season's regional risk — and keep it reliable where the model was never trained? | How many cases already exist but are not yet reported? |
+| **Contribution** | The dataset itself (a citable, reusable artifact) | First transferable seasonal risk model for European WNV | First delay-aware short-term forecasting system for European WNV |
+| **Data** | Six harmonised sources, NUTS3 × week, 2015–2025 (2011–2014 gap documented) | Public Farooq & Semenza panel (2007–2024) — real data available now — upgraded by the Paper 1 panel | ECDC official snapshots (2015–2020) plus the archived weekly app (2021–2026) |
 | **Method** | Data engineering + validation (no prediction claims) | Supervised classifiers + uncertainty/domain-shift diagnostics across countries and years | Hierarchical Bayesian + ML completeness model, rolling-origin backtest |
 | **Deliverables** | Dataset with DOI, codebook, repo | Publication, code, preprint | Publication, vintage dataset, code |
 | **Target journal** | *Scientific Data* | *GeoHealth* / *One Health* / *BMC Infectious Diseases* | *Eurosurveillance*, extended version *PLOS Computational Biology* |
@@ -36,11 +37,11 @@ West Nile virus is spreading northward in Europe and every summer poses the same
 ### Paper 1 — The data panel
 Builds one table: one row per small administrative region (NUTS3, province-sized) per week, combining human cases, climate, water and wetland characteristics, land cover, and population — with every gap explicitly documented. Adds the features nobody has shipped before: **seasonal surface-water dynamics** (temporary water, summer standing water, rice and wetland fractions), which are the landscape component of *Culex* mosquito breeding habitat. Validated against ECDC's own reports, an independent published panel, and by reproducing one already-published result. No model claims — this is the foundation the other two papers stand on.
 
-### Paper 2 — Transferability
-Tests whether WNV occurrence models generalise across space and time — the question that determines whether "AI for WNV" is deployable or academic. Re-runs an already-built experiment framework (currently prototyped on synthetic data) on the real panel: temporal holdout, whole-country holdout, leave-one-country-out, emergence in previously unaffected regions, ensemble uncertainty, distribution-shift diagnostics, fixed surveillance budgets, and calibration. Adds one experiment unique to this programme: **models evaluated against "as reported at the time" labels rather than final labels**, which links the transferability question to Paper 3's finding that labels move.
+### Paper 2 — Transferability (provisional title: *Transferable forecasts of West Nile virus risk in Europe*)
+Predicts, for each region and forthcoming season, the **probability of at least one reported locally acquired human case** (secondary outcome: seasonal case counts), and tests whether that prediction survives transfer to regions and countries excluded from development. Re-runs an already-built experiment framework (prototyped on synthetic data) on real data: temporal holdout, whole-country holdout, leave-one-country-out, emergence in previously unaffected regions, ensemble uncertainty, distribution-shift diagnostics, fixed surveillance budgets, and calibration. Adds one experiment unique to this programme: **models evaluated against "as reported at the time" labels rather than final labels**, which links this paper to Paper 3's finding that labels move. The public Farooq & Semenza panel makes real-data work possible before the Paper 1 panel is finished.
 
 ### Paper 3 — Nowcasting
-Demonstrates and corrects the reporting delay. The motivating evidence is measured, not rhetorical: comparing the ECDC weekly report of **7 August 2025** with that of **27 September 2025**, Napoli showed 4 confirmed cases in August and 72 by late September; 23 of the 26 then-affected regions were revised upward; the number of affected areas grew from 26 to 128. Because the size of the later revision cannot be guessed from the visible count (rank correlation 0.07), the correction must model the reporting process itself. Five methods are implemented, from the naive baseline through a hierarchical Bayesian model to an ML completeness model, evaluated by rolling-origin backtest with standard epidemic-forecast scores, and finished with an operational result: how many days earlier an alert threshold fires.
+Demonstrates and corrects the reporting delay. The motivating evidence is measured, not rhetorical: comparing the ECDC weekly report of **7 August 2025** with that of **27 September 2025**, Napoli showed 4 confirmed cases in August and 72 by late September; 23 of the 26 then-affected regions were revised upward; the number of affected areas grew from 26 to 128. Because the size of the later revision cannot be guessed from the visible count (rank correlation 0.07), the correction must model the reporting process itself. Five methods are implemented, from the naive baseline through a hierarchical Bayesian model to an ML completeness model, evaluated by rolling-origin backtest with standard epidemic-forecast scores, and finished with an operational result: how many days earlier an alert threshold fires. In the programme's agreed order this is a follow-on to the transferable-forecasting paper, with prospective validation planned for the **2027 transmission season** — a hard deadline, since the system must be running before that season begins.
 
 ---
 
@@ -48,33 +49,35 @@ Demonstrates and corrects the reporting delay. The motivating evidence is measur
 
 ```
 Paper 1 (data panel)
-   ├──> Paper 2 (transferability)   needs the panel's features and derived columns
-   └──> Paper 3 (nowcasting)        needs the panel's region keys and population layer
+   ├──> Paper 2 (transferable forecasting)  needs features and derived columns
+   └──> Paper 3 (delay-aware short-term)    needs region keys and population layer
 
-Independently, from day one:
-   Paper 3's vintage harvester       needs only the ECDC weekly reports, not the panel
+Available independently of the panel:
+   public Farooq & Semenza panel (2007–2024)   real data for Paper 2 immediately
+   ECDC Atlas open API (2015–2020)             official NUTS3 × week human + animal counts
+   weekly report app, archived (2021–2026)     the current-era capture
 ```
 
 Two consequences that shape the work plan:
 
-1. **Paper 3's raw asset is already being collected** and does not wait for Paper 1. Start the harvester immediately and run it weekly; every week of delay is a week of vintage data lost forever.
-2. **Paper 2 depends on Paper 1** for its final feature set, so its full experiments wait for the panel (target: December 2026). To make Paper 2 genuinely the second paper on schedule, its plan includes an optional early bridge on the public Farooq & Semenza panel — see `papers/paper-2-transferability/PLAN.md`.
+1. **Only the 2021+ capture is time-critical.** The weekly app must be archived every week of the season; unharvested weeks are lost permanently. The 2015–2020 data is not time-critical — it can be pulled on demand from ECDC's official API.
+2. **Paper 2 no longer waits for Paper 1.** Real data is available today (public panel), so modelling starts now and the panel upgrades the features later — which also satisfies the programme's agreed order, with the transferable-forecasting paper first.
 
 ---
 
 ## 5. Timeline and milestones
 
-| When | Paper 1 (panel) | Paper 2 (transferability) | Paper 3 (nowcasting) |
+| When | Paper 1 (panel) | Paper 2 (transferable forecasting) | Paper 3 (delay-aware short-term) |
 |---|---|---|---|
-| **Oct 2026** | Scope frozen; repo + accounts; ECDC data request submitted; Italy × 2024 vertical slice | Sandbox validated; feature-constructibility list finalised; optional early bridge on the public Farooq & Semenza panel starts | Harvester built; all available archive snapshots pulled; weekly self-archiving starts |
-| **Nov 2026** | Full acquisition and harmonisation across countries; validation | Early real-data pipeline on the bridge panel (if taken); otherwise awaiting the panel | Delay estimation (Phase 2); baselines and hierarchical model (Phase 3) |
-| **Dec 2026** | Documentation, Zenodo DOI, manuscript submitted | Panel v1 in hand; final feature matrix built | ML component and operational analysis (Phase 4); preprint |
-| **Jan 2027** | — | Experiments 1–9 run | Analysis complete; manuscript drafted |
-| **Feb–Apr 2027** | — | Preprint posted; manuscript submitted | Manuscript submitted (after Paper 2 if strict ordering is required) |
+| **Oct 2026** | Scope sign-off; accounts (CDS, Earth Engine, Zenodo); Atlas API extractor; Italy × 2024 vertical slice | Real-data run on the public panel starts; feature-constructibility list finalised | Weekly capture running; official 2015–2020 snapshots pulled |
+| **Nov 2026** | Full acquisition and harmonisation across countries; validation | Experiments 1–3 on the public panel | Delay estimation; baselines and hierarchical model |
+| **Dec 2026** | Documentation, Zenodo DOI, descriptor submitted | Panel v1 lands; feature matrix rebuilt on the programme's own panel | ML component and operational analysis; preprint |
+| **Jan 2027** | — | Experiments 1–9 complete; results frozen | Analysis complete; manuscript drafted |
+| **Feb–Apr 2027** | — | Preprint posted; manuscript submitted | Manuscript submitted |
 
-**Numbering versus schedule.** The numbers reflect the intended publication sequence. Because Paper 3's data (weekly report snapshots) is collected from day one, its pipeline can complete earlier than Paper 2's unless the early bridge is taken; the two options for enforcing strict ordering are in `papers/paper-2-transferability/PLAN.md`. Supervisor's call.
+**Sequencing.** The programme email treats the transferable-forecasting paper as the first publication and the delay-aware work as a follow-on with prospective validation in the 2027 season; in this repository they are Paper 2 and Paper 3 because Paper 1 is the dataset they consume. Whether the dataset is published as its own data descriptor is an open decision (§7). The only hard deadline is 2027: the nowcasting system must be running before that season begins.
 
-**Milestone gates:** Paper 1 has a hard gate after the Italy × 2024 vertical slice — if the pipeline cannot join the sources cleanly on one country-year, the design is fixed before scaling. Paper 3 (nowcasting) has a go/no-go after Phase 3: if the correction adds nothing over the naive baseline, the negative result is documented and effort redirects to Paper 2.
+**Milestone gates:** Paper 1 has a hard gate after the Italy × 2024 vertical slice — if the pipeline cannot join the sources cleanly on one country-year, the design is fixed before scaling. Paper 3 has a go/no-go after its baselines phase: if the correction adds nothing over the naive baseline, the negative result is documented and effort redirects to Paper 2.
 
 ---
 
@@ -87,14 +90,15 @@ Two consequences that shape the work plan:
 - Water-feature datasets identified and their novelty checked (no European study uses seasonal satellite water dynamics as WNV features; the closest work is Californian).
 - Plans written for all three papers; document structure refactored (this file).
 - Repository organised for execution (2026-10-12): data tiers (`raw/` versioned, `interim/`/`processed/` regenerable), `src/wnv/` package with a working vintage parser and passing tests (`make test`), `docs/architecture.md`, and `notes/` indexed by memory as the `west-nile` collection.
+- Open data route verified (2026-10-12): the ECDC Atlas REST API exports NUTS3 × week CSV — human cases plus bird and equid outbreak counts, 2015–2020 — with no data request. The planned request is dropped from the critical path.
 
 **Next, in order:**
-1. Sign off `papers/paper-1-data-panel/SCOPE.md` — draft ready as of 2026-10-12 (five decisions; derived from the Paper 1 plan §2).
-2. Create repository, accounts (Copernicus CDS, Earth Engine, Zenodo), and pipeline skeleton.
-3. Submit the ECDC data request (running in the background).
-4. Build the Italy × 2024 vertical slice end-to-end.
-5. Start the vintage harvester and run it weekly from now on.
-6. Decide whether Paper 2 takes the early bridge on the public panel, so the new numbering can be met on schedule.
+1. Sign off `papers/paper-1-data-panel/SCOPE.md` (updated 2026-10-12 with the modelling target, the forecast-date rule and the verified source reality).
+2. Create the accounts (Copernicus CDS, Earth Engine, Zenodo) and the pipeline skeleton.
+3. Build the **ECDC Atlas API extractor** (official NUTS3 × week human and animal counts, 2015–2020) and keep the weekly app capture running for 2021+.
+4. Hand the public Farooq & Semenza panel to the collaborator running the transferability prototype, for an immediate real-data run.
+5. Build the Italy × 2024 vertical slice end-to-end — the dataset gate.
+6. Resolve the open decisions in §7 (dataset publication status, animal/vector follow-on scope, collaborators).
 
 ---
 
@@ -104,7 +108,9 @@ Two consequences that shape the work plan:
 |---|---|---|
 | Journal target confirmation for each paper | Supervisor | Determines length, formatting, and preprint timing |
 | Scope freeze (five decisions) | Programme lead | Nothing should be built before it |
-| Authorisation to submit the ECDC data request | Supervisor | Could shortcut the human-case data track entirely |
+| Dataset publication status: standalone data descriptor or supporting artifact of the forecasting paper | Programme lead + supervisor | Decides publication order and effort split |
+| Animal/vector follow-on scope (the "additional warning" study) | Supervisor | Depends on veterinary and entomological input |
+| Collaborator outreach: epidemiological, veterinary, entomological | Zoi | Strengthens the forecasting study and its follow-on |
 | Confirmation of roles (who owns which paper) | Supervisor | Authorship order and workload planning |
 | Judgment on the water-feature interpretation | The clinician | Whether the proxy framing is clinically meaningful |
 

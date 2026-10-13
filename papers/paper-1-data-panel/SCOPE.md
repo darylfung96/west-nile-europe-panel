@@ -23,7 +23,7 @@ Islands, Azores/Madeira if NUTS-incompatible) — different epidemiology and
 breaks the region key.
 
 ### 2. Time
-**2011–2025.** Weekly during the transmission season (ISO weeks 20–45), annual
+**2011–2025 targeted; 2015–2025 delivered** (see the source-reality note below). Weekly during the transmission season (ISO weeks 20–45), annual
 resolution outside it. Rationale: 2011 is the start of consistent ECDC
 reporting; 2025 is the last complete season. The 2026 season is being collected
 live and lands in v2.
@@ -128,8 +128,8 @@ seasonal case counts). Consequences for the data:
 ## After sign-off — immediate sequence
 
 1. Account setup: Copernicus CDS, Google Earth Engine, Zenodo (and CLMS if required).
-2. Submit the ECDC data request (supervisor authorisation).
+2. Build the **Atlas API extractor** (official 2015–2020 human + animal counts) and keep the 2021+ weekly capture running.
 3. **Italy × 2024 vertical slice** — the hard gate before scaling. Start with
    the no-account sources (Eurostat, CORINE, existing vintages) while accounts
    are being registered.
-4. Weekly vintage harvester — must start before the next transmission week.
+4. Weekly vintage capture — must start before the next transmission week.

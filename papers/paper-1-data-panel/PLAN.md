@@ -21,14 +21,14 @@ Paper 1 is the substrate for Papers 2 and 3. Build it first.
 
 ## 1. Summary in one paragraph
 
-Across Europe, information about West Nile virus exists in at least six separate public systems: human case counts (ECDC), animal outbreaks (EFSA/ADIS, WOAH), mosquito occurrence (VectorNet/GBIF), climate reanalysis (Copernicus), land and water characteristics (Copernicus, CORINE), and population statistics (Eurostat). Each uses different geographic units, time resolutions, formats, and licences, so no researcher can currently merge them without months of manual work — which is why every published European WNV modelling paper has rebuilt its own private, partial dataset. This project will build one harmonised, documented, openly licensed panel: one row per small administrative region (NUTS3) per week, 2011–2025, with all six families of variables, explicit missingness metadata, and a permanent DOI. The paper is a data descriptor: it documents what the dataset contains, proves it correct against published sources, and shows how to use it.
+Across Europe, information about West Nile virus exists in at least six separate public systems: human case counts (ECDC), animal outbreaks (EFSA/ADIS, WOAH), mosquito occurrence (VectorNet/GBIF), climate reanalysis (Copernicus), land and water characteristics (Copernicus, CORINE), and population statistics (Eurostat). Each uses different geographic units, time resolutions, formats, and licences, so no researcher can currently merge them without months of manual work — which is why every published European WNV modelling paper has rebuilt its own private, partial dataset. This project will build one harmonised, documented, openly licensed panel: one row per small administrative region (NUTS3) per week, 2015–2025 (2011–2014 only where a verifiable source exists), with all six families of variables, explicit missingness metadata, and a permanent DOI. The paper is a data descriptor: it documents what the dataset contains, proves it correct against published sources, and shows how to use it.
 
 ---
 
 ## 2. Five scope decisions to freeze before writing any code
 
 1. **Geography.** EU/EEA plus Western Balkans plus Turkey (align with the 21-country set used by Farooq & Semenza, plus Cyprus, Greece, Portugal). Exclude overseas territories (French Guiana, Canaries — different epidemiology, different NUTS handling).
-2. **Time.** 2011–2025, weekly during the transmission season (weeks 20–45) and annual otherwise. Rationale: 2011 is the start of consistent ECDC reporting; 2025 is the last complete season; 2026 is being collected live and goes into v2.
+2. **Time.** 2015–2025 fully (2011–2025 targeted), weekly during the transmission season (weeks 20–45) and annual otherwise. Rationale: official regional data begins in 2015 (ECDC Atlas API, 2015–2020; weekly app, 2021–2026); 2025 is the last complete season; 2026 is collected live and goes into v2. 2011–2014 is included only where a verifiable published source exists, with the gap documented.
 3. **Spatial unit.** NUTS3 (2021 definition) as the primary key, with a documented crosswalk for NUTS 2013 and 2016, plus GAUL codes for non-EU areas (Serbia, Kosovo, Albania, etc.) because ECDC's `placeofinfection` mixes NUTS and GAUL.
 4. **Layers in v1.** Human cases + climate + water/wetland + land cover + population. Animal outbreaks and mosquito occurrence are **v2** unless track E finishes early (they exist but cost extra weeks; do not let them block v1).
 5. **Licence and output format.** CC-BY-4.0; Parquet as master, CSV per year for usability; machine-readable data dictionary (JSON Schema) plus human-readable markdown codebook.
@@ -92,9 +92,9 @@ Cite both and state the difference explicitly in the paper's Introduction.
 ## 4. Full data source list (all tracks)
 
 ### Track A — Human cases (the outcome variable)
-- **A1 (proven):** Wayback harvest of ECDC weekly report app `wnv-weekly.ecdc.europa.eu`, 2024–2026, NUTS3 cumulative counts per as-of date. Method already demonstrated (Napoli 4→72; 23 of 26 regions revised).
-- **A2:** historical recovery 2011–2023 — legacy Atlas (`Dataset=138&TimeResolution=Week` iframe dig), archived PDFs, and the published Farooq & Semenza panel (NUTS3 × year, 2007–2024, with ECDC verification sheets) as cross-check and backfill.
-- **A3 (parallel, high value):** formal **data request to ECDC** for the aggregate TESSy/EpiPulse table (region, week, onset vs report date). If granted, this shortcuts A1/A2 substantially. Submit the request in week 1 so it runs in the background.
+- **A1 (proven):** ECDC Atlas REST API — official NUTS3 × week export of human cases plus bird and equid outbreak counts, 2015–2020, no request required. Extractor to be built (`scripts/extract_atlas.py`).
+- **A2 (proven):** weekly report app `wnv-weekly.ecdc.europa.eu`, 2021–2026, NUTS3 cumulative counts per as-of date — already parsed (Napoli 4→72; 23 of 26 regions revised); weekly capture to run every week of the season.
+- **A3:** 2011–2014 backfill from the published Farooq & Semenza panel (NUTS3 × year, 2007–2024, ECDC verification sheets) and any EU Open Data Portal files; documented as the weaker-provenance window.
 - **A4:** monthly app `wnv-monthly.ecdc.europa.eu` (includes animal context per month).
 
 ### Track B — Climate (ERA5-Land via Copernicus CDS)
@@ -118,7 +118,7 @@ Animal outbreaks (WOAH WAHIS events; ECDC monthly tables), mosquito occurrence (
 | **0 — Decisions** | 0.5 | `SCOPE.md` (the five decisions), authorship, licence | Scope frozen |
 | **1 — Infrastructure** | 0.5 | GitHub repo, Python env (geopandas, rioxarray, xarray, cdsapi, earthengine-api, pandas), accounts (CDS, GEE, CLMS, Eurostat), pipeline skeleton (Snakemake or Make) | Repo runs "hello world" end-to-end |
 | **2 — Vertical slice** | 1–2 | **Italy × 2024 only**, all tracks: human cases + ERA5 + water + CORINE + population → one joined NUTS3-week table | **Gate:** pipeline proven on one country-year before scaling |
-| **3 — Scale acquisition** | 2–4 | All countries, 2011–2025; ECDC request submitted; vintage harvester running weekly | M1: all raw sources on disk with provenance table |
+| **3 — Scale acquisition** | 2–4 | All countries, 2015–2025; Atlas API extractor and weekly capture running | M1: all raw sources on disk with provenance table |
 | **4 — Harmonisation** | 2 | NUTS crosswalk, zonal statistics, weekly calendar, missingness and surveillance-activity metadata | M2: master table built; documented gaps |
 | **5 — Validation** | 1 | Cross-check totals vs Farooq/Semenza panel, the three Hosted ArcGIS snapshots, ECDC annual reports, Fania 2025 (Italy SIR); reproduce one published result | M3: technical validation figures = paper's Table 1 + Fig 1 |
 | **6 — Documentation** | 1 | Data dictionary (JSON Schema + markdown codebook), usage notebook, Zenodo deposit, DOI, CC-BY-4.0 | M4: dataset citable |
@@ -151,7 +151,7 @@ Animal outbreaks (WOAH WAHIS events; ECDC monthly tables), mosquito occurrence (
 
 1. **Write `SCOPE.md`** with the five frozen decisions (§2). Half a day. Nothing else starts until this exists.
 2. **Create the repository and accounts**: GitHub repo, Zenodo account, Copernicus CDS login, Google Earth Engine registration, Eurostat API test. One day.
-3. **Submit the ECDC data request** (Track A3) — it costs an hour and may save weeks; it also runs in the background while everything else proceeds.
+3. **Build the Atlas API extractor and the weekly capture** — official 2015–2020 data on demand; 2021+ archived every week (the only time-critical item).
 4. **Build the vertical slice: Italy × 2024**, all tracks joined into one NUTS3-week table. This is the single most informative piece of work: it forces every format, join, and calendar problem into the open while the scope is still small. Two weeks maximum; if it takes longer, the problem is in the design, not the data.
 5. **Show the doctor the water features on Italy** — temporary-water fraction, summer occurrence, rice fraction mapped over the Po Valley against the 2024 case map. This is the demo that confirms the feature idea works and keeps the clinical stake in the project visible.
 

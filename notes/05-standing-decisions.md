@@ -6,9 +6,14 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
 ## Programme structure
 
 - The programme is **three papers** (user decision 2026-10-09, superseding the
-  2026-10-08 numbering in which nowcasting was Paper 2):
+  2026-10-08 numbering in which nowcasting was Paper 2). The programme email
+  (October 2026) calls the transferable-forecasting paper "the first paper":
+  here it is Paper 2, because Paper 1 is the dataset it consumes. Whether the
+  dataset is published separately is an open decision. Provisional title for
+  Paper 2: *Transferable forecasts of West Nile virus risk in Europe*.
   1. **Paper 1 — data panel.** One harmonised, validated, openly licensed
-     dataset: NUTS3 × week, 2011–2025, human cases + climate + water/wetland +
+     dataset: NUTS3 × week, 2015–2025 (2011–2014 only where verifiable),
+     human cases + climate + water/wetland +
      land cover + population, with documented missingness. Target: *Scientific
      Data*. No prediction claims inside this paper.
   2. **Paper 2 — transferability.** Cross-country temporal/spatial transfer
@@ -22,7 +27,8 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
 ## Paper 1 scope
 
 - NUTS3 (2021 definition) × week, EU/EEA + Western Balkans + Turkey,
-  2011–2025. Crosswalk for NUTS 2013/2016 and GAUL codes.
+  2015–2025 fully (2011–2014 only where a verifiable source exists).
+  Crosswalk for NUTS 2013/2016 and GAUL codes.
 - **Water features are in scope** (clinician request, 2026-10-09): seasonal
   surface-water dynamics from Copernicus HRL Water & Wetness, JRC Global
   Surface Water (seasonality, summer occurrence), CORINE wetlands and rice
@@ -60,15 +66,17 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
   Semenza panel "v2-revision" in the pipeline. Preprint as soon as results
   exist.
 
-## Paper 2 bridge
+## Paper 2 real-data start
 
-- Optional **early bridge** (2026-10-09): adapt the transferability framework
-  to the public Farooq & Semenza panel (NUTS3 × year, 2007–2024) from October
-  2026, then re-run on our own panel when it lands (target December 2026).
+- **Real data starts now** (2026-10-12): the transferability framework runs on
+  the public Farooq & Semenza panel (NUTS3 × year, 2007–2024) immediately, then
+  re-runs on the programme's own panel when it lands (target December 2026).
+  The "bridge" is therefore the default, not an option.
 - Licence of that public panel is unstated: use with full citation, do **not**
   redistribute their data; our own panel is the redistributed artifact.
-- Strict-ordering decision (hold Paper 3 until Paper 2 submits vs take the
-  bridge) is pending with the supervisor.
+- Sequencing follows the programme email: transferable forecasting first,
+  delay-aware short-term forecasting as a follow-on, with prospective validation
+  in the 2027 season (the only hard deadline).
 - Interim real data for the prototype: the public **Farooq & Semenza panel**
   (NUTS3 × year, 2007–2024) can be used immediately while the programme's own
   panel is built.

@@ -10,7 +10,7 @@ Building open data and machine-learning methods for West Nile virus surveillance
 
 Three interlocking research papers on West Nile virus in Europe:
 
-1. **Paper 1 — The data panel.** One harmonised, validated, openly licensed dataset covering Europe at province (NUTS3) × week resolution, 2011–2025 — human cases, climate, water and wetland features, land cover, population — with every gap documented. *Deliverable: a citable dataset with a DOI.*
+1. **Paper 1 — The data panel.** One harmonised, validated, openly licensed dataset covering Europe at province (NUTS3) × week resolution, 2015–2025 (2011–2014 only where verifiable) — human cases, climate, water and wetland features, land cover, population — with every gap documented. *Deliverable: a citable dataset with a DOI.*
 2. **Paper 2 — Transferability.** Testing whether risk models trained in one country work in another, and whether uncertainty correctly flags the cases where they do not.
 3. **Paper 3 — Nowcasting.** Correcting the reporting delay in real time: estimating how many cases already exist but have not yet reached the database. *Status: plans complete; data harvesting under way.*
 

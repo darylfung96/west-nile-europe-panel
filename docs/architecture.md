@@ -31,7 +31,8 @@ How this repository is organised, and why. Read together with
 ```
 external sources                     scripts / modules                 data tier
 ─────────────────                    ───────────────────               ─────────
-ECDC weekly app (Wayback + live) ──> scripts/extract_vintages.py  ──> raw → interim
+ECDC Atlas REST API (2015–2020)  ──> scripts/extract_atlas.py     ──> raw → interim
+ECDC weekly app (2021–2026)      ──> scripts/extract_vintages.py  ──> raw → interim
 ERA5-Land (Copernicus CDS)       ──> src/wnv/sources/era5.py      ──> raw (large; not committed)
 CORINE, CLMS water, Eurostat     ──> src/wnv/sources/*.py         ──> raw
                                         │
@@ -77,7 +78,7 @@ CORINE, CLMS water, Eurostat     ──> src/wnv/sources/*.py         ──> ra
 
 | When | What |
 |---|---|
-| Paper 1, Phase 0 | `config/sources.yml` (scope + source list); `scripts/harvest_ecdc_vintages.py` with a weekly schedule |
+| Paper 1, Phase 0 | `scripts/extract_atlas.py` (official API, 2015–2020 human + animal); `scripts/harvest_ecdc_vintages.py` (weekly app capture, 2021+, scheduled); `config/sources.yml` |
 | Paper 1, Phase 1–2 | `src/wnv/sources/{era5,corine,clms_water,eurostat}.py`; `src/wnv/harmonize/{nuts,zonal,calendar}.py` |
 | Paper 1, Phase 4 | `src/wnv/validate/` cross-checks against ECDC reports and the Farooq & Semenza panel |
 | Paper 2 | `src/wnv/models/` transferability experiments (adapted from `papers/paper-2-transferability/sandbox/`) |
