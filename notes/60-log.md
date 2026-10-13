@@ -213,3 +213,32 @@ the earlier belief that the app covers "2021–2026 with counts" was wrong and n
 The 2025 season also demonstrates the revision process at country scale: Italian
 confirmed cases climb 77 → 168 → 577 → 676 → 714 → 787 across the captures while
 the region list grows 15 → 64.
+
+## [2026-10-13] ingest | The public panel is a survival dataset, and it verifies our outcome
+Downloaded the Farooq & Semenza panel (v2-revision, MIT licence) with its codebook,
+README and provenance file. First reading alarmed me into thinking its case counts
+were broken — 18 years of Europe summing to 1,238 cases — and the codebook resolved
+it: the unit is region-year *at risk*, a region contributes rows only until its
+first invasion, and `wnf_sum` is nonzero only in that invasion year (323 events).
+`cases` is the source region's count, not the region's own. It is not a case panel
+and cannot fill the 2021-2024 count gap; note 23 said otherwise and is corrected,
+including its "licence unstated" claim, which is now MIT.
+
+Then verified it properly, in six groups: 26 checks, 0 failures.
+Script scripts/verify_farooq_panel.py, report data/interim/farooq_verification.md.
+Internal consistency (rows, events, event <=> wnf_sum, start/stop arithmetic, rows
+stop at invasion, completeness); every NUTS3 code valid against our own GISCO
+copy; their published README statistics recomputed exactly (median 80.1 km,
+150/239/287 within 75/150/300 km, 9 beyond 500 km); our independent captures
+against their history (all 38 Italian regions we saw affected in 2024 are in their
+invaded set, all 7 of their 2024 invasions are in ours; 67 of 85 testable
+2016-2020 invasions confirmed, every residual explained by NUTS code revisions
+their provenance file documents or by seasons where ECDC listed a handful of a
+country's regions); invasion-year counts identical to our Atlas totals in 50 of
+56 cases; and annual temperature correlating r = 0.988 with our ERA5 values.
+
+The exercise also produced a finding about the source both datasets share: ECDC's
+Atlas REST archive publishes a narrower region list than ECDC's own tables in some
+seasons (Austria 2017 listed 3 of 35 regions), uses GAUL codes for the Western
+Balkans, and renumbered regions in NUTS 2021 — which is precisely why the public
+panel needed an 81-row repair file.

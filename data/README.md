@@ -65,7 +65,12 @@ their reuse policy.
 ```bash
 make extract        # data/raw/ecdc_weekly/*.html -> data/interim/vintages_long.csv
 make atlas          # data/raw/ecdc_atlas/*.csv   -> data/interim/atlas_long.csv
+make farooq         # public panel -> data/interim/farooq_{invasions,region_history}.csv
+make verify-farooq  # 26 checks on that panel -> data/interim/farooq_verification.md
 ```
+
+The panel layers (`make landcover`, `make vegetation`, `make climate`) write the
+per-source tables the slice joins; `make slice` assembles them.
 
 The parsers live in `src/wnv/vintages.py` and `scripts/extract_atlas.py`, both
 standard-library only.
@@ -110,6 +115,7 @@ than an error.
 |---|---|---|
 | `raw/gisco/` | NUTS 2021 level-3 boundaries, 1:1M (27 MB — kept out of git, re-downloadable) | `MANIFEST.md` (URL + sha256) |
 | `raw/eurostat/` | Population on 1 January by NUTS3 (`demo_r_pjanaggr3`, JSON-stat) | `MANIFEST.md` |
+| `raw/farooq_semenza/` | The public Farooq & Semenza diffusion panel (release `v2-revision`, MIT): 16,998 region-years, 1,084 NUTS3 regions, 323 first invasions, 2007–2024 — a **survival dataset**, rows stopping at each region's first invasion, plus its codebook, README and the 81 region-years of ECDC repairs it documents | `MANIFEST.md` (URL + sha256 + line counts for all four files) |
 | `raw/ecdc_atlas/` | The 117 official weekly snapshots, each as two population exports (123 MB of CSV — kept out of git; re-fetchable with `make atlas`) | `MANIFEST.md` (one row per export: URL, sha256, size, rows) + `measures.json` (measures and populations per dataset) |
 
 The first two were added by `scripts/build_italy_slice.py` for the Italy × 2024

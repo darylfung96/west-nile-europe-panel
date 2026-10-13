@@ -2,15 +2,31 @@
 
 ## Published panels we can use or check against
 
-**Farooq & Semenza panel** — NUTS3 × year, **2007–2024**, 1,084 regions in 21
-countries, with `wnf_sum` case counts, outbreak flags and climate covariates, a
-codebook, and ECDC verification spreadsheets. Public on GitHub
-(`Ziaf021/WNV_SpatialDiffusion_Climate_Europe`, file
-`data/WNV_SurvivalDataset_withBalkans.csv`, ~4.5 MB). It is the **immediate
-real-data substrate for Paper 2** while Paper 1's panel is built.
-Caveats: licence unstated (use with citation, do not redistribute);
-annual only; its author's "v2-revision" is in the pipeline (competitor watch:
-[50-sources](50-sources.md)).
+**Farooq & Semenza panel** — **a survival dataset, not a case panel.**
+Retrieved 2026-10-13 (release `v2-revision`, MIT licence, manuscript under review
+at *The Lancet Regional Health – Europe*, Sept 2026) into
+`data/raw/farooq_semenza/` with its codebook, README and provenance file.
+
+The unit is region-year **at risk**: a region contributes one row per year *until
+its first invasion*, then stops. So it holds **323 first invasions in 1,084 NUTS3
+regions (NUTS 2021) across 21 countries, 2007–2024**, with diffusion metrics
+(distance to the nearest invaded region, distance-decayed invasion pressure,
+source-region intensity) and ISIMIP3a climate covariates — and it does **not**
+hold a case series: `wnf_sum` is nonzero only in the invasion year, and `cases` is
+the count in the *source* region, not the region's own. Reading it as a case panel
+sums 18 years of Europe to 1,238 cases and is simply wrong.
+
+Its **provenance file is the valuable part**: 81 region-years the authors added
+because the ECDC NUTS3 extract lacked them — Croatia 28, Turkey 16, Hungary 15,
+France 7, Italy 6 — each with the ECDC source and, where relevant, the older NUTS
+code the region carried (`HU102 in NUTS 2013`). It is a map of where ECDC's own
+region-level record breaks.
+
+What we can use it for: first-invasion years as a **modelling** feature (not a
+panel column — `SCOPE.md` keeps history features out), an independent climate
+cross-check, and verification of our own outcome. Verification of the file itself:
+`scripts/verify_farooq_panel.py` → `data/interim/farooq_verification.md`, 26
+checks, 0 failures. It does **not** fill the 2021–2024 case-count gap.
 
 **Fania et al. 2025** (*Scientific Data*) — standardised incidence ratios for
 human WNV in **Italy, 2012–2024**, NUTS-3. Proof that the data-descriptor genre
@@ -41,10 +57,10 @@ layer for the One-Health extension.
 
 | Need | Dataset |
 |---|---|
-| Real features **now**, annual | Farooq & Semenza panel |
+| Real first-invasion history, 2006–2024 | Farooq & Semenza panel (`first_year` per region) |
 | Official human + animal counts 2015–2020 | ECDC Atlas API |
 | Human counts **2025–2026** | Weekly app captures (confirmed + probable; `total_cases` from 2026) |
-| Human counts 2021–2024 | Farooq & Semenza panel, **annual only** — the app captures start in 2024 and the 2024 vintages carry no counts at all |
-| Pre-2015 human counts | Farooq & Semenza panel (annual); Italy-level: Fania 2025 |
+| Human counts 2021–2024 | **no source yet** — the app captures start in 2024 (2024 carries no counts), and the Farooq panel holds counts only in invasion years, so it cannot fill this |
+| Pre-2015 invasion years | Farooq & Semenza panel (first-invasion year per region, 2006–2024); Italy-level counts: Fania 2025 |
 | Animals 2021+ | Monthly app, WAHIS, EFSA/ECDC reports |
 | Vectors | VectorNet via GBIF |

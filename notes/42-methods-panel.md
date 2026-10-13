@@ -55,6 +55,16 @@ growing 15 → 64 — the Napoli 4 → 72 revision at country scale. When a coun
 column is added it therefore needs a per-season source recorded beside it, the
 same way the climate tables carry a provenance sidecar.
 
+**Two independent corroborations of the 2024 outcome.** The public Farooq &
+Semenza panel — built by a different team from ECDC's published tables, its own
+pipeline and its own repairs — puts 66 Italian regions as ever invaded by 2024,
+and **all 38 regions our captures mark affected in 2024 are in that set**, with
+all 7 of their 2024 first invasions among our 38. Its 2016–2020 invasion years
+agree with our Atlas archive in 67 of 85 testable cases, and every residual is
+accounted for (code revisions their provenance file documents, or seasons where
+ECDC itself listed a handful of regions). Details:
+`data/interim/farooq_verification.md`.
+
 `affected = 1` if the region appears in the season's **final weekly vintage**
 (2024: the 30 December capture, from 9 archived snapshots). Regions that appear
 mid-season and are dropped from the final table are listed in the coverage

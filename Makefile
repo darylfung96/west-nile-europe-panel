@@ -1,4 +1,4 @@
-.PHONY: help env test extract capture capture-archive atlas climate landcover vegetation slice clean
+.PHONY: help env test extract capture capture-archive atlas climate landcover vegetation farooq verify-farooq slice clean
 
 # All runs go through the uv-managed environment (house toolchain rule).
 PY := .venv/bin/python
@@ -13,6 +13,8 @@ help:
 	@echo "make climate         - fetch ERA5-Land and build the Italy climate layer"
 	@echo "make landcover       - CORINE land cover + elevation per NUTS3 (Earth Engine)"
 	@echo "make vegetation      - MODIS NDVI per NUTS3 (Earth Engine)"
+	@echo "make farooq          - import the public Farooq & Semenza panel"
+	@echo "make verify-farooq   - verify that panel against our own captures"
 	@echo "make slice           - build the Italy x 2024 slice (joins every source)"
 	@echo "make clean           - remove generated interim outputs"
 
@@ -45,6 +47,12 @@ landcover:
 
 vegetation:
 	$(PY) scripts/build_italy_vegetation.py
+
+farooq:
+	$(PY) scripts/import_farooq_panel.py
+
+verify-farooq:
+	$(PY) scripts/verify_farooq_panel.py
 
 slice:
 	$(PY) scripts/build_italy_slice.py

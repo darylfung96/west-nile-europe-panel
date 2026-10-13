@@ -48,7 +48,12 @@ Current workstream state. **This is the single canonical list of next actions**;
 1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
 2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
 3. **Finish the climate layer, then scale the slice.** The season summary is joined; the region × week table lands when the background CDS download clears (`make climate`, then `--source cds`). Then repeat the slice on a second country to test non-Italian code matching (GAUL-style codes, border revisions).
-   Closed since: the weekly climate grain, humidity, elderly share and NDVI are all in. What is *not* in the panel is there by decision, not omission — 2024 case counts (binary only) and history/lag features (modelling, not panel).
+   Closed since: the weekly climate grain, humidity, elderly share and NDVI are all in.
+   What is *not* in the panel is there by decision, not omission — 2024 case counts
+   (binary only) and history/lag features (modelling, not panel). **Open gap:** no
+   source yet for case counts 2021–2024; the public panel cannot fill it (it holds
+   counts only in invasion years), so the options are ECDC's published tables for
+   2021–2023 or accepting annual counts for those seasons from elsewhere.
 4. **Verify the Atlas archive against a published annual figure, then fold it into the panel.** Harvested 2026-10-13; the 2020 total already matches the published season (333 cases, 64 regions). Remaining: reconcile its region codes with the app vintages at the season boundary (the two overlap in 2020, and CURRENT is stale), then treat it as the pre-2021 outcome series.
 5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
 6. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
