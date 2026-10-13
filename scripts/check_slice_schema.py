@@ -198,6 +198,11 @@ def integrity_checks() -> list[tuple[str, bool, str]]:
     elderly_ok = all(0.0 <= float(r["elderly_fraction"]) <= 0.6 for r in rows)
     check("elderly share plausible", elderly_ok, "0-0.6")
 
+    for name, cols, records in (("slice", header, rows), ("weekly file", wheader, wrows)):
+        empty = [c for c in cols if all(r[c].strip() == "" for r in records)]
+        check(f"no column empty everywhere ({name})", not empty,
+              ", ".join(empty) if empty else "none")
+
     landcodes = {r["code"] for r in rows}
     watercodes = {r["region"] for r in wrows}
     check("weekly grain covers every region", landcodes == watercodes,

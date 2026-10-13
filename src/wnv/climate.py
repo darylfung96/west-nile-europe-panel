@@ -423,6 +423,7 @@ def weekly_table_from_ee(
             window.select("temperature_2m").mean().subtract(273.15).rename("t2m_mean")
             .addBands(window.select("temperature_2m_max").mean().subtract(273.15).rename("t2m_max"))
             .addBands(window.select("temperature_2m_min").mean().subtract(273.15).rename("t2m_min"))
+            .addBands(window.select("dewpoint_temperature_2m").mean().subtract(273.15).rename("d2m_mean"))
             .addBands(relative_humidity_collection(window).mean().rename("rh_mean"))
             .addBands(wind_speed_collection(window).mean().rename("wind_mean"))
             .addBands(window.select("total_precipitation_sum").sum().multiply(1000).rename("precip_sum"))
@@ -433,7 +434,7 @@ def weekly_table_from_ee(
         [ee.Feature(ee.Geometry(r["geometry"]), {"code": r["code"]}) for r in regions]
     )
     rows: list[dict] = []
-    columns = ["t2m_mean", "t2m_max", "t2m_min", "rh_mean", "wind_mean", "precip_sum"]
+    columns = ["t2m_mean", "t2m_max", "t2m_min", "d2m_mean", "rh_mean", "wind_mean", "precip_sum"]
 
     for start in range(0, len(week_starts), week_chunk):
         batch = week_starts[start : start + week_chunk]

@@ -267,3 +267,17 @@ recorded), terrain/distance wetness (TWI, distance to permanent water), and coun
 history 2021–2024 — which sharpens rather than changes the known counts gap, since
 the count-based lag features cannot be built for those seasons while the binary
 history can. Report: `data/interim/italy_2024_schema_check.md`.
+
+## [2026-10-13] discovery | The weekly table promised a column it never filled
+Asking "are they all filled?" found `d2m_mean` empty in all 5,671 rows of the
+weekly climate table: the CDS route fills it and the season summary even falls back
+to it for humidity, but the Earth Engine route — the one that built the table —
+never requested the band. Fixed by returning mean dewpoint (°C) on the EE route
+too, so both routes now write the same columns; rebuilt the table (verified:
+dewpoint never exceeds temperature, and re-deriving relative humidity from dewpoint
+and temperature reproduces the stored humidity to 0.4 points on average). Added the
+general invariant to `check_slice_schema.py` — no column may be empty everywhere in
+either file — so this class of defect fails the check instead of hiding. Every other
+blank in `data/interim/` is legitimate: 2024 vintages carry no counts, the public
+panel has no invasion year for regions never invaded, and unaffected regions have
+no first-report date.

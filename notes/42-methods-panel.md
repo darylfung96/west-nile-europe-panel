@@ -35,9 +35,10 @@ Source caveats live on the source pages ([21](21-ecdc-access.md),
 **Column check (2026-10-13).** `make check-slice` compares the slice against every
 consumer that needs a column — the prototype's feature list, the water columns
 proposed in the Paper 1 plan, the five v1 layers, and the delay study — and writes
-`data/interim/italy_2024_schema_check.md`. Result: 19/19 integrity checks pass
-(row count, blanks, ranges, nested land-cover groups, and the weekly grain
-covering every region and every day of the leap year), 29 required items present,
+`data/interim/italy_2024_schema_check.md`. Result: 21/21 integrity checks pass
+(row count, blanks, ranges, nested land-cover groups, the weekly grain covering
+every region and every day of the leap year, and no column empty everywhere in
+either file), 29 required items present,
 7 absent by a recorded decision, and **three water questions still open**: the
 direct temporary-vs-permanent fractions (CLMS Water & Wetness, which
 [22](22-environment-sources.md) lists as a scope source but the slice replaced with
@@ -190,8 +191,9 @@ week table comes from the same module once the Copernicus download clears.
   modelling, out of scope for the published panel per `SCOPE.md`).
 - **Two climate grains, measured apart.** The season summary uses exact calendar
   windows (April–May, June–September). The region × ISO-week table —
-  `italy_<year>_weekly_climate.csv`, the nowcasting grain — aggregates by ISO
-  week, whose Monday-based windows run about four days wider. Rebuilding the
+  `italy_<year>_weekly_climate.csv`, the nowcasting grain — carries temperature
+  (mean, max, min), dewpoint, humidity, wind and rainfall per week, and aggregates
+  by ISO week, whose Monday-based windows run about four days wider. Rebuilding the
   season summary *from the weekly rows* differs by 0.10 °C (spring temperature),
   0.28 °C (summer) and 37 mm of summer rain on average, all of it the window
   edge. Both are kept and the gap is measured, because a reviewer will ask which
