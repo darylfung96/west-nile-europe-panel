@@ -179,3 +179,22 @@ Two traps: Eurostat's five-year age bands do not exist in this dataset (a bad ag
 code returns an empty selection, not an error), and the slice builder's fetch()
 had the same stale-CA-bundle exposure the vintage harvester hit — now fixed with
 a certifi-preferred context.
+
+## [2026-10-13] ingest | Coordinates and wind; the synthetic-versus-panel diff answered
+Two small columns closed the remaining structural gaps: region centroids
+(shoelace centroid of the largest ring — island regions stand for their mainland)
+and 10 m wind speed from the ERA5 u/v components. The slice is 38 columns over
+107 regions, and the only blanks are `first_reported` / `region_name_ecdc` for the
+69 unaffected regions, where the values do not exist by definition.
+
+Diffing the slice against the synthetic prototype column by column closed the
+question of coverage: every observational group the prototype had is now present
+(temperature, rainfall, humidity, NDVI, wetland, surface water, agriculture,
+urban, elevation, population, density, elderly). What is absent is absent by
+decision or by source: `wnv_deaths` — the Atlas catalogue holds no death measure
+at all, so severity needs another source; `surveillance_intensity`, dropped as a
+reporting artefact; `climate_group` and `synthetic_environmental_score`, which
+are artefacts of the generator; and the lag/anomaly/rolling-mean columns, which
+are modelling features rather than panel columns. The water block is richer than
+the prototype's two columns: seven GSW series plus CORINE water, wetland, rice and
+irrigated fractions.

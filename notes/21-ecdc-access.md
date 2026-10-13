@@ -76,6 +76,11 @@ region_name, num_value, txt_value`.
   is the only ECDC source we have that touches **2011–2014**, whose weekly
   datasets do not exist: the historical *presence* of cases is recoverable even
   where the counts are not.
+- **There are no death measures.** The catalogue — all 117 datasets, every
+  measure — carries cases, first-report dates, populations and animal outbreaks,
+  but nothing on fatalities, at any era. Severity is not available from this
+  source at all, which is worth knowing before someone plans an analysis around
+  it.
 - **Animal layers are thin and country-dependent.** Equid outbreaks appear for
   42 regions in the 2020 snapshot, bird outbreaks for one; coverage varies by
   reporting country, so they are usable as context, not as a primary outcome.

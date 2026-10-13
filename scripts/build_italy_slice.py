@@ -165,6 +165,43 @@ def geometry_area_km2(geometry: dict) -> float:
     return total / 1e6
 
 
+def ring_centroid(ring: list) -> tuple[float, float]:
+    """Area-weighted centroid of one ring (shoelace formula), in degrees."""
+    area = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+        cross = x0 * y1 - x1 * y0
+        area += cross
+        cx += (x0 + x1) * cross
+        cy += (y0 + y1) * cross
+    if area == 0:
+        return ring[0][0], ring[0][1]
+    return cx / (3 * area), cy / (3 * area)
+
+
+def geometry_centroid(geometry: dict) -> tuple[float, float]:
+    """Centroid of the largest ring: island regions stand for their mainland.
+
+    A point feature, not a geometric exactness: it locates the region for
+    distance-style features, where the largest polygon is the meaningful one.
+    """
+    polygons = (
+        [geometry["coordinates"]] if geometry["type"] == "Polygon" else geometry["coordinates"]
+    )
+    best: tuple[float, list] | None = None
+    for polygon in polygons:
+        outer = polygon[0]
+        area = abs(
+            sum(
+                x0 * y1 - x1 * y0
+                for (x0, y0), (x1, y1) in zip(outer, outer[1:] + outer[:1])
+            )
+        ) / 2
+        if best is None or area > best[0]:
+            best = (area, outer)
+    longitude, latitude = ring_centroid(best[1])
+    return longitude, latitude
+
+
 def load_regions(country: str) -> list[dict]:
     """NUTS3 regions for one country: code, name, area, geometry.
 
@@ -437,6 +474,8 @@ def main() -> int:
     fields = [
         "code",
         "name",
+        "longitude",
+        "latitude",
         "area_km2",
         "population",
         "population_density",
@@ -463,6 +502,8 @@ def main() -> int:
         "jjas_t2m_mean",
         "jjas_t2m_max",
         "jjas_rh_mean",
+        "spring_wind_mean",
+        "jjas_wind_mean",
         "jjas_precip_sum",
         "spring_ndvi_mean",
         "jjas_ndvi_mean",
@@ -490,6 +531,8 @@ def main() -> int:
         "jjas_precip_sum",
         "spring_rh_mean",
         "jjas_rh_mean",
+        "spring_wind_mean",
+        "jjas_wind_mean",
     ]
     rows = []
     for region in regions:
@@ -497,6 +540,7 @@ def main() -> int:
         record = water.get(code, {})
         pop = population.get(code)
         area = region["area_km2"]
+        longitude, latitude = geometry_centroid(region["geometry"])
         # mean summer water extent: share of the region under water in an
         # average July-September month, times the region's area
         fraction = record.get("summer_wet_fraction")
@@ -507,6 +551,8 @@ def main() -> int:
             {
                 "code": code,
                 "name": region["name"],
+                "longitude": rnd(longitude, 4),
+                "latitude": rnd(latitude, 4),
                 "area_km2": round(area, 2),
                 "population": pop if pop is not None else "",
                 "population_density": round(pop / area, 2) if pop and area else "",

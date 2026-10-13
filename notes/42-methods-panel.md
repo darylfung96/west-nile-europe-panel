@@ -24,10 +24,12 @@ Source caveats live on the source pages ([21](21-ecdc-access.md),
 | `summer_water_std` | between-year variability — permanent water barely moves, temporary water swings with the rain |
 | `summer_water_km2` | mean summer water extent in km² |
 | `elderly_fraction` | share of the population aged 65+ (Eurostat `Y_GE65`), the group that carries WNV severity |
+| `longitude`, `latitude` | region centroid (largest ring, so island regions stand for their mainland) — points the region for distance-style features |
 | `lc_*_fraction` | CORINE 2018 share of the region in agriculture, irrigated land, rice paddies, wetland, water, urban, forest (nested: agriculture ⊃ irrigated ⊃ rice) |
 | `elevation_mean_m`, `elevation_min_m` | terrain from SRTM, which stratifies the lowland plains from the hills |
 | `spring_ndvi_mean`, `jjas_ndvi_mean` | MODIS NDVI for the same windows — seasonal vegetation, not land cover |
 | `spring_rh_mean`, `jjas_rh_mean` | relative humidity from the ERA5 dewpoint (Magnus formula) |
+| `spring_wind_mean`, `jjas_wind_mean` | 10 m wind speed from the ERA5 u/v components (m/s) |
 | `spring_t2m_mean`, `spring_precip_sum` | April–May temperature and rainfall — the early-season breeding window |
 | `jjas_t2m_mean`, `jjas_t2m_max`, `jjas_precip_sum` | June–September temperature and rainfall — the transmission window |
 
@@ -139,6 +141,13 @@ week table comes from the same module once the Copernicus download clears.
   like, which is why it can be reused every year without leaking.
   `lc_agriculture_fraction` **contains** `lc_irrigated_fraction`, which contains
   `lc_rice_fraction` — nested, not exclusive.
+- **What the synthetic prototype carried and this panel does not**, each for a
+  reason: `wnv_deaths` (**no death or fatality measure exists anywhere in the
+  Atlas WNF catalogue** — severity needs another source), `surveillance_intensity`
+  (dropped: it measures reporting, not risk — decision 2026-10-09),
+  `climate_group` and `synthetic_environmental_score` (artefacts of the generator,
+  not observations), and the lag / anomaly / rolling-mean columns (derived in
+  modelling, out of scope for the published panel per `SCOPE.md`).
 - **Two climate grains, measured apart.** The season summary uses exact calendar
   windows (April–May, June–September). The region × ISO-week table —
   `italy_<year>_weekly_climate.csv`, the nowcasting grain — aggregates by ISO

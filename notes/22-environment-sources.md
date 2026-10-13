@@ -61,7 +61,9 @@ Land-surface reanalysis, ~9 km (0.1° grid), 1940–present. Verified 2026-10-13
   kelvin and metres; the module converts to °C and mm. **Humidity is derived, not
   requested**: the dewpoint goes through the Magnus formula, computed day by day
   on the Earth Engine route so the average is an average of humidity rather than a
-  humidity of averages.
+  humidity of averages. **Wind** is likewise derived: 10 m speed is the vector
+  magnitude of the `u`/`v` components, again per day before averaging (2024 summer
+  median 1.18 m/s).
 - **Two routes to the same ECMWF product.** Copernicus CDS
   (`derived-era5-land-daily-statistics`, `cdsapi`) is the source of record —
   authoritative, and the only route that also exposes hourly fields for heat

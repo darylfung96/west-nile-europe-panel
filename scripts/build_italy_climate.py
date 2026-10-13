@@ -41,6 +41,7 @@ WEEKLY_FIELDS = [
     "t2m_min",
     "d2m_mean",
     "rh_mean",
+    "wind_mean",
     "precip_sum",
 ]
 SEASON_FIELDS = [
@@ -53,6 +54,8 @@ SEASON_FIELDS = [
     "jjas_precip_sum",
     "spring_rh_mean",
     "jjas_rh_mean",
+    "spring_wind_mean",
+    "jjas_wind_mean",
 ]
 
 

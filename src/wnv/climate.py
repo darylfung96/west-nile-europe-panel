@@ -336,6 +336,7 @@ def season_summary_from_ee(regions: list[dict], year: int, chunk: int = 20) -> l
                 window.select("total_precipitation_sum").sum().multiply(1000).rename(f"{label}_precip_sum")
             )
             .addBands(relative_humidity_collection(window).mean().rename(f"{label}_rh_mean"))
+            .addBands(wind_speed_collection(window).mean().rename(f"{label}_wind_mean"))
         )
         for start_index in range(0, len(regions), chunk):
             batch = regions[start_index : start_index + chunk]
@@ -377,6 +378,22 @@ def relative_humidity_collection(collection: "ee.ImageCollection") -> "ee.ImageC
     return collection.map(per_day)
 
 
+def wind_speed_collection(collection: "ee.ImageCollection") -> "ee.ImageCollection":  # noqa: F821
+    """Per-day 10 m wind speed (m/s) from the u/v components.
+
+    ERA5 gives wind as two orthogonal components; speed is their vector
+    magnitude, computed per day so a season mean is a mean of speeds.
+    """
+    def per_day(image):
+        import ee
+
+        u = image.select("u_component_of_wind_10m")
+        v = image.select("v_component_of_wind_10m")
+        return ee.Image(0).expression("sqrt(u*u + v*v)", {"u": u, "v": v}).rename("wind")
+
+    return collection.map(per_day)
+
+
 def weekly_table_from_ee(
     regions: list[dict], year: int, week_chunk: int = 13
 ) -> list[dict]:
@@ -407,6 +424,7 @@ def weekly_table_from_ee(
             .addBands(window.select("temperature_2m_max").mean().subtract(273.15).rename("t2m_max"))
             .addBands(window.select("temperature_2m_min").mean().subtract(273.15).rename("t2m_min"))
             .addBands(relative_humidity_collection(window).mean().rename("rh_mean"))
+            .addBands(wind_speed_collection(window).mean().rename("wind_mean"))
             .addBands(window.select("total_precipitation_sum").sum().multiply(1000).rename("precip_sum"))
             .set("week", start.isoformat())
         )
@@ -415,7 +433,7 @@ def weekly_table_from_ee(
         [ee.Feature(ee.Geometry(r["geometry"]), {"code": r["code"]}) for r in regions]
     )
     rows: list[dict] = []
-    columns = ["t2m_mean", "t2m_max", "t2m_min", "rh_mean", "precip_sum"]
+    columns = ["t2m_mean", "t2m_max", "t2m_min", "rh_mean", "wind_mean", "precip_sum"]
 
     for start in range(0, len(week_starts), week_chunk):
         batch = week_starts[start : start + week_chunk]
