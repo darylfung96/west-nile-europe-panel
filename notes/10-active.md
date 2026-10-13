@@ -1,6 +1,6 @@
 # Active — Paper 1 kickoff (as of 2026-10-12)
 
-Current workstream state. Supersedes nothing; update or replace when the phase moves on.
+Current workstream state. **This is the single canonical list of next actions**; other documents point here rather than repeating it. Update or replace when the phase moves on.
 
 ## Where we are
 
@@ -24,12 +24,13 @@ Current workstream state. Supersedes nothing; update or replace when the phase m
 
 ## Next actions, in order
 
-1. **Freeze scope** — sign off `papers/paper-1-data-panel/SCOPE.md` (updated 2026-10-12 with the modelling target, forecast-date rule and source reality).
-2. **Accounts + skeleton** — Copernicus CDS, Earth Engine, Zenodo; `config/sources.yml`.
-3. **Build the Atlas API extractor** (2015–2020 human + animal) and keep the weekly capture running for 2021+ — the only time-critical item.
-4. **Give the collaborator the public panel** for an immediate real-data run.
-5. **Italy × 2024 vertical slice** — the dataset gate.
-6. **Resolve open decisions**: dataset publication status; animal/vector follow-on; collaborators.
+1. **Sign off scope** — `papers/paper-1-data-panel/SCOPE.md` (five decisions, plus the modelling target and the forecast-date rule).
+2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
+3. **Create the accounts** — Copernicus CDS, Earth Engine, Zenodo.
+4. **Build the Atlas API extractor** (2015–2020 human + animal) and keep the 2021+ weekly capture running — **the only time-critical item** (the season is ending; unarchived weeks are lost).
+5. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
+6. **Italy × 2024 vertical slice** — the dataset gate before scaling.
+7. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
 
 ## Open decisions
 

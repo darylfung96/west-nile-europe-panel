@@ -92,13 +92,7 @@ Two consequences that shape the work plan:
 - Repository organised for execution (2026-10-12): data tiers (`raw/` versioned, `interim/`/`processed/` regenerable), `src/wnv/` package with a working vintage parser and passing tests (`make test`), `docs/architecture.md`, and `notes/` indexed by memory as the `west-nile` collection.
 - Open data route verified (2026-10-12): the ECDC Atlas REST API exports NUTS3 × week CSV — human cases plus bird and equid outbreak counts, 2015–2020 — with no data request. The planned request is dropped from the critical path.
 
-**Next, in order:**
-1. Sign off `papers/paper-1-data-panel/SCOPE.md` (updated 2026-10-12 with the modelling target, the forecast-date rule and the verified source reality).
-2. Create the accounts (Copernicus CDS, Earth Engine, Zenodo) and the pipeline skeleton.
-3. Build the **ECDC Atlas API extractor** (official NUTS3 × week human and animal counts, 2015–2020) and keep the weekly app capture running for 2021+.
-4. Hand the public Farooq & Semenza panel to the collaborator running the transferability prototype, for an immediate real-data run.
-5. Build the Italy × 2024 vertical slice end-to-end — the dataset gate.
-6. Resolve the open decisions in §7 (dataset publication status, animal/vector follow-on scope, collaborators).
+**Next actions are maintained in one place** — the wiki's active page, [`notes/10-active.md`](notes/10-active.md) — so this plan states the programme and does not duplicate the live task list.
 
 ---
 
