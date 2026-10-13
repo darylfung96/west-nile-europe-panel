@@ -17,10 +17,15 @@ Land-surface reanalysis, ~9 km (0.1° grid), 1940–present. Verified 2026-10-13
   and answers in seconds, so the Italy slice takes its season summary from there
   while the CDS download runs in the background; the provenance sidecar
   (`italy_<year>_climate_season.meta.json`) records which route produced a table.
-- **CDS queue behaviour.** A year-long request for one country waits tens of
-  minutes, and several at once are rejected ("number of queued requests … is
-  temporarily limited"): fetch sequentially, as a resumable background job
-  (files cache under `data/raw/era5/`, which is not versioned).
+- **CDS queue behaviour.** A year-long request for one country is *accepted* and
+  then waits — observed at two hours on 2026-10-13, which is congestion on their
+  side, not a fault: asking several at once is refused outright ("number of
+  queued requests … is temporarily limited"). Fetch sequentially, as a resumable
+  background job (files cache under `data/raw/era5/`, not versioned). Query the
+  queue rather than guess:
+  `curl -H "PRIVATE-TOKEN: $KEY" "https://cds.climate.copernicus.eu/api/retrieve/v1/jobs?limit=5"`
+  (key from `~/.cdsapirc`). Re-running an identical request is served from the
+  CDS cache, so an interrupted job costs nothing.
 - **Aggregation.** Grid-cell centres inside each NUTS3 polygon, weighted by
   cosine latitude; then ISO weeks, plus spring (April–May) and summer
   (June–September) summaries for the season-level panel. Code:
