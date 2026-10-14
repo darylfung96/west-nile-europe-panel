@@ -329,3 +329,13 @@ Italy's 107 NUTS3 regions with the 38 affected ones shaded (hovering names the
 region and its first report date), and twelve real rows from the slice, formatted
 for reading. Generated rather than typed, so the page cannot drift from the data —
 the same reason `make check-slice` exists.
+
+## [2026-10-14] ingest | The meeting page carries the whole dataset, and the provenance
+`make status` now embeds every row and column of the slice into
+`papers/paper-1-data-panel/status.html` (107 × 38, ~110 KB of JSON), so the page is
+a mirror of the dataset rather than an extract: a region menu shows all 38 values
+beside their meanings, and a scrollable table lists all regions with a toggle for
+all 38 columns. New section "How the data was obtained, and how it was combined"
+states, in plain sentences, which organisation each layer came from and how it was
+fetched, that the join key is the official region code, and which independent check
+each layer had to pass before acceptance.

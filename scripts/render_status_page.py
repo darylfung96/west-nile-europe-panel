@@ -112,6 +112,16 @@ def build_map(rows: list[dict]) -> str:
             + "".join(paths) + "</svg>")
 
 
+def build_data_block(rows: list[dict]) -> str:
+    """Every row and every column, embedded as JSON so the page can show it all.
+
+    The file is about a hundred rows wide and forty columns deep, so shipping it
+    whole is cheap and makes the page a real mirror of the dataset rather than a
+    sample of it.
+    """
+    return "<script>\nconst ROWS = " + json.dumps(rows, ensure_ascii=False) + ";\n</script>"
+
+
 def build_sample(rows: list[dict]) -> str:
     affected = sorted([r for r in rows if r["affected"] == "1"],
                       key=lambda r: r["first_reported"])[:7]
@@ -164,7 +174,7 @@ def main() -> int:
     affected = sum(1 for r in rows if r["affected"] == "1")
     page = PAGE.read_text()
     page = inject(page, "MAP", build_map(rows))
-    page = inject(page, "SAMPLE", build_sample(rows))
+    page = inject(page, "DATA", build_data_block(rows))
     page = page.replace("{{REGIONS}}", str(len(rows))).replace("{{COLUMNS}}", "38") \
                .replace("{{AFFECTED}}", str(affected)) \
                .replace("{{AFFECTED_PCT}}", f"{100 * affected / len(rows):.0f}")
