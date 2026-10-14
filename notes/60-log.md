@@ -297,3 +297,17 @@ caught the one duplication the word-based scans could not see: the same fact abo
 recovering region areas from the geometry, written in `22-environment-sources.md`
 and `42-methods-panel.md` with almost no shared wording. The fact now lives in 42
 (the methods page); 22 points to it.
+
+## [2026-10-14] discovery | The 2021–2023 hole is real, inside the delivery window
+Writing the manager update forced the coverage table to be checked line by line, and
+one row had been taken on trust. The frozen scope assumed the weekly app covered
+2021–2026; it does not. The Atlas dataset list ends at 2020 (its 2015 datasets exist
+but are empty shells, verified against the live list), the app is a live dashboard
+showing only the current season, and the Wayback search found no earlier app
+snapshots — so **2021–2023 has neither outcomes nor counts**, three seasons in the
+middle of the panel's own window. The route exists and is the one the published
+Farooq & Semenza panel used for exactly those years: ECDC's regional tables (annual
+epidemiological reports plus the surveillance dashboard's downloads), which reach
+back to 2011. Capturing them is now the leading data action. Two smaller findings:
+the live app is an ArcGIS dashboard over a queryable MapServer carrying the current
+season's counts, and `21`'s "counts 2015–2020" was wrong on both ends.

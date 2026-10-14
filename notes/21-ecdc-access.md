@@ -112,12 +112,26 @@ region_name, num_value, txt_value`.
   `Hosted/Humaninfectionsreported_current_test` (154). Useful as cross-checks.
 - **Locked:** the `/WNV/` feature services expose schema but refuse queries.
 - **EU Open Data Portal** record for WNV is stale (last updated 2021).
+- **The weekly app is an ArcGIS dashboard**: `gis.ecdc.europa.eu/public/rest/services/
+  EVD_SeasonalOuputs/EVD_WNV_maplayer_Prod/MapServer`, layer 2 (`NUTS3 affected`,
+  fields `LocationCode`, `NumberOfCases`, `NumberOfConfirmedCases`,
+  `NumberOfProbableCases`). It holds the **current season only** — no season or week
+  field — but it answers queries directly, so a live capture can read counts from the
+  service instead of scraping the rendered page (found 2026-10-14).
+- **The 2021–2023 route**: ECDC's own regional tables — annual epidemiological
+  reports plus the surveillance dashboard's downloadable data — are the source the
+  published Farooq & Semenza panel drew on for 2021–2024 ([23](23-other-datasets.md)
+  records it in their words). Capturing them closes both the outcome and the count
+  hole at once.
 
 ## What the data can and cannot support
 
-- **Counts exist only from the 2025 season.** The 2024 captures have no numeric
-  columns, so 2015–2024 outcomes are binary (region affected in that season);
-  the Atlas API supplies counts for 2015–2020, and the weekly app from 2025 on.
+- **Where outcomes and counts come from.** Binary outcomes: the Atlas for
+  **2016–2020**, the app captures for **2024–2026**. Counts: the Atlas API runs
+  **2016-W41 → 2020** (its 2015 datasets exist but are empty shells — verified
+  against the dataset list 2026-10-14), the app captures from **2025** (2024
+  carries no numeric columns). **2021–2023 has no source at all yet**, and it sits
+  inside the delivery window — the route is below.
 - Region-level counts are **cumulative per season**, not tabulated by week of
   illness onset — so region-level work targets season totals, and week-level
   triangles are a country-level exercise (see [40-methods-nowcasting](40-methods-nowcasting.md)).

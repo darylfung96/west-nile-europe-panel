@@ -99,7 +99,7 @@ two minutes when refreshed, the climate summary 20 s). Regenerable with
 | … with an elderly share | 107 |
 | … with land cover | 107 (CORINE 2018 + SRTM) |
 | … with vegetation | 107 (MODIS NDVI) |
-| … with climate statistics | 107 (season summaries; the region × week table waits on the CDS download) |
+| … with climate statistics | 107 (season summaries and the region × week table, both from Earth Engine; the CDS rebuild is a provenance swap) |
 | … affected in 2024 | 38 (36 %) |
 | ECDC codes unmatched to a boundary | **0** |
 | Region names agree between GISCO and ECDC | verified by eye, see below |
