@@ -96,17 +96,16 @@ Land-surface reanalysis, ~9 km (0.1° grid), 1940–present. Verified 2026-10-13
 | Small water bodies (ponds, basins) | OSM water features (optional) | vector, fine-scale |
 
 **Two caveats that must appear in the paper.** (1) These are **stagnation
-proxies**, not stagnation measurements, and satellites cannot see the urban
-containers, catch basins, drains and sewers where *Culex pipiens* also breeds.
-(2) Year-specific water products end in 2021, so 2022–2025 uses **seasonal
-climatology** (e.g. "typical July standing water"), documented as such; upgrade
-when CLMS "Water Bodies" (2021/2024) lands.
+proxies**, not stagnation measurements, and satellites cannot see the
+urban breeding sites — the blind spot [20-wnv-europe](20-wnv-europe.md) flags.
+(2) Year-specific water products end in 2021 (the coverage column in the table
+above), so the panel uses **seasonal climatology**; the decision and its v2
+upgrade trigger are in [05-standing-decisions](05-standing-decisions.md).
 
 **Sampling check (2026-10-13).** Regional means of the water bands agree to
 within a few per cent between 30 m and 100 m sampling, so the panel computes at
-100 m; on Italy the layer recovers the expected water bodies (Garda/Iseo →
-Brescia 239 km², the Po delta → Ferrara 147 km², Trasimeno → Perugia 125 km²)
-for a national summer total of 2,717 km² (0.91 % of land).
+100 m. What the layer then recovers region by region — and the national total —
+is validated in [42-methods-panel](42-methods-panel.md).
 
 **Novelty position:** static land cover is already used for European WNV
 (*iScience* 2026); hydrology is used in California (Sambado et al. 2026, who show
@@ -121,8 +120,8 @@ water dynamics as features in a European NUTS3 panel: not found.**
   boundaries from `NUTS_RG_01M_2021_4326_LEVL_3.geojson` (GISCO v2, NUTS 2021,
   1:1M — 107 Italian NUTS3 regions), population from the JSON-stat API
   `demo_r_pjanaggr3?sex=T&age=TOTAL&time=2024`. **GISCO leaves `AREA_KM2` empty
-  for Italy**, so region areas are computed geodesically from the geometry
-  (within 0.3 % of published province areas). Still to add: share over 65, GDP
+  for Italy**; how region areas are recovered from the geometry, and the accuracy
+  check, are in [42-methods-panel](42-methods-panel.md). Still to add: share over 65, GDP
   per capita. No account needed.
 
 ## Interface with the synthetic prototype
