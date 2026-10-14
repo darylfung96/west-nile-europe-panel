@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>West Nile virus data panel — where we stand</title>
+<style>
+  :root { --ink:#1b1b1b; --muted:#6b6b6b; --line:#d9d9d9; --have:#2f7d4f; --open:#c98a00; --none:#e8e8e8; --band:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { font:16px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--ink); margin:0 auto; max-width:1040px; padding:34px 30px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:34px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  h3 { font-size:15px; margin:20px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  p { margin:0 0 12px; }
+  .lede { font-size:17px; }
+  .sub { color:var(--muted); margin-bottom:26px; }
+  .key { display:flex; gap:26px; flex-wrap:wrap; margin:14px 0 6px; }
+  .key div { font-size:15px; }
+  .key b { display:block; font-size:22px; }
+  figure { margin:16px 0 8px; }
+  figcaption { color:var(--muted); font-size:14px; margin-top:10px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--band); font-size:13px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+  td.n { text-align:right; white-space:nowrap; }
+  /* coverage figure */
+  .grid { display:grid; grid-template-columns:190px repeat(16, 1fr); gap:2px; align-items:center; }
+  .grid .lab { font-size:14px; padding-right:8px; }
+  .grid .yr { font-size:11px; color:var(--muted); text-align:center; }
+  .cell { height:22px; border-radius:3px; background:var(--none); }
+  .cell.have { background:var(--have); }
+  .cell.open { background:repeating-linear-gradient(45deg,#fff,#fff 4px,var(--open) 4px,var(--open) 8px); }
+  .cell.none { background:#f0f0f0; }
+  .cell.part { background:linear-gradient(90deg,var(--have) 50%,#f0f0f0 50%); }
+  .legend { display:flex; gap:20px; font-size:14px; margin-top:12px; color:var(--muted); flex-wrap:wrap; }
+  .legend i { display:inline-block; width:14px; height:14px; border-radius:3px; margin-right:6px; vertical-align:-2px; }
+  .note { background:var(--band); border-left:4px solid var(--open); padding:12px 14px; margin:16px 0; font-size:15px; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  code { background:var(--band); padding:1px 5px; border-radius:3px; font-size:13px; }
+  @media print { body { max-width:none; padding:0 12mm; font-size:12px; } h2 { page-break-after:avoid; } table, figure { page-break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<h1>West Nile virus data panel — where we stand</h1>
+<p class="sub">Status for the programme meeting · 14 October 2026 · Paper 1 (the dataset)</p>
+
+<p class="lede" id="lede"></p>
+
+<div class="key" id="key"></div>
+
+<h2>What we hold, and for which years</h2>
+<figure>
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span><i style="background:var(--have)"></i>We hold it</span>
+    <span><i style="background:repeating-linear-gradient(45deg,#fff,#fff 4px,var(--open) 4px,var(--open) 8px)"></i>Obtainable, not fetched yet</span>
+    <span><i style="background:linear-gradient(90deg,var(--have) 50%,#f0f0f0 50%)"></i>Partly — the 2016 counts start in week 41, the tail of that season</span>
+    <span><i style="background:#f0f0f0"></i>Does not exist in any source</span>
+  </div>
+  <figcaption id="figcap"></figcaption>
+</figure>
+
+<h2>The sources</h2>
+<table id="sources"></table>
+
+<h2>What is in the panel</h2>
+<p id="colintro"></p>
+<div id="columns"></div>
+
+<h2>What we are asking for</h2>
+<ol id="asks"></ol>
+
+<footer id="footer"></footer>
+
+<script>
+/* ------------------------------------------------------------------
+   EDIT ONLY THIS BLOCK. The page redraws itself from it.
+   ------------------------------------------------------------------ */
+const DATA = {
+  asOf: "14 October 2026",
+  regions: 107,
+  columns: 38,
+  affected: 38,
+  affectedPct: 36,
+  weeklyRows: 5671,
+  atlasSnapshots: 117,
+  atlasRows: 863130,
+
+  /* Coverage figure: one row per kind of data, one cell per year. */
+  years: [2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],
+  coverage: [
+    { label: "Human cases — outcomes", cells: {
+        2011:"open",2012:"open",2013:"open",2014:"open",2015:"open",
+        2016:"have",2017:"have",2018:"have",2019:"have",2020:"have",
+        2021:"open",2022:"open",2023:"open",2024:"have",2025:"have",2026:"have" } },
+    { label: "Human cases — counts", cells: {
+        2011:"open",2012:"open",2013:"open",2014:"open",2015:"none",
+        2016:"part",2017:"have",2018:"have",2019:"have",2020:"have",
+        2021:"open",2022:"open",2023:"open",2024:"none",2025:"have",2026:"have" } },
+    { label: "Climate (ERA5-Land)", cells: { all:"have" } },
+    { label: "Water (satellite, 2015–2021 average)", cells: { all:"have" } },
+    { label: "Land cover and terrain", cells: { all:"have" } },
+    { label: "Population and age", cells: { all:"have" } },
+    { label: "Vegetation (NDVI)", cells: { all:"have" } },
+  ],
+
+  sources: [
+    ["ECDC weekly website (our live captures)", "Which regions have cases this season; counts from 2025 onward", "2024–2026", "We hold it", "Captured every week during the season; no archives exist for earlier years."],
+    ["ECDC Atlas (open API)", "Region-by-week confirmed cases, plus bird and horse outbreaks", "2016 (from week 41) – 2020", "We hold it", "117 weekly snapshots, 863,130 rows. Its 2015 files exist but contain nothing."],
+    ["ECDC regional tables (annual reports)", "Cases per region per season", "2011–2026", "Not fetched yet", "This is the route that fills 2021–2023, and it is the source the published panel used for those years."],
+    ["Published Farooq &amp; Semenza panel", "Which year each region was first invaded, and regions never invaded", "2007–2024", "We hold it", "Used for history and for checking our own joins; it does not contain case counts outside invasion years."],
+    ["ERA5-Land (Copernicus climate)", "Temperature, humidity, wind and rainfall", "Any year since 1950", "We hold 2024", "Built for 2024 at both a seasonal and a weekly grain; other years take about a minute each."],
+    ["JRC Global Surface Water", "Where water sits, how long it stays, and how much it varies between years", "1984–2021", "We hold it", "A 2015–2021 summer average, so the same value applies to every year; this keeps it safe for forecasting."],
+    ["CORINE land cover and SRTM terrain", "Farming, irrigation, rice, wetland, water, built-up land, forest, and elevation", "2018 snapshot", "We hold it", "Structural description of a region, so it is reused every year without leaking future information."],
+    ["MODIS vegetation", "How green the landscape is", "2000–present", "We hold 2024", "Built for the two windows the models use."],
+    ["Eurostat population", "Residents, density, and the share aged 65 and over", "Annual", "We hold 2024", "The 65+ share matters because that group carries most of the severe illness."],
+  ],
+
+  columnGroups: [
+    ["Region identity and shape", [
+      ["code", "The region's official EU code, which is how every source is joined together."],
+      ["name", "The region's name as written in the boundary file."],
+      ["longitude", "Where the region's centre sits, east to west."],
+      ["latitude", "Where the region's centre sits, north to south."],
+      ["area_km2", "How large the region is, in square kilometres."],
+    ]],
+    ["People", [
+      ["population", "How many people live in the region."],
+      ["population_density", "How many people per square kilometre."],
+      ["elderly_fraction", "The share of residents aged 65 and over, the group most at risk of severe illness."],
+    ]],
+    ["Water — a 2015–2021 summer average", [
+      ["gsw_occurrence", "How much of the region is covered by water in a typical year."],
+      ["gsw_seasonality", "How many months water is present. A low number means the water dries up, which is where stagnant pools form."],
+      ["gsw_recurrence", "How often the water comes back year after year."],
+      ["summer_wet_fraction", "The share of the region under water in an average July-to-September month."],
+      ["summer_wet_months", "How many of the 21 summer months in 2015–2021 actually held water."],
+      ["summer_water_std", "How much the summer water moves between years. Steady water (such as a lake) barely changes; temporary water swings with the rain."],
+      ["summer_water_km2", "The same summer water, written as an area in square kilometres."],
+    ]],
+    ["Land cover and terrain — a 2018 snapshot", [
+      ["lc_agriculture_fraction", "The share of the region that is farmed."],
+      ["lc_irrigated_fraction", "The share that is irrigated. This sits inside the farmed share rather than beside it."],
+      ["lc_rice_fraction", "The share in rice paddies, which are a major breeding habitat for the mosquito that carries West Nile virus. This sits inside the irrigated share."],
+      ["lc_wetland_fraction", "The share that is wetland."],
+      ["lc_water_fraction", "The share covered by inland or coastal water."],
+      ["lc_urban_fraction", "The share that is built-up."],
+      ["lc_forest_fraction", "The share that is forest."],
+      ["elevation_mean_m", "The average height of the region above sea level."],
+      ["elevation_min_m", "The lowest point in the region."],
+    ]],
+    ["Climate — two windows", [
+      ["spring_t2m_mean", "The average temperature in April and May, before the season starts."],
+      ["spring_rh_mean", "The average humidity in April and May."],
+      ["spring_precip_sum", "The total rainfall in April and May."],
+      ["spring_wind_mean", "The average wind speed in April and May."],
+      ["spring_ndvi_mean", "How green the landscape is in April and May."],
+      ["jjas_t2m_mean", "The average temperature from June to September, the season when cases occur."],
+      ["jjas_t2m_max", "The warmest of those summer months."],
+      ["jjas_rh_mean", "The average humidity from June to September."],
+      ["jjas_wind_mean", "The average wind speed from June to September."],
+      ["jjas_precip_sum", "The total rainfall from June to September."],
+      ["jjas_ndvi_mean", "How green the landscape is from June to September."],
+    ]],
+    ["The answer and its audit trail", [
+      ["affected", "The outcome we are predicting: 1 if the region reported at least one case in the season, 0 if it did not."],
+      ["first_reported", "The date the region first appeared in the weekly reports, which is what the delay study needs."],
+      ["region_name_ecdc", "The name ECDC used for the region, kept so we can prove the join is correct."],
+    ]],
+  ],
+
+  asks: [
+    "A counter-signature on the frozen scope, so the build can proceed without revisiting decisions.",
+    "A view on the three open water questions: whether to add a direct measure of temporary water, whether to add terrain and distance-based wetness, and whether the satellite substitute we have now is good enough for version 1.",
+    "Sign-off for publishing the panel as its own citable dataset, which makes the forecasting papers' inputs reusable by others.",
+  ],
+};
+
+/* ------------------------------------------------------------------ render */
+const ORDER = {have:0, open:1, none:2};
+const legendWord = { have:"we hold it", open:"obtainable", none:"does not exist" };
+
+document.getElementById("lede").innerHTML =
+  `The data exists, it is open, and it joins. We compiled one complete country as a test — Italy, `
+  + `all <b>${DATA.regions}</b> regions, the 2024 season — and every source fitted onto the same region code with no gaps: `
+  + `<b>${DATA.columns} columns</b> of information per region. In that season <b>${DATA.affected}</b> regions `
+  + `(${DATA.affectedPct}%) reported at least one case. <b>What remains is scale, not discovery.</b>`;
+
+document.getElementById("key").innerHTML = [
+  [DATA.regions, "Italian regions joined"],
+  [DATA.columns, "columns per region"],
+  [DATA.atlasSnapshots, "weekly snapshots harvested"],
+  [DATA.weeklyRows.toLocaleString(), "region-week rows of climate"],
+].map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join("");
+
+document.getElementById("grid").innerHTML =
+  `<div class="lab"></div>` + DATA.years.map(y => `<div class="yr">${String(y).slice(2)}</div>`).join("")
+  + DATA.coverage.map(row => {
+      const cells = DATA.years.map(y => {
+        const state = "all" in row.cells ? row.cells.all : (row.cells[y] || "none");
+        return `<div class="cell ${state}" title="${y}: ${legendWord[state]}"></div>`;
+      }).join("");
+      return `<div class="lab">${row.label}</div>${cells}`;
+    }).join("");
+
+document.getElementById("figcap").innerHTML =
+  `Years run across the top (2015 to 2026; earlier years follow the same pattern). `
+  + `Green is data already in hand; the striped cells are the 2021, 2022 and 2023 seasons, which we can still obtain from ECDC's own regional tables. `
+  + `Grey means no source exists anywhere — that is 2024 for counts, because the 2024 weekly reports list which regions had cases but not how many.`;
+
+document.getElementById("sources").innerHTML =
+  `<tr><th>Source</th><th>What it gives us</th><th>Years</th><th>Status</th><th>Note</th></tr>`
+  + DATA.sources.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+
+const total = DATA.columnGroups.reduce((n, g) => n + g[1].length, 0);
+document.getElementById("colintro").innerHTML =
+  `Every column below is present for all ${DATA.regions} Italian regions, for the 2024 season, with no empty values. `
+  + `They fall into ${DATA.columnGroups.length} groups, ${total} columns in total. `
+  + `Three kinds of information sit here and it helps to keep them apart: things that never change (land cover, terrain), `
+  + `things that are the same every year (the water average), and things measured for the season in hand (climate, vegetation, and the outcome).`;
+
+document.getElementById("columns").innerHTML = DATA.columnGroups.map(([title, cols]) =>
+  `<h3>${title}</h3><table><tr><th style="width:230px">Column</th><th>What it means</th></tr>`
+  + cols.map(([name, meaning]) => `<tr><td><code>${name}</code></td><td>${meaning}</td></tr>`).join("")
+  + `</table>`).join("");
+
+document.getElementById("asks").innerHTML = DATA.asks.map(a => `<li>${a}</li>`).join("");
+
+document.getElementById("footer").innerHTML =
+  `Numbers on this page come from the project itself: the joined panel at <code>data/interim/italy_2024_slice.csv</code>, `
+  + `the column check at <code>data/interim/italy_2024_schema_check.md</code>, and the source notes in <code>notes/21</code>, `
+  + `<code>notes/22</code> and <code>notes/23</code>. The longer written update is <code>papers/paper-1-data-panel/FEASIBILITY-NOTE.md</code>. `
+  + `To update this page, edit the DATA block at the top of the file; everything else redraws itself. As of ${DATA.asOf}.`;
+</script>
+</body>
+</html>
