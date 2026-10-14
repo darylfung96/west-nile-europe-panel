@@ -1,4 +1,4 @@
-.PHONY: help env test extract capture capture-archive atlas climate landcover vegetation farooq verify-farooq check-slice slice clean
+.PHONY: help env test extract capture capture-archive atlas climate landcover vegetation farooq verify-farooq check-slice slice status clean
 
 # All runs go through the uv-managed environment (house toolchain rule).
 PY := .venv/bin/python
@@ -17,6 +17,7 @@ help:
 	@echo "make verify-farooq   - verify that panel against our own captures"
 	@echo "make check-slice     - check the slice against every column the papers need"
 	@echo "make slice           - build the Italy x 2024 slice (joins every source)"
+	@echo "make status          - refresh the meeting page (map + sample) from the data"
 	@echo "make clean           - remove generated interim outputs"
 
 env:
@@ -55,7 +56,10 @@ farooq:
 verify-farooq:
 	$(PY) scripts/verify_farooq_panel.py
 
-check-slice:
+check-status:
+	$(PY) scripts/render_status_page.py
+
+slice:
 	$(PY) scripts/check_slice_schema.py
 
 slice:

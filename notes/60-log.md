@@ -321,3 +321,11 @@ week-by-week detail (region × week). With that split, the only thing genuinely
 absent from every source is weekly detail before 2016, and the open question is
 whether the annual downloads include weekly detail for 2021 onwards. The same
 correction was folded into the feasibility note, `23` and the active list.
+
+## [2026-10-14] ingest | The meeting page now shows the data itself
+`scripts/render_status_page.py` (`make status`) generates two sections of
+`papers/paper-1-data-panel/status.html` straight from the project files: a map of
+Italy's 107 NUTS3 regions with the 38 affected ones shaded (hovering names the
+region and its first report date), and twelve real rows from the slice, formatted
+for reading. Generated rather than typed, so the page cannot drift from the data —
+the same reason `make check-slice` exists.
