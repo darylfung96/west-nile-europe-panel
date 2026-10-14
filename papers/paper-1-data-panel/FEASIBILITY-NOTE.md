@@ -52,7 +52,10 @@ three seasons we currently hold neither outcomes nor counts. The route is known,
 though: ECDC's own regional tables, which the published Farooq & Semenza panel
 used for exactly those years, and which exist back to 2011. Capturing them is the
 next data task, and until it is done the panel should not be described as covering
-2015–2025.
+2015–2025. The same tables may also settle two smaller questions: whether counts
+exist for 2024 at region level (our captures carry none), and whether the
+week-by-week build-up exists for 2021 onwards — the one resolution that a yearly
+table may not provide.
 
 ## 2. What the panel carries, and what it deliberately does not
 

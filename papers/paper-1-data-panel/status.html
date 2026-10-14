@@ -94,9 +94,13 @@ const DATA = {
         2016:"have",2017:"have",2018:"have",2019:"have",2020:"have",
         2021:"open",2022:"open",2023:"open",2024:"have",2025:"have",2026:"have" } },
     { label: "Human cases — counts", cells: {
-        2011:"open",2012:"open",2013:"open",2014:"open",2015:"none",
+        2011:"open",2012:"open",2013:"open",2014:"open",2015:"open",
         2016:"part",2017:"have",2018:"have",2019:"have",2020:"have",
-        2021:"open",2022:"open",2023:"open",2024:"none",2025:"have",2026:"have" } },
+        2021:"open",2022:"open",2023:"open",2024:"open",2025:"have",2026:"have" } },
+    { label: "Weekly detail within the season", cells: {
+        2011:"none",2012:"none",2013:"none",2014:"none",2015:"none",
+        2016:"have",2017:"have",2018:"have",2019:"have",2020:"have",
+        2021:"open",2022:"open",2023:"open",2024:"open",2025:"have",2026:"have" } },
     { label: "Climate (ERA5-Land)", cells: { all:"have" } },
     { label: "Water (satellite, 2015–2021 average)", cells: { all:"have" } },
     { label: "Land cover and terrain", cells: { all:"have" } },
@@ -107,7 +111,7 @@ const DATA = {
   sources: [
     ["ECDC weekly website (our live captures)", "Which regions have cases this season; counts from 2025 onward", "2024–2026", "We hold it", "Captured every week during the season; no archives exist for earlier years."],
     ["ECDC Atlas (open API)", "Region-by-week confirmed cases, plus bird and horse outbreaks", "2016 (from week 41) – 2020", "We hold it", "117 weekly snapshots, 863,130 rows. Its 2015 files exist but contain nothing."],
-    ["ECDC regional tables (annual reports)", "Cases per region per season", "2011–2026", "Not fetched yet", "This is the route that fills 2021–2023, and it is the source the published panel used for those years."],
+    ["ECDC regional tables (annual reports)", "Cases per region per season, and possibly the weekly build-up as well", "2011–2026", "Not fetched yet", "The route that fills 2021–2023 and may also supply weekly detail; it is the source the published panel used for those years."],
     ["Published Farooq &amp; Semenza panel", "Which year each region was first invaded, and regions never invaded", "2007–2024", "We hold it", "Used for history and for checking our own joins; it does not contain case counts outside invasion years."],
     ["ERA5-Land (Copernicus climate)", "Temperature, humidity, wind and rainfall", "Any year since 1950", "We hold 2024", "Built for 2024 at both a seasonal and a weekly grain; other years take about a minute each."],
     ["JRC Global Surface Water", "Where water sits, how long it stays, and how much it varies between years", "1984–2021", "We hold it", "A 2015–2021 summer average, so the same value applies to every year; this keeps it safe for forecasting."],
@@ -206,7 +210,8 @@ document.getElementById("grid").innerHTML =
 document.getElementById("figcap").innerHTML =
   `Years run across the top (2015 to 2026; earlier years follow the same pattern). `
   + `Green is data already in hand; the striped cells are the 2021, 2022 and 2023 seasons, which we can still obtain from ECDC's own regional tables. `
-  + `Grey means no source exists anywhere — that is 2024 for counts, because the 2024 weekly reports list which regions had cases but not how many.`;
+  + `Grey means no source exists anywhere: week-by-week detail before 2016, because those years were published only as yearly regional tables. `
+  + `The week-by-week picture for 2021 to 2024 is the one thing we cannot yet promise — ECDC's annual downloads may include it, and checking is part of the same fetch.`;
 
 document.getElementById("sources").innerHTML =
   `<tr><th>Source</th><th>What it gives us</th><th>Years</th><th>Status</th><th>Note</th></tr>`

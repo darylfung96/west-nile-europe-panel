@@ -311,3 +311,13 @@ epidemiological reports plus the surveillance dashboard's downloads), which reac
 back to 2011. Capturing them is now the leading data action. Two smaller findings:
 the live app is an ArcGIS dashboard over a queryable MapServer carrying the current
 season's counts, and `21`'s "counts 2015–2020" was wrong on both ends.
+
+## [2026-10-14] housekeeping | The coverage figure corrected an overstatement I had just written
+Laying the years out as a figure made a claim visible that prose had hidden: I had
+marked 2015 and 2024 case counts as "does not exist in any source" when ECDC's
+annual regional tables should carry both. The figure now separates three things the
+old table ran together — outcomes (region × season), counts (region × season), and
+week-by-week detail (region × week). With that split, the only thing genuinely
+absent from every source is weekly detail before 2016, and the open question is
+whether the annual downloads include weekly detail for 2021 onwards. The same
+correction was folded into the feasibility note, `23` and the active list.

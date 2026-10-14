@@ -61,7 +61,7 @@ layer for the One-Health extension.
 | Official human + animal counts 2016 (from W41) – 2020 | ECDC Atlas API (its 2015 datasets are empty shells) |
 | Human counts **2025–2026** | Weekly app captures (confirmed + probable; `total_cases` from 2026) |
 | Human outcomes **and** counts 2021–2023 | **no source captured yet**, inside the delivery window — the Atlas ends 2020 and the app captures start 2024. Route: ECDC's regional tables (annual reports + dashboard downloads), the same source the published Farooq panel used for 2021–2024 ([21](21-ecdc-access.md)) |
-| Human counts 2024 | none exist — 2024 captures carry no numeric columns |
+| Human counts 2024 | absent from every source we hold — the captures carry no numeric columns, and the annual tables may yet supply region-level numbers (same fetch as 2021–2023) |
 | Pre-2015 invasion years | Farooq & Semenza panel (first-invasion year per region, 2006–2024); Italy-level counts: Fania 2025 |
 | Animals 2021+ | Monthly app, WAHIS, EFSA/ECDC reports |
 | Vectors | VectorNet via GBIF |
