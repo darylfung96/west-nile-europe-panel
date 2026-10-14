@@ -5,6 +5,11 @@ request in the programme email: find the data, compile it into one panel, and sa
 whether it holds. Detail lives in the wiki — sources in `notes/21`–`23`, method
 and checks in `notes/42` — and the frozen scope in `SCOPE.md`.
 
+**A one-page version for meetings:** `status.html` in this folder — the coverage
+figure, the source table and every column with a plain-language meaning, sized for
+a short review and printable. Its numbers live in a single block at the top of the
+file, so it updates in one place.
+
 ## Short answer
 
 The data exists, all of it is open, and it compiles. Every layer joins on one key
