@@ -289,3 +289,11 @@ things a phrase grep misses. It found the primary-outcome sentence restated in
 `30-papers` (owner: `41-methods-transfer`), the animal-count measure names restated
 in `23-other-datasets` (owner: `21-ecdc-access`), and the provisional Paper 2 title
 restated in `05-standing-decisions` (owner: `30-papers`). Each is now a pointer.
+
+## [2026-10-14] housekeeping | The geodesic-area fact had two homes
+The embedding-based duplicate sweep (threshold calibrated on this wiki at 0.70,
+because real duplicates score 0.72-0.82 while everything else tops out near 0.47)
+caught the one duplication the word-based scans could not see: the same fact about
+recovering region areas from the geometry, written in `22-environment-sources.md`
+and `42-methods-panel.md` with almost no shared wording. The fact now lives in 42
+(the methods page); 22 points to it.
