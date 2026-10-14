@@ -34,9 +34,9 @@ publishes in this field, and an Italy-level cross-check.
 
 ## Animal outbreaks (One-Health)
 
-- **ECDC Atlas API** — `BIRDS.CUMULATIVE.COUNT` and `EQUIDAE.CUMULATIVE.COUNT`
-  measures, 2015–2020, same NUTS3 × week structure as the human counts (see
-  [21-ecdc-access](21-ecdc-access.md)).
+- **ECDC Atlas API** — bird and equid outbreak counts, 2015–2020, same NUTS3 × week
+  structure as the human counts; the measure names are in
+  [21-ecdc-access](21-ecdc-access.md).
 - **Monthly report app** — 2021 onward, with animal context.
 - **WOAH WAHIS** — global animal outbreak events (equids, birds).
 - **EFSA–ECDC joint monthly reports** — narrative + tables; the source of the

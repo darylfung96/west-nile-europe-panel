@@ -10,8 +10,6 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
   Paper 2 = transferability, Paper 3 = nowcasting. The programme email calls the
   transferable-forecasting paper "the first paper": here it is Paper 2, because
   Paper 1 is the dataset it consumes.
-- **Provisional title for Paper 2:** *Transferable forecasts of West Nile virus
-  risk in Europe*.
 - Content, targets and status of each paper: [30-papers](30-papers.md). Live
   open decisions: [10-active](10-active.md).
 

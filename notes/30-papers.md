@@ -22,9 +22,7 @@ Data routes: [21-ecdc-access](21-ecdc-access.md), [23-other-datasets](23-other-d
 ## Paper 2 — transferable seasonal forecasting
 
 Provisional title: *Transferable forecasts of West Nile virus risk in Europe.*
-Primary outcome: probability of **at least one reported locally acquired human
-case** in a region-season. Design and experiments:
-[41-methods-transfer](41-methods-transfer.md). The synthetic prototype lives at
+Outcome, features and experiments: [41-methods-transfer](41-methods-transfer.md). The synthetic prototype lives at
 [`../papers/paper-2-transferability/sandbox/`](../papers/paper-2-transferability/sandbox/README.md)
 and is never quoted as a finding.
 

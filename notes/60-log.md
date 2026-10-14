@@ -281,3 +281,11 @@ either file — so this class of defect fails the check instead of hiding. Every
 blank in `data/interim/` is legitimate: 2024 vintages carry no counts, the public
 panel has no invasion year for regions never invaded, and unaffected regions have
 no first-report date.
+
+## [2026-10-13] housekeeping | Three duplicate sentences found by the new scanner
+The consolidation scan, now a tool (`~/pi-memory/scan-duplicates.py`), compares
+sentences across pages after stripping markdown emphasis and link lists — two
+things a phrase grep misses. It found the primary-outcome sentence restated in
+`30-papers` (owner: `41-methods-transfer`), the animal-count measure names restated
+in `23-other-datasets` (owner: `21-ecdc-access`), and the provisional Paper 2 title
+restated in `05-standing-decisions` (owner: `30-papers`). Each is now a pointer.
