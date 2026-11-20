@@ -339,3 +339,192 @@ all 38 columns. New section "How the data was obtained, and how it was combined"
 states, in plain sentences, which organisation each layer came from and how it was
 fetched, that the join key is the official region code, and which independent check
 each layer had to pass before acceptance.
+
+## [2026-10-20] housekeeping | Paper numbering left with its owner
+`10-active.md` still records that all three plans are complete, but points at
+`05-standing-decisions.md` for the numbering rather than restating the paper map
+(verified 2026-10-20).
+
+## [2026-10-24] housekeeping | Meeting page: source links, and the un-fetched route said plainly
+The "How the data was obtained" table in `status.html` gained a Link column with
+the nine endpoints and catalogues the layers actually came from (weekly app and
+Atlas; four Earth Engine catalogues; CORINE and Eurostat; GISCO). A note beside it
+answers what the coverage figure only implied: the striped cells are unfetched,
+not unavailable — the API ends in 2020 and the captures start in 2024, so
+2015 and 2021–2023 need ECDC's annual regional tables, while the 2024 counts
+were missed because that season's captures carried no numeric columns. 2011–2014
+has no official regional dataset at all (only the Atlas's grouped memory and the
+panel's invasion years), so those cells are grey. The figure caption now lists
+each unfetched block and links to the note, the weekly 2021–2023 cells say no
+weekly source, and 2024 is question-marked because captures exist but weekly
+detail is unconfirmed. The dataset section's headings now follow
+the download rather than the theme: GISCO, Eurostat, JRC Global Surface Water,
+CORINE, SRTM, ERA5-Land, MODIS and ECDC, each heading linking to its source, so
+all 38 columns can be traced.
+Verified 2026-10-24: all nine links resolve, the page renders with the new column,
+the eight dataset headings link to their downloads, the 2011–2014 cells are grey,
+the weekly 2021–2023 cells carry the no-source dash, 2024 is question-marked, and
+the coverage caption matches the grid.
+
+## [2026-10-25] housekeeping | Coverage labels: season vs week, and built years
+The coverage figure now states its grain: "Human cases — outcome (one per season)",
+"Human cases — counts (season total)" and "Human cases — weekly detail (region × week)",
+and the note under it says the first two are one value per region per season while the
+third is region by week. The environment rows stopped claiming every year was in hand:
+climate, population and vegetation are green only for 2024, the year actually built, and
+striped elsewhere because the sources cover any year; water and land cover stay green as
+static inputs. Human-case wording now says "human" where it was ambiguous: the map heading
+and hover text, the region filter, the source table and the `affected` and `first_reported`
+meanings. Verified 2026-10-25: the grid renders the 2024-only environment builds and the
+three grain labels, and the map filter and captions say human case.
+
+## [2026-10-25] ingest | Meeting page: 2021–2023 moved to green
+ECDC's 2021–2023 annual regional tables are downloaded and parsed (`make annual`);
+the source, totals and boundary limits are in [21-ecdc-access](21-ecdc-access.md).
+The page's 2021–2023 human-case cells now show held data.
+Verified 2026-10-25: `make test` passes 15/15 and the page renders the new cells.
+
+## [2026-10-26] ingest | Italy 2022 slice matches the 2024 38-column schema
+Ran `make slice-year YEAR=2022`: 107 rows × 38 columns, 41 affected regions
+(38%), population 59,030,133, climate and NDVI for 2022 from Earth Engine, and
+the static water/land-cover layers reused. The header is identical to the 2024
+slice and all 19 static columns match exactly; labels come from the 2022 annual
+table, which also carries counts. Verified 2026-10-26: `make test` passes 19/19,
+including the slice regression tests.
+
+## [2026-10-30] ingest | Europe-wide label inventory started
+Built `europe_regions.csv` (1,514 NUTS3 regions, 37 countries) and `europe_labels.csv` (16,654 region-season rows) from the Atlas, annual tables and weekly vintages. Coverage and gaps: [43-europe-panel](43-europe-panel.md). Static water/land-cover and season environment layers are running.
+
+## [2026-11-02] ingest | Europe panel complete for 2016–2026
+All 11 environment years are built (1,514 rows each), the panel has 16,654 region-season rows, and the first Spearman screen is in `data/interim/europe/results/correlations.md`. Full JJAS mean temperature leads the binary screen at +0.318; spring mean temperature leads the count screen at +0.348. Limits and next steps: [43-europe-panel](43-europe-panel.md). Verified 2026-11-02: `make test` passes 26/26, including a check of every environment year.
+
+## [2026-11-02] ingest | Europe panel progress report
+Added `notes/44-europe-panel-progress.md`, a manager-facing report covering the 37-country grid, generated CSVs, label and count coverage, why `cases_total` is blank, the 996/801 count rows, feature families and the first screen. Verified 2026-11-02 against `europe_labels.csv` status counts.
+
+## [2026-11-02] housekeeping | Organize the Europe files
+Moved the Europe outputs from the flat `data/interim/` prefix into `data/interim/europe/`: `panel_2016_2026.csv`, `cases_all.csv`, `cases_complete.csv`, `labels.csv`, `regions.csv`, `static/`, `environment/`, `reports/` and `results/`. Added a plain file guide at `data/interim/europe/README.md`; updated the builders, tests, report links and correlation paths. Verified 2026-11-02: `make test` passes 26/26 and the panel rebuild writes 16,654 / 996 / 801 rows.
+
+## [2026-11-02] lint | 2025 probable cases counted
+Fixed 11 rows where a 2025 region had `affected=1` but `cases_total=0`: the vintage source carried one probable case and zero confirmed, and the label builder had fallen back to confirmed alone. The builder now adds confirmed and probable when ECDC omits a total. This leaves 996 non-empty count rows and 801 complete rows; the count screen moves from +0.348 to +0.351 for spring mean temperature. Verified 2026-11-02: no zero `cases_total` rows remain, `make test` passes.
+
+## [2026-11-02] ingest | Filled total-case table
+Added `cases_total_filled.csv` with 6,001 rows: every known total case for 2016–2023 and 2025, with 5,200 true zeros written as 0 and 801 positive counts. It excludes 2024 (no counts) and 2026 (incomplete); `cases_total_filled_with_2026.csv` adds the 996 known 2026 totals. `cases_total` is the last column. Verified 2026-11-02: no blank target values; `make test` passes 27/27.
+
+## [2026-11-02] discovery | Total-case Spearman screen
+Ran `scripts/audit_europe_total_cases.py` on the 6,001-row filled table. Rice leads with +0.303, summer temperature +0.298, spring temperature +0.293; among 801 positive rows spring leads at +0.351. Summer water falls from +0.213 to -0.006 when zeros are removed, so its all-row signal is occurrence-driven. Output: `data/interim/europe/results/cases_total_spearman.csv`.
+
+## [2026-11-03] ingest | Bird data options recorded
+Recorded the bird-data options in [23-other-datasets](23-other-datasets.md) and kept them out of the v1 panel. ECDC bird outbreaks cover 2016–2020 only; EuroBirdPortal and eBird carry observer effort; neither is a clean NUTS3 × year migration count. A v2 pilot may use 5–10 competent host species from EuroBirdPortal with all-species richness as an effort control.
+
+## [2026-11-10] housekeeping | Count-model plan revised after goldfish review
+Nine reviewers ran over `papers/paper-2-transferability/PLAN-COUNT-MODEL.md`; reports sit beside it and consolidate in `consolidated_review_report.md` (12 blockers, 18 majors, 20 nits). The plan was rewritten rather than patched: headline set cut to 8 countries (1,413 rows, 1,750 cases), lag and collinearity statistics recomputed on training rows only, `log(pop)` free in Part A and offset in Part B, 2024 sourced from `panel_2016_2026.csv` (1,033 rows), 2025 deferred for want of a lag source, Model C demoted to one sensitivity row, and the build contract added (module layout, artefact schemas, six executable gates). Also fixed: `pyproject.toml` dropped `epinowcast` (an R package, which made the `models` extra unresolvable) and added matplotlib and python-docx; `make env` now installs `.[panel,models]`; `make hurdle` and its five stages exist. Verified 2026-11-10: 19 sample counts re-derived from the panel with 0 mismatches, `make test` passes 27/27.
+
+## [2026-11-10] ingest | Count model built and first scored
+Built the two-part count model in `src/wnv/models/` (features, frame, hurdle, metrics, importance, plus thin `scripts/*.py` entry points) and ran `make hurdle` end to end. Frame: 3,379 train / 1,665 test / 1,413 headline rows (8 countries) / 1,067 forecast rows for 2024, `data_hash 389d1eee90dbeaa4`. Headline test: Poisson deviance 3.576 against 8.923 for carry-forward and 4.727 for the best baseline; AUC 0.908; capture at 20% budget 0.940; calibration slope 1.153; Germany 2.7% of deviance. Carry-forward still wins log1p MAE (0.187 against 0.241), so gate G3 is partial and is recorded that way rather than redefined. Fitted dispersion 0.82 on the 418 positive rows; presence population elasticity 1.08 [0.74, 1.43]; summer temperature flips to -0.33 in Part B. XGBoost rejected at gate G5 (deviance 22.288, capture 0.003). Outputs: `data/interim/europe/results/count-model/` with a README; findings in `papers/paper-2-transferability/RESULTS-COUNT.md`. Verified 2026-11-10: `make hurdle` clean, `make test` passes 40/40.
+
+## [2026-11-11] discovery | Three importance views disagree on land cover
+
+Single-column permutation alone overstated land cover: shuffling agriculture by itself cost 0.092 AUC, but shuffling the whole land block together cost 0.016, because single-column shuffling invents impossible land mixes (83% farmland with 90% forest). The protocol sits on [42-methods-panel](42-methods-panel.md).
+
+Three views now ship in `data/interim/europe/results/count-model/`: permutation per column, exact per-row contributions (`beta_j * (x_ij - mean_j)`, no sampling because both parts are linear on the link scale), and a joint block shuffle. Temperature leads as a block (0.164 AUC lost across 5 features); land moves predictions most (3.21 log-odds) but costs little accuracy, because the country intercepts absorb it.
+
+Protocol: [41-methods-transfer](41-methods-transfer.md). Verified 2026-11-11: `make hurdle-importance` writes all three tables from one data hash, and `make test` passes 40/40.
+
+## [2026-11-19] housekeeping | metrics table corrected in three places, and given provenance hashes
+
+The G5 rejection was recorded with the wrong numbers in three files. `RESULTS-COUNT.md:126`, `PLAN-COUNT-MODEL.md:367` and the 2026-11-10 entry above all said XGBoost's deviance was 22.288 with capture 0.003. Those came from a run before the `base_margin` double-count was fixed, and the frozen table has held 3.2616 and 0.9363 since. The verdict does not change: XGBoost clears the 2% deviance clause (+8.8%) and fails the calibration-slope clause at 2.718 against a 0.8–1.2 band. Only the justification was stale, which is worse than a wrong verdict because it makes a correct decision look arbitrary.
+
+The count-MAE row named `xgb` at 1.238 as the best baseline, while the hurdle's own 1.286 was the wrong comparison to begin with: XGBoost wins that metric at 1.1205. And the capture row carried one number, 0.695, for a quantity computed two ways — case-pooled (0.695) and mean of the two seasonal shares (0.7208). The CSV stores the second; both are now printed with their estimator named, because a sentence that mixes them is arithmetically wrong whichever way it is read.
+
+The fix for the class of error, not just the instances: `hurdle_metrics.csv` now carries `data_hash` and `code_hash` on every row, the table is frozen to `tests/fixtures/hurdle_metrics_frozen.csv` (committed, since `data/interim/` is not), and manuscript numbers are written as `{{NUM:model=…|metric=…|view=…|year=…}}` tokens that `tests/test_numbers.py` resolves against the fixture. That test is a correspondence check: it reads each value at its own position, so swapping two models' deviance fails, where a "does this number appear somewhere" check would pass. Verified 2026-11-19: `make hurdle-score` reproduces all 235 metric rows unchanged and writes both hashes; `tests/test_metrics.py` (23 tests) and `tests/test_numbers.py` (13 tests) pass.
+
+## [2026-11-19] housekeeping | Level bias reported, not recalibrated
+The hurdle model predicts a mean of 0.7467 cases per region-season where 1.2385 occurred, a ratio
+of 0.603. Recalibrating was tested and rejected (verified 2026-11-19). Three measurements decided
+it. A scale fitted on 2016-2017 and applied to 2020-2021 is 0.3586; fitted on 2018-2019 and applied
+to the shoulder seasons it is 1.3967; fitted on all but 2020-2021 it is 0.3846, so the candidates
+bracket the identity and span a factor of 3.9. The COVID reporting trough in the 2020-2021 window
+is what pulls the first estimate down: a model calibrated there learns to predict less. Rescaling
+the test predictions by the true ratio, 1.6586, which is unavailable in practice, bounds the value
+of a perfect fix: deviance falls from 3.5757 to 3.3076, a 7.5% relative gain, while log1p MAE rises
+from 0.2412 to 0.2664 and count MAE from 1.2863 to 1.4811, and capture is unchanged at 0.9404
+because a monotone rescale cannot reorder regions. The bias has a stated cause: training prevalence
+is 0.1237 (418 of 3,379) against test prevalence 0.1465 (207 of 1,413), because the model learns
+2016-2021 and is scored on the larger 2022-2023 seasons. The decision is to report the bias with
+that cause and leave predictions unscaled. Full reasoning and both deviance values:
+`papers/paper-1-data-panel/NUMBERS.md`.
+
+## [2026-11-20] discovery | Adversarial review closed: seven Blockers fixed, nine findings deferred to a refit
+
+Three read-only reviews ran against the frozen manuscript, one each for statistical validity,
+epidemiological interpretation and novelty against the citation ledger, and together they produced
+thirty-seven findings across seven Blockers, fifteen Majors and six Nits. Each was
+re-checked against the source file before acceptance, which changed two severities and withdrew
+one. Consolidated report with dispositions: `papers/paper-1-data-panel/review-report.md`.
+
+Four of the verified defects were factual errors rather than judgement calls, because in each the
+data contradicted a sentence. The forecast block is 2024, not
+2026, and never scored. Every "observed zero" is a null `cases_total` with `affected=0`, never a
+retrieved zero, so a zero is an inference from silence; the Abstract's status counts summed to
+15,669 against a panel of 16,654 because 985 rows were omitted. The calibration slope regresses
+counts on counts at country-season means, so the sentence calling it a presence slope was wrong and
+its inference was backwards: on the presence scale XGBoost is 0.975 and the hurdle 0.641. And spring
+is April-May in the code while three places printed March-May.
+
+Of the thirty-seven, only the Germany one reversed a conclusion rather than a sentence, because
+the other thirty-six were defects in description. The Germany result was published as a failure at 0.7076 capture.
+Capture takes the top fifth of whatever pool it is given, so removing 802 German rows from 1,413
+halves the budget while the case mass holds; at a fixed budget the hurdle leads every alternative at
+0.9576. German rows sit at mean percentile 0.356, not at the bottom. "Third of three" was also
+third of six. Both readings now appear in section 5.4, and the fixed-budget figures are stored in
+`derived_numbers.csv` via `scripts/build_review_derived.py` so the number guard can check them.
+
+Structural repairs: tables renumbered T1-T8 with the missing bootstrap table added as T4 and built
+from `hurdle_ci.csv`; figures numbered by first appearance rather than by asset filename, which
+needed the assembler to separate the marker id from the printed number; and the orphaned line after
+the reference list was traced to `assemble_manuscript.py` cutting `APPENDICES.md` at a fixed line
+count, which broke whenever the provenance sentence rewrapped; it now cuts at the heading.
+
+Nine findings need a refit or a programme decision and stay open: a confirmed-only sensitivity fit,
+AUC/Brier for all six models, dropping the collinear summer temperature from Part B, the population
+offset, CRPS instead of raw deviance, four missing limitations, the 2020 variant, the data
+availability statement, and a prospective pre-May feature set. All 142 tests pass and both prose
+gates are clean.
+
+## [2026-11-20] discovery | Refit pass closes the nine open review findings
+
+All nine findings that needed more than a text edit are now closed, which empties the open-items table in the review report. Two model changes drive every
+number that moved: the collinear summer term is out of Part B, and a ninth sensitivity variant
+fits the confirmed count instead of the total.
+
+Dropping summer mean temperature from the count part was the first change, because it correlates with spring temperature at
+0.861 on the training rows, above the 0.85 screen the presence part already applies, and Part B
+is fitted on 418 positives, which is the smallest sample in the paper. Part B goes from eight
+features to seven, alpha from 0.8198 to 0.838, and deviance from 3.5757 to 3.5785. Because the
+coefficient is gone, the mechanism claim that rested on it is withdrawn from section 6.
+
+A ninth variant tests the case definition, which was the review's hardest question. Restricting the outcome and its lag to `cases_confirmed` gives 1,393 scored rows and
+1,529 cases, and deviance falls to 3.3480 with log-scale error 0.2223, count error 1.1642 and
+dispersion 0.7238, while capture holds at 0.9417. Eight of the nine variants leave capture in a
+0.014 band. A smaller, better-documented panel therefore scores better on every rule, which is a
+property of the `total_only` rows removed rather than evidence that the main fit is misspecified.
+
+Two defects surfaced while refitting, both in bookkeeping rather than in statistics.
+`content_hash` covered the feature values but not the design, so `free_pop_offset`,
+`spearman_cut` and `confirmed_only` were reported as one experiment run three times; it is now
+split into `content_hash` for the data and `design_hash` for the estimator and design matrix, and
+the pair separates "same rows, different fit" from "different rows". Separately,
+`build_derived_numbers.py` overwrote `derived_numbers.csv` wholesale and deleted the 41 rows the
+review script owned, so both producers now merge on name.
+
+The frozen metrics fixture was refreshed deliberately rather than casually.
+`scripts/freeze_metrics.py` writes the fixture, appends a changelog entry with the row and value
+counts, and supports `--check`; the diff was 74 values moved and 30 rows added. `make test` is
+145 tests and passes, and every prose gate is clean.
+
+Numbers that changed and are now quoted: mean predicted count 0.7467 to 0.8403, so the level bias
+is 32% not 40%; oracle scale 1.6586 to 1.4738; the bootstrap has six of twenty contrasts
+containing zero rather than seven, and two of the four XGBoost contrasts now exclude zero and
+favour XGBoost; Spain's leave-one-out capture falls from 0.868 to 0.618; and the fixed-budget
+margin over XGBoost narrows to 0.0035, which is inside the bootstrap interval, so the fixed and
+proportional readings disagree about the model's rank rather than about its ranking quality.

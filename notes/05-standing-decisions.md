@@ -1,17 +1,28 @@
 # West Nile virus programme — standing decisions
 
-Crisp, scoped rules. Date-stamped where they were settled. Project files
+<!-- prose-ok: standing decision preamble -->
+Crisp, scoped rules. Each rule carries the date it was settled. Project files
 (`MASTER-PLAN.md`, per-paper `PLAN.md`) remain the authoritative plans.
 
 ## Programme structure
 
-- **Three papers, numbered as settled on 2026-10-09** (superseding the
-  2026-10-08 numbering in which nowcasting was Paper 2): Paper 1 = data panel,
-  Paper 2 = transferability, Paper 3 = nowcasting. The programme email calls the
-  transferable-forecasting paper "the first paper": here it is Paper 2, because
-  Paper 1 is the dataset it consumes.
-- Content, targets and status of each paper: [30-papers](30-papers.md). Live
-  open decisions: [10-active](10-active.md).
+- **One manuscript, settled 2026-11-19** (superseding the three-paper structure
+  of 2026-10-09). The manager asked for a single submission-ready paper carrying
+  the data panel, the hurdle regression, the XGBoost comparator and the transfer
+  test, with 80–90 citations and a named journal. Plan and file boundary:
+  `papers/paper-1-data-panel/` and `.plan-pipeline/20261119-090108-plan-all-these-thoroughly-first/plan.md`.
+- The nowcasting system stays out of this manuscript: it needs the 2027 season to
+  be evaluated prospectively (confirmed 2026-11-19).
+- Target journal: *Epidemics*, confirmed 2026-11-19; the note comparing it with
+  *Eurosurveillance* and *Scientific Data* is `JOURNAL.md`.
+- The dataset keeps its own citable release (Zenodo DOI) but no longer waits for
+  a separate descriptor paper. `PAPER-1.md` is kept and marked superseded, so a
+  standalone descriptor remains one cut away if the merged paper is rejected for
+  scope.
+- Co-authorship is deliberately open: the title page ships with a placeholder
+  block and the order is settled before submission (2026-11-19).
+- Content, targets and status: [30-papers](30-papers.md). Live open decisions:
+  [10-active](10-active.md).
 
 ## Paper 1 scope
 
@@ -28,8 +39,42 @@ Crisp, scoped rules. Date-stamped where they were settled. Project files
 - Water products end in 2021 for year-specific values: use seasonal
   climatology, document which columns are climatological, upgrade in v2 when
   CLMS "Water Bodies" (2021/2024) lands.
+- **Bird data stays out of the v1 panel (user decision 2026-11-03).** Bird
+  outbreak counts cover 2016–2020 only; EuroBirdPortal and eBird carry observer
+  effort; neither is a clean NUTS3 × year migration count. A v2 pilot may test
+  5–10 competent host species from EuroBirdPortal, with all-species richness as
+  an effort control; Movebank is for routes, not regional counts. No bird column
+  will enter `panel_2016_2026.csv`. This is a scope choice, not a claim that bird
+  data is unavailable. Options: [23-other-datasets](23-other-datasets.md).
 - One hard gate: the **Italy × 2024 vertical slice** must join all sources
   cleanly before scaling to all countries.
+
+## Model specification, settled 2026-11-20
+
+- **Part B carries seven features and no summer temperature.** Summer mean
+  temperature correlates with spring temperature at 0.861 on the training rows,
+  above the 0.85 screen the presence part already applies, and Part B is fitted
+  on 418 positives. The earlier season is kept; the concurrent one is dropped.
+  `src/wnv/models/features.py` holds the list, and the fit is alpha 0.838.
+- **The population offset stays fixed, and the free variant is reported beside
+  it.** Freeing it estimates the elasticity at 0.357 rather than 1.0, so the
+  offset is not supported, but no interval is stored and the variant's predicted
+  level is not stored, so the paper reports the coefficient and the fit change
+  and claims nothing more.
+- **Recalibration is rejected.** The level bias is reported rather than
+  corrected, because a scale fitted on the predicted years learns from them.
+  Oracle rescale figures (1.4738, deviance 3.4152) exist to bound a perfect fix,
+  not to be applied.
+- **A zero in the panel is an inference, never a retrieved count.** All 6,807
+  `observed_zero` rows have a null `cases_total` and `affected = 0`. The paper
+  says so wherever a zero is used.
+- **Two calibration slopes are reported.** One on the count scale and one on
+  the presence scale, because they point in opposite directions and a reader who
+  took the first for the second would invert the conclusion.
+- **The frozen metrics fixture moves only through
+  `scripts/freeze_metrics.py`,** which records the reason and the value diff in
+  `tests/fixtures/hurdle_metrics_CHANGELOG.md`. Editing it by hand is not the
+  route.
 
 ## Data rules
 
