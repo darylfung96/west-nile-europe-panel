@@ -1,0 +1,65 @@
+# Codebook - West Nile virus Europe panel, 2016-2026
+
+16,654 rows, 49 columns, one row per region per season.
+
+The schema file `panel_schema.json` repeats this information as 49 machine-readable entries.
+
+| Column | Type | Non-null | Unit | Description |
+|---|---|---:|---|---|
+| `code` | str | 16,654 | code | NUTS3 2021 code, or GAUL code outside the EU/EFTA area |
+| `name` | str | 16,654 | text | Region name |
+| `country` | str | 16,654 | code | ISO 3166-1 alpha-2 country code |
+| `country_name` | str | 16,654 | text | Country name |
+| `season` | int64 | 16,654 | year | Season year, 2016-2026 |
+| `longitude` | float64 | 16,654 | degrees | Longitude of the representative point, WGS84 |
+| `latitude` | float64 | 16,654 | degrees | Latitude of the representative point, WGS84 |
+| `area_km2` | float64 | 16,654 | km2 | Region area |
+| `population` | float64 | 15,150 | persons | Resident population |
+| `population_density` | float64 | 15,150 | persons per km2 | Residents per square kilometre |
+| `elderly_fraction` | float64 | 15,124 | share | Share of residents aged 65 and over |
+| `population_year` | float64 | 15,150 | year | Year the population value refers to |
+| `gsw_occurrence` | float64 | 16,643 | share | Share of the region where surface water was detected at least once, 2015-2021 |
+| `gsw_seasonality` | float64 | 16,621 | source units | Seasonality of surface water, JRC Global Surface Water definition |
+| `gsw_recurrence` | float64 | 16,643 | share | Share of the region where surface water is present most of the year |
+| `summer_wet_fraction` | float64 | 16,654 | share | Share of the region that is wet in summer |
+| `summer_wet_months` | float64 | 16,654 | source units | Summer wetness duration, product definition |
+| `summer_water_std` | float64 | 16,654 | source units | Variation in summer water area |
+| `summer_water_km2` | float64 | 16,654 | km2 | Surface water area in summer |
+| `lc_agriculture_fraction` | float64 | 16,654 | share | Share of the region under agriculture |
+| `lc_irrigated_fraction` | float64 | 16,654 | share | Share of the region under irrigation |
+| `lc_rice_fraction` | float64 | 16,654 | share | Share of the region under rice |
+| `lc_wetland_fraction` | float64 | 16,654 | share | Share of the region under inland wetland |
+| `lc_water_fraction` | float64 | 16,654 | share | Share of the region under water bodies |
+| `lc_urban_fraction` | float64 | 16,654 | share | Share of the region under urban fabric |
+| `lc_forest_fraction` | float64 | 16,654 | share | Share of the region under forest |
+| `elevation_mean_m` | float64 | 16,335 | m | Mean elevation |
+| `elevation_min_m` | float64 | 16,335 | m | Minimum elevation |
+| `spring_t2m_mean` | float64 | 16,643 | degC | Mean spring (Apr-May) air temperature |
+| `spring_t2m_max` | float64 | 16,643 | degC | Maximum spring air temperature |
+| `spring_precip_sum` | float64 | 16,643 | mm | Total spring precipitation |
+| `spring_rh_mean` | float64 | 16,643 | percent | Mean spring relative humidity |
+| `spring_wind_mean` | float64 | 16,643 | m s-1 | Mean spring wind speed |
+| `jjas_t2m_mean` | float64 | 16,643 | degC | Mean summer (Jun-Sep) air temperature |
+| `jjas_t2m_max` | float64 | 16,643 | degC | Maximum summer air temperature |
+| `jjas_precip_sum` | float64 | 16,643 | mm | Total summer precipitation |
+| `jjas_rh_mean` | float64 | 16,643 | percent | Mean summer relative humidity |
+| `jjas_wind_mean` | float64 | 16,643 | m s-1 | Mean summer wind speed |
+| `spring_ndvi_mean` | float64 | 16,654 | index | Mean spring normalised difference vegetation index |
+| `jjas_ndvi_mean` | float64 | 16,654 | index | Mean summer normalised difference vegetation index |
+| `affected` | float64 | 7,987 | 0/1 | Any human case reported, 1 yes |
+| `affected_final` | float64 | 7,987 | 0/1 | Final affected flag from the source |
+| `cases_total` | float64 | 996 | cases | Total reported human cases |
+| `cases_confirmed` | float64 | 916 | cases | Reported confirmed human cases |
+| `first_reported` | str | 1,180 | ISO week | Week the first case was reported, where published |
+| `label_source` | str | 16,654 | text | Case source product |
+| `label_status` | str | 16,654 | text | Whether the region sits inside the source's coverage |
+| `label_complete` | int64 | 16,654 | 0/1 | Coverage completeness flag |
+| `count_status` | str | 16,654 | text | Count state: not_covered, observed_zero, total_and_confirmed, total_only, no_counts or incomplete_season |
+
+## Sources
+
+- cases: ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)
+- population: Eurostat, joined through GISCO boundaries
+- water: JRC Global Surface Water (2015-2021 climatology), CORINE
+- land: CORINE Land Cover 2018
+- climate: ERA5-Land aggregated to NUTS3 polygons

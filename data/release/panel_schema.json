@@ -1,0 +1,447 @@
+{
+  "title": "West Nile virus Europe panel, 2016-2026",
+  "rows": 16654,
+  "columns": [
+    {
+      "name": "code",
+      "dtype": "str",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "code",
+      "description": "NUTS3 2021 code, or GAUL code outside the EU/EFTA area",
+      "source": "GISCO boundary file"
+    },
+    {
+      "name": "name",
+      "dtype": "str",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "text",
+      "description": "Region name",
+      "source": "GISCO boundary file"
+    },
+    {
+      "name": "country",
+      "dtype": "str",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "code",
+      "description": "ISO 3166-1 alpha-2 country code",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "country_name",
+      "dtype": "str",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "text",
+      "description": "Country name",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "season",
+      "dtype": "int64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "year",
+      "description": "Season year, 2016-2026",
+      "source": "GISCO boundary file"
+    },
+    {
+      "name": "longitude",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "degrees",
+      "description": "Longitude of the representative point, WGS84",
+      "source": "GISCO boundary file"
+    },
+    {
+      "name": "latitude",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "degrees",
+      "description": "Latitude of the representative point, WGS84",
+      "source": "GISCO boundary file"
+    },
+    {
+      "name": "area_km2",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "km2",
+      "description": "Region area",
+      "source": "GISCO boundary file"
+    },
+    {
+      "name": "population",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 15150,
+      "unit": "persons",
+      "description": "Resident population",
+      "source": "Eurostat, joined through GISCO boundaries"
+    },
+    {
+      "name": "population_density",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 15150,
+      "unit": "persons per km2",
+      "description": "Residents per square kilometre",
+      "source": "Eurostat, joined through GISCO boundaries"
+    },
+    {
+      "name": "elderly_fraction",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 15124,
+      "unit": "share",
+      "description": "Share of residents aged 65 and over",
+      "source": "Eurostat, joined through GISCO boundaries"
+    },
+    {
+      "name": "population_year",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 15150,
+      "unit": "year",
+      "description": "Year the population value refers to",
+      "source": "Eurostat, joined through GISCO boundaries"
+    },
+    {
+      "name": "gsw_occurrence",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "share",
+      "description": "Share of the region where surface water was detected at least once, 2015-2021",
+      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+    },
+    {
+      "name": "gsw_seasonality",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16621,
+      "unit": "source units",
+      "description": "Seasonality of surface water, JRC Global Surface Water definition",
+      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+    },
+    {
+      "name": "gsw_recurrence",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "share",
+      "description": "Share of the region where surface water is present most of the year",
+      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+    },
+    {
+      "name": "summer_wet_fraction",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "share",
+      "description": "Share of the region that is wet in summer",
+      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+    },
+    {
+      "name": "summer_wet_months",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "source units",
+      "description": "Summer wetness duration, product definition",
+      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+    },
+    {
+      "name": "summer_water_std",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "source units",
+      "description": "Variation in summer water area",
+      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+    },
+    {
+      "name": "summer_water_km2",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "km2",
+      "description": "Surface water area in summer",
+      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+    },
+    {
+      "name": "lc_agriculture_fraction",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "share",
+      "description": "Share of the region under agriculture",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "lc_irrigated_fraction",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "share",
+      "description": "Share of the region under irrigation",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "lc_rice_fraction",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "share",
+      "description": "Share of the region under rice",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "lc_wetland_fraction",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "share",
+      "description": "Share of the region under inland wetland",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "lc_water_fraction",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "share",
+      "description": "Share of the region under water bodies",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "lc_urban_fraction",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "share",
+      "description": "Share of the region under urban fabric",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "lc_forest_fraction",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "share",
+      "description": "Share of the region under forest",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "elevation_mean_m",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16335,
+      "unit": "m",
+      "description": "Mean elevation",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "elevation_min_m",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16335,
+      "unit": "m",
+      "description": "Minimum elevation",
+      "source": "CORINE Land Cover 2018"
+    },
+    {
+      "name": "spring_t2m_mean",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "degC",
+      "description": "Mean spring (Apr-May) air temperature",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "spring_t2m_max",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "degC",
+      "description": "Maximum spring air temperature",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "spring_precip_sum",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "mm",
+      "description": "Total spring precipitation",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "spring_rh_mean",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "percent",
+      "description": "Mean spring relative humidity",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "spring_wind_mean",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "m s-1",
+      "description": "Mean spring wind speed",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "jjas_t2m_mean",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "degC",
+      "description": "Mean summer (Jun-Sep) air temperature",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "jjas_t2m_max",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "degC",
+      "description": "Maximum summer air temperature",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "jjas_precip_sum",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "mm",
+      "description": "Total summer precipitation",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "jjas_rh_mean",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "percent",
+      "description": "Mean summer relative humidity",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "jjas_wind_mean",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 16643,
+      "unit": "m s-1",
+      "description": "Mean summer wind speed",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "spring_ndvi_mean",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "index",
+      "description": "Mean spring normalised difference vegetation index",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "jjas_ndvi_mean",
+      "dtype": "float64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "index",
+      "description": "Mean summer normalised difference vegetation index",
+      "source": "ERA5-Land aggregated to NUTS3 polygons"
+    },
+    {
+      "name": "affected",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 7987,
+      "unit": "0/1",
+      "description": "Any human case reported, 1 yes",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "affected_final",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 7987,
+      "unit": "0/1",
+      "description": "Final affected flag from the source",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "cases_total",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 996,
+      "unit": "cases",
+      "description": "Total reported human cases",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "cases_confirmed",
+      "dtype": "float64",
+      "nullable": true,
+      "non_null": 916,
+      "unit": "cases",
+      "description": "Reported confirmed human cases",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "first_reported",
+      "dtype": "str",
+      "nullable": true,
+      "non_null": 1180,
+      "unit": "ISO week",
+      "description": "Week the first case was reported, where published",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "label_source",
+      "dtype": "str",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "text",
+      "description": "Case source product",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "label_status",
+      "dtype": "str",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "text",
+      "description": "Whether the region sits inside the source's coverage",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "label_complete",
+      "dtype": "int64",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "0/1",
+      "description": "Coverage completeness flag",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "count_status",
+      "dtype": "str",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "text",
+      "description": "Count state: not_covered, observed_zero, total_and_confirmed, total_only, no_counts or incomplete_season",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    }
+  ]
+}

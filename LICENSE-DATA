@@ -1,0 +1,16 @@
+The West Nile virus panel and all derived tables in this repository are licensed
+under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share the material in any medium or format, and to adapt it for
+any purpose, including commercially, provided you give appropriate credit, link
+to the licence, and indicate whether changes were made.
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution should name the repository "west-nile-europe-panel" and the release
+tag or version the material was taken from.
+
+This licence covers the derived data only. The files under `data/raw/` are
+third-party downloads and remain under the terms of their original publishers;
+each source directory carries a MANIFEST.md recording the origin, retrieval date
+and licence.
