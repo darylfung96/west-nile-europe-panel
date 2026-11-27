@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Italy x 2024 vertical slice: the first end-to-end join of the panel.
+"""Build an Italy x season vertical slice: the first end-to-end join of the panel.
 
 One country, one season, every source we intend to use at European scale:
 
   boundaries   GISCO NUTS3 polygons (1:1M, NUTS 2021)      data/raw/gisco/
-  population   Eurostat demo_r_pjanaggr3 (1 Jan 2024)        data/raw/eurostat/
+  population   Eurostat demo_r_pjanaggr3 (1 Jan of season)   data/raw/eurostat/
   water        JRC Global Surface Water via Earth Engine     computed here
-  outcome      ECDC weekly report vintages for 2024          data/interim/vintages_long.csv
+  outcome      ECDC annual table, or weekly vintages for 2024
 
 The point is not the numbers yet -- it is to prove that the joins hold and to
 see, source by source, where they fail. Everything is written to
@@ -23,8 +23,8 @@ Two properties of the inputs shape the design:
   outcome is the paper's primary one: at least one human case in the season.
 
 Usage:
-    .venv/bin/python scripts/build_italy_slice.py            # build everything
-    .venv/bin/python scripts/build_italy_slice.py --refresh  # ignore caches
+    .venv/bin/python scripts/build_italy_slice.py --year 2022
+    .venv/bin/python scripts/build_italy_slice.py --year 2024 --refresh
     .venv/bin/python scripts/build_italy_slice.py --water-scale 30
 """
 
@@ -228,7 +228,7 @@ def load_regions(country: str) -> list[dict]:
 
 
 def load_population(path: Path | None = None) -> dict[str, int]:
-    """Eurostat JSON-stat -> {geo code: population on 1 January 2024}."""
+    """Eurostat JSON-stat -> {geo code: population on 1 January of the slice."""
     data = json.loads((path or EUROSTAT_PATH).read_text())
     varying = [d for d, s in zip(data["id"], data["size"]) if s > 1]
     if varying != ["geo"]:
@@ -242,7 +242,47 @@ def load_population(path: Path | None = None) -> dict[str, int]:
     return out
 
 
-def load_outcome(year: int, country: str) -> tuple[dict[str, dict], dict]:
+def load_outcome_annual(year: int, country: str) -> tuple[dict[str, dict], dict]:
+    """Region-season outcome and counts from ECDC's annual regional table.
+
+    The annual table lists only regions with at least one human case. Regions
+    absent from it are filled with outcome 0 by the joiner, not here.
+    """
+    table = INTERIM / "ecdc_annual_long.csv"
+    if not table.exists():
+        raise SystemExit(f"missing {table}; run `make annual`")
+    rows = list(csv.DictReader(table.open()))
+    season_rows = [
+        row
+        for row in rows
+        if row["season"] == str(year)
+        and row["level"] == "nuts3"
+        and row["region_code"].startswith(country)
+    ]
+    if not season_rows:
+        raise SystemExit(f"no {year} annual rows for {country} in {table.name}")
+    outcome = {
+        row["region_code"]: {
+            "affected": 1,
+            "first_reported": row["first_case_date"],
+            "region_name_ecdc": row["region_name"],
+            "cases_total": row["cases_total"],
+            "cases_confirmed": row["cases_confirmed"],
+        }
+        for row in season_rows
+    }
+    meta = {
+        "label_source": "ECDC annual regional table",
+        "last_vintage": f"{year} annual table",
+        "vintages": 0,
+        "union_codes": set(outcome),
+        "final_codes": set(outcome),
+        "counts_available": any(row["cases_total"] for row in season_rows),
+    }
+    return outcome, meta
+
+
+def load_outcome_vintages(year: int, country: str) -> tuple[dict[str, dict], dict]:
     """Region-season outcome from the archived ECDC weekly vintages."""
     rows = list(csv.DictReader((INTERIM / "vintages_long.csv").open()))
     seasons = sorted({r["vintage_date"][:4] for r in rows})
@@ -266,6 +306,7 @@ def load_outcome(year: int, country: str) -> tuple[dict[str, dict], dict]:
         for code, row in final.items()
     }
     meta = {
+        "label_source": "ECDC weekly report vintages",
         "last_vintage": last_date,
         "vintages": len({r["vintage_date"] for r in season_rows}),
         "union_codes": set(first_seen),
@@ -273,6 +314,16 @@ def load_outcome(year: int, country: str) -> tuple[dict[str, dict], dict]:
         "counts_available": any(r["confirmed_cases"] for r in season_rows),
     }
     return outcome, meta
+
+
+def load_outcome(year: int, country: str) -> tuple[dict[str, dict], dict]:
+    """Use the annual table when it has the season; otherwise the vintages."""
+    table = INTERIM / "ecdc_annual_long.csv"
+    if table.exists():
+        seasons = {row["season"] for row in csv.DictReader(table.open())}
+        if str(year) in seasons:
+            return load_outcome_annual(year, country)
+    return load_outcome_vintages(year, country)
 
 
 # ------------------------------------------------------------------ water layer
@@ -283,20 +334,34 @@ def zonal_mean(image, regions: list[dict], scale: int, chunk: int) -> dict[str, 
     import ee
 
     out: dict[str, dict] = {}
-    for start in range(0, len(regions), chunk):
-        batch = regions[start : start + chunk]
+
+    def reduce_batch(batch: list[dict]) -> None:
         collection = ee.FeatureCollection(
             [ee.Feature(ee.Geometry(r["geometry"]), {"code": r["code"]}) for r in batch]
         )
-        payload = image.reduceRegions(
-            collection=collection,
-            reducer=ee.Reducer.mean(),
-            scale=scale,
-            tileScale=8,
-            maxPixelsPerRegion=int(1e9),
-        ).getInfo()
+        try:
+            payload = image.reduceRegions(
+                collection=collection,
+                reducer=ee.Reducer.mean(),
+                scale=scale,
+                tileScale=8,
+                maxPixelsPerRegion=int(1e9),
+            ).getInfo()
+        except Exception as exc:
+            # A 30-region request can time out on a large lowland region. Split
+            # the batch and retry rather than losing the whole pass.
+            if len(batch) == 1:
+                raise
+            print(f"    retrying {len(batch)} regions after: {str(exc)[:80]}", flush=True)
+            middle = len(batch) // 2
+            reduce_batch(batch[:middle])
+            reduce_batch(batch[middle:])
+            return
         for feature in payload["features"]:
             out[feature["properties"]["code"]] = feature["properties"]
+
+    for start in range(0, len(regions), chunk):
+        reduce_batch(regions[start : start + chunk])
         print(f"    {min(start + chunk, len(regions))}/{len(regions)} regions", flush=True)
     return out
 
@@ -369,10 +434,11 @@ def compute_water(regions: list[dict], scale: int, chunk: int) -> dict[str, dict
     return out
 
 
-def read_water_cache() -> dict[str, dict] | None:
-    if not WATER_CACHE.exists():
+def read_water_cache(path: Path | None = None) -> dict[str, dict] | None:
+    path = path or WATER_CACHE
+    if not path.exists():
         return None
-    with WATER_CACHE.open() as fh:
+    with path.open() as fh:
         rows = list(csv.DictReader(fh))
     wanted = [field for field in WATER_FIELDS if field != "code"]
     if not rows or any(not row.get(field) for row in rows for field in wanted):
@@ -380,8 +446,9 @@ def read_water_cache() -> dict[str, dict] | None:
     return {row["code"]: row for row in rows}
 
 
-def write_water_cache(water: dict[str, dict]) -> None:
-    with WATER_CACHE.open("w", newline="") as fh:
+def write_water_cache(water: dict[str, dict], path: Path | None = None) -> None:
+    path = path or WATER_CACHE
+    with path.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=WATER_FIELDS)
         writer.writeheader()
         for code in sorted(water):
@@ -398,7 +465,7 @@ def rnd(value, digits: int = 2):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build the Italy x 2024 vertical slice.")
+    parser = argparse.ArgumentParser(description="Build an Italy x season vertical slice.")
     parser.add_argument("--year", type=int, default=2024)
     parser.add_argument("--country", default="IT")
     parser.add_argument("--water-scale", type=int, default=WATER_SCALE)
@@ -409,27 +476,35 @@ def main() -> int:
     started = time.time()
     print("1/5 sources")
     fetch(GISCO_URL, GISCO_PATH)
-    fetch(EUROSTAT_URL, EUROSTAT_PATH)
-    fetch(EUROSTAT_ELDERLY_URL, EUROSTAT_ELDERLY_PATH)
+    population_url = EUROSTAT_URL.replace("time=2024", f"time={args.year}")
+    population_path = RAW / "eurostat" / f"demo_r_pjanaggr3_{args.year}.json"
+    elderly_url = EUROSTAT_ELDERLY_URL.replace("time=2024", f"time={args.year}")
+    elderly_path = RAW / "eurostat" / f"demo_r_pjanaggr3_{args.year}_age65.json"
+    fetch(population_url, population_path)
+    fetch(elderly_url, elderly_path)
 
     print("2/5 regions and population")
     regions = load_regions(args.country)
-    population = load_population()
+    population = load_population(population_path)
     print(f"  {len(regions)} NUTS3 regions in {args.country}; population rows: {len(population)}")
 
     print("3/5 water features (Earth Engine)")
-    water = None if args.refresh else read_water_cache()
+    water_cache = INTERIM / f"italy_{args.year}_water.csv"
+    if not water_cache.exists() and WATER_CACHE.exists():
+        water_cache = WATER_CACHE
+        print(f"  reusing static water climatology {WATER_CACHE.name}")
+    water = None if args.refresh else read_water_cache(water_cache)
     if water is None:
         water = compute_water(regions, args.water_scale, args.chunk)
-        write_water_cache(water)
+        write_water_cache(water, water_cache)
     else:
         print("  using cached zonal statistics")
 
-    print("4/5 outcome from the ECDC vintages")
+    print("4/5 outcome from the best ECDC source")
     outcome, meta = load_outcome(args.year, args.country)
-    print(f"  {len(outcome)} affected regions in the final vintage {meta['last_vintage']}")
+    print(f"  {len(outcome)} affected regions from {meta['label_source']} ({meta['last_vintage']})")
 
-    elderly = load_population(EUROSTAT_ELDERLY_PATH)
+    elderly = load_population(elderly_path)
     elderly_here = sum(1 for r in regions if r["code"] in elderly)
     print(f"  elderly: {elderly_here}/{len(regions)} regions (Eurostat returns the whole EU)")
 
@@ -446,6 +521,9 @@ def main() -> int:
         print("  vegetation: not built yet — run `make vegetation`")
 
     cover_path = INTERIM / f"italy_{args.year}_landcover.csv"
+    if not cover_path.exists() and (INTERIM / "italy_2024_landcover.csv").exists():
+        cover_path = INTERIM / "italy_2024_landcover.csv"
+        print(f"  reusing static land cover {cover_path.name}")
     cover: dict[str, dict] = {}
     if cover_path.exists():
         with cover_path.open() as handle:
@@ -574,7 +652,9 @@ def main() -> int:
                 "region_name_ecdc": outcome.get(code, {}).get("region_name_ecdc", ""),
             }
         )
-    with SLICE_PATH.open("w", newline="") as fh:
+    slice_path = INTERIM / f"italy_{args.year}_slice.csv"
+    coverage_path = INTERIM / f"italy_{args.year}_coverage.md"
+    with slice_path.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
@@ -584,24 +664,43 @@ def main() -> int:
     unmatched = sorted(set(outcome) - {r["code"] for r in regions})
     missing_pop = sorted(r["code"] for r in regions if r["code"] not in population)
     union_only = sorted(meta["union_codes"] - meta["final_codes"])
+    if meta["vintages"]:
+        outcome_label = (
+            f"ECDC weekly report vintages ({meta['vintages']} captures, "
+            f"final {meta['last_vintage']})"
+        )
+        outcome_file = "data/interim/vintages_long.csv"
+    else:
+        outcome_label = f"ECDC annual regional table ({args.year})"
+        outcome_file = "data/interim/ecdc_annual_long.csv"
+    if meta["counts_available"]:
+        outcome_caveat = (
+            "The source also carries total and confirmed counts, so a count model "
+            "can use this season; see the annual-table manifest for the snapshot caveats."
+        )
+    else:
+        outcome_caveat = (
+            "Counts are not in this source, so the season supports 'at least one "
+            "human case' but not count models."
+        )
 
     coverage = f"""# Italy × {args.year} vertical slice — coverage report
 
 Built by `scripts/build_italy_slice.py` in {time.time() - started:.0f} s.
-Regenerate with `python scripts/build_italy_slice.py`; add `--refresh` to recompute
-the Earth Engine layer.
+Regenerate with `python scripts/build_italy_slice.py --year {args.year}`; add
+`--refresh` to recompute the Earth Engine layer.
 
 ## Sources
 
 | Layer | Source | Fingerprint |
 |---|---|---|
 | Boundaries | GISCO NUTS 2021, 1:1M, level 3 (areas computed geodesically — GISCO leaves `AREA_KM2` empty for Italy) | `{GISCO_PATH.name}`, sha256 `{sha_digest(GISCO_PATH)[:16]}…` |
-| Population | Eurostat `demo_r_pjanaggr3`, 1 Jan {args.year} | sha256 `{sha_digest(EUROSTAT_PATH)[:16]}…` |
+| Population | Eurostat `demo_r_pjanaggr3`, 1 Jan {args.year} | `{population_path.name}`, sha256 `{sha_digest(population_path)[:16]}…` |
 | Water | JRC Global Surface Water `GSW1_4` via Earth Engine | annual bands + Jul–Sep {WATER_WINDOW[0]}–{WATER_WINDOW[1]} climatology, scale {args.water_scale} m |
 | Vegetation | {vegetation_meta.get("dataset", "not built")}, Earth Engine | spring and Jun–Sep mean NDVI per region |
 | Land cover | CORINE Land Cover 2018 (100 m) + CGIAR SRTM90 elevation, Earth Engine | fractions per region for agriculture, irrigated, rice, wetland, water, urban, forest |
 | Climate | {climate_meta.get("dataset", "not built")} | spring (Apr–May) and summer (Jun–Sep) summaries, {len(climate)} regions |
-| Outcome | ECDC weekly report vintages ({meta['vintages']} captures, final {meta['last_vintage']}) | `data/interim/vintages_long.csv` |
+| Outcome | {outcome_label} | `{outcome_file}` |
 
 ## Joins
 
@@ -617,7 +716,7 @@ the Earth Engine layer.
 | … reported affected in {args.year} | **{affected}** ({affected / len(regions):.0%} of regions) |
 | ECDC codes with no matching boundary | **{len(unmatched)}** |
 | Boundary regions with no population row | **{len(missing_pop)}** |
-| Case counts available for {args.year}? | {"yes" if meta['counts_available'] else "**no** — the 2024 vintages carry only affected/not"} |
+| Case counts available for {args.year}? | {"yes — in the annual table, not this 38-column slice" if meta['counts_available'] else "**no** — the vintages carry only affected/not"} |
 
 ## Caveats baked into this slice
 
@@ -640,8 +739,7 @@ the Earth Engine layer.
   joined; the region × ISO-week climate table needs the Copernicus download,
   which CDS queues for a long time (it runs as a background job and the layer
   rebuilds from it via `--source cds` when it lands).
-- **Outcome is binary for {args.year}.** Counts are only available from the 2025 season
-  onward, so {args.year} supports "≥1 human case" but not count models.
+- **Outcome is binary for {args.year}.** {outcome_caveat}
 
 """
     if unmatched:
@@ -665,9 +763,9 @@ the Earth Engine layer.
             f"`{c}`" for c in missing_pop
         ) + "\n"
 
-    COVERAGE_PATH.write_text(coverage)
-    print(f"  wrote {SLICE_PATH.relative_to(ROOT)} ({len(rows)} rows)")
-    print(f"  wrote {COVERAGE_PATH.relative_to(ROOT)}")
+    coverage_path.write_text(coverage)
+    print(f"  wrote {slice_path.relative_to(ROOT)} ({len(rows)} rows)")
+    print(f"  wrote {coverage_path.relative_to(ROOT)}")
     return 0
 
 

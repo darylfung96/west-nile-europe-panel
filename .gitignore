@@ -45,3 +45,18 @@ data/raw/clms/
 # Large re-downloadable inputs (provenance: the MANIFEST.md beside them)
 data/raw/gisco/*.geojson
 data/raw/ecdc_atlas/*.csv
+
+# Third-party bulk input, refetched by the extraction step
+data/raw/eurostat/europe_population/
+
+# Build artefacts superseded by the current manuscript
+papers/paper-1-data-panel/PAPER-1.docx
+papers/paper-1-data-panel/report.html
+papers/paper-1-data-panel/revision/
+
+# Pipeline tool state and working notes
+.plan-pipeline/
+notes/
+
+# The retired second paper keeps its own repository and its own review trail
+papers/paper-2-transferability/

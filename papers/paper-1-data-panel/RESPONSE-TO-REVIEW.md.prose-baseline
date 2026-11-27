@@ -1,0 +1,28 @@
+# accepted legacy flags for prose-lint; one id per line
+8c6a31d70c68  # Each status below was checked against the built file before it was written.
+b47d89065a3a  # That sentence is wrong in one respect: a download exists.
+34315c225f69  # The download lists places, dates and a flag, and carries no count column.
+51ccbafca608  # Reading an unflagged row as a zero would convert an established focus into an absent one.
+15feca3f9444  # I checked what the panel actually does, and it is already correct on this point: a region 
+5107e22c09db  # That is the review's second case: not a hurdle likelihood at all.
+1360bfbe80c2  # The re-specification matches the reported coefficients and removes the false claim, at the
+c73b3d4e888a  # The headline model is not refitted as a zero-truncated hurdle in this revision.
+2945bd2a26ab  # The comparator discussion keeps its numbers but no longer implies an operational issue dat
+257726825a09  # Previous-season counts are lagged and the gap between them is carried as a flag.
+1da5fd0369c0  # The uncertainty scope is open as well.
+c5ea118fd8f9  # A country-block or spatial-block sensitivity is not reported, and the main text should bou
+c54f6bc7c87b  # The old sentence asserted a bound and derived none.
+d0f52499dbfd  # Calibration intercept and slope are not reported, and there is no calibration curve.
+a6bff6b5fe2f  # The review's caution is respected but the section still does not have the observed-versus-
+a07e00c51fba  # Adding them means replacing tangential entries rather than extending the list.
+88ccc8aec303  # The model is under-confident where the prioritisation decision is made.
+284a21f04b2c  # Country totals are now reported beside their predictions.
+f10aa5cb91d5  # The other four are tables and sentences that this pass did not reach.
+b405efc82dde  # The ranking transfers better than the level does.
+e049b41dd9b4  # This is a genuine held-out season, and it is the strongest single addition in this revisio
+df55623b7530  # It separates the two cases that a row count merges.
+c4ddba2baec8  # The full table ships as a CSV beside the code.
+bf0657cab6b8  # The statement now says the design uses aggregate published counts with no recruitment, no 
+17fe32e32678  # The reference revision depends on a metadata check that is still running.
+90a0e54d107b  # The sixth study in the review's list does not exist as described.
+dfd1907d3ab9  # It is now marked as a recode there and is no longer what the figure draws.

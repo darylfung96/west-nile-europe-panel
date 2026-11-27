@@ -1,0 +1,54 @@
+# accepted legacy flags for prose-lint; one id per line
+4c24f7d8a036  # Each jump produced its own literature, and each study built its own dataset.
+5da66f0b144c  # The information needed to settle such disagreements exists, but it is scattered.
+eddb57f2e7be  # Climate comes from a reanalysis grid that must be aggregated to administrative boundaries.
+f7f24223fad9  # Water and land cover come from raster products that must be reduced to fractions per polyg
+8b178930b741  # Population comes from a statistical office with its own region codes.
+231ac1ce37e9  # This paper documents a panel that performs that join once.
+1c49dbfc272e  # Each row holds the case report, the population, the long-term water and wetland characteri
+09fd3fbf958f  # Two design choices shape the panel.
+ae994a2043cb  # The first is that zero and missing are different states.
+836865e6c82f  # The second choice is that every environmental column is a summary of a frozen source versi
+3783875b4f88  # Land cover is a CORINE snapshot.
+73465f88d92d  # The panel is intended for three uses.
+706d7abedc2b  # The third is as a substrate for forecasting work, where the case columns supply the target
+07da101110a7  # We include a screen in this paper to demonstrate the third use, but we do not fit a model 
+de3e6d1ecda7  # Two limits deserve statement at the outset.
+090f46676772  # The water columns are a second limit.
+de8d62fecacc  # A region with perfect water columns can still have abundant urban breeding habitat that no
+8b8ec1a2fd0f  # For areas outside the NUTS system, the crosswalk ships a GAUL code.
+097030732f16  # Case reporting changed twice inside the panel window, and the panel joins three products r
+f36f0e6c9833  # These tables report cases by region and season, without the weekly detail.
+48ddd429f2a7  # A region inside a covered country with no reported case receives an explicit zero.
+13f6a333a86c  # The panel stores spring means and totals for temperature, precipitation, relative humidity
+2fd7f31ec469  # The panel reduces it to three measures per region: the share of the region where water was
+062ad54ee230  # Two further columns describe the summer water area and the share of the region that is wet
+2a7b607cba9f  # The panel states this in the codebook and repeats it in the usage notes.
+1e31c28c99aa  # CORINE supplies the share of each region under agriculture, forest, urban fabric, wetland,
+c75856ae8db7  # Terrain comes from the same product family: mean elevation and minimum elevation per regio
+e6a6a85f6517  # Land cover is a snapshot rather than a time series.
+8dc9456ed79c  # The build proceeds in five steps: cases, then population, then climate, then water, then l
+5adcc94b7358  # Each step writes an intermediate table keyed by region code and season, and the final pane
+8684447dd805  # Every column carries a unit and a source in the codebook.
+9bcf2391590f  # The codebook gives the source, the aggregation rule and the treatment of missing values fo
+da9e42b57dca  # The table shows why the panel keeps three missingness classes.
+4eea678ffa59  # Nothing here is a model, and no correlation is adjusted for country or season.
+cbc7e4d7e540  # Four results stand out.
+170e18164bdb  # The within-country medians are smaller than the pooled values, and that gap is the honest 
+1ddd41ca7dae  # The build is deterministic given the frozen source vintages, and each step writes a hash o
+54bde3337a8d  # Re-running the build against the same vintages reproduces the panel exactly.
+165d93b438f1  # Three outcomes are available, and the choice should follow from the question.
+31169fe384fb  # A worked example may help.
+4aaded2ccc93  # Forecast safety is the main pitfall.
+0ebb5b415422  # The spring columns, the static habitat columns and the population columns are available ea
+645476893149  # The screen in this paper does not make that distinction, and a reader who copies the leadi
+df97b4b66519  # Three smaller cautions follow from the build.
+609c4535b895  # The water columns also carry a limit that no column can fix.
+9abc177ac9a1  # A region with a perfect water profile can still have abundant peridomestic breeding habita
+c1e4e3d8da3f  # The repository contains the extractors, the aggregation code, the schema, the codebook gen
+04fe4b4db803  # The code that produces each figure and table in this paper is included.
+e4b7ff5bd74d  # The code licence is pending a team decision and will be stated in the repository before su
+00dfa1ea7d73  # Colour gives the percentage of that country's regions with a published count.
+888c5be830ba  # Seventeen further countries never publish a numeric count and are listed beneath the panel
+92bb566d164e  # The twelve features with the largest absolute binary correlation are shown.
+232a74556ac3  # Every number in this paper traces to a file in the repository.

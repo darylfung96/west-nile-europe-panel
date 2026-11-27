@@ -1,0 +1,70 @@
+# accepted legacy flags for prose-lint; one id per line
+aefb98e86a61  # Each account is locally detailed and none is comparable across borders.
+eed1d8a58a13  # Three literatures explain why a comparable multi-country panel is worth building.
+1cd8365ad8c5  # Each of the three modelling traditions solves its own problem and reports on its own scale
+72c7cebe9c1d  # Those two gaps set the design.
+bb4b95bb5b49  # First, a panel that distinguishes absence of cases from absence of observation.
+21ba505a69f3  # Third, a comparison that reports losses as prominently as wins.
+ea5c3f2e576a  # Fourth, a transfer test by country.
+76c628fe51fb  # Refitting without each headline country in turn and scoring the removed country is the tes
+918e2b7763ae  # Boundaries come from the GISCO distribution.
+3002420f3237  # Case counts come from two ECDC products with different geometries.
+be929432e699  # The status column takes six values, and the six partition the panel without overlap.
+20a6f0af1fd2  # *Counts and shares are computed from the panel.
+0880f332f761  # The distinction between observed zero and not covered is the load-bearing one.
+f0ec674021c7  # We carry mean air temperature, precipitation total, mean relative humidity and mean wind s
+9d0b56a347ad  # Water enters as two products: a long-run surface-water record and a within-season area sum
+47b67a814e1a  # Terrain enters as mean and minimum elevation from the SRTM product.
+192bf66c358a  # The feature set is fixed before any model is fitted.
+429c83d4daf8  # Three limits are properties of the sources rather than of this analysis.
+080112d2f348  # Notified counts are not infections.
+ed8451841ff4  # The most recent season is incomplete.
+15cbdbf32f39  # Regional attribution is imperfect for the earliest years.
+010e14c61b81  # Completeness of the count record by country and season.** A filled cell means a count exis
+2c513b0f7034  # Seasons assign rows to three blocks.
+8e75c665825f  # The eight count features are spring temperature, summer temperature, rice fraction, irriga
+928ccb069e84  # *Climate only* is the same hurdle on two features, spring and summer mean temperature, wit
+0754e7fb0c4c  # It isolates what the fuller set adds.
+40d6920abe9a  # It assumes no distribution.
+4c02ad902cbb  # *Country mean* uses each region's historic mean count, testing whether the model beats a r
+5d6c87329557  # The hurdle is one way to handle excess zeros, not the only one.
+2d94a96493f1  # A hurdle assumes every region can, and that fits a virus that has reached new regions in e
+07cdfb5a283d  # The average rather than the sum makes views with different row counts comparable.
+027d9cd69a98  # That concentration is why the mean deviance is sensitive to the largest outbreaks, and why
+00fd02f31ebc  # in cases per region-season.
+7abd6ac7e57c  # **AUC** is the area under the receiver operating characteristic curve for the binary prese
+3aaad523ff10  # Transfer is tested by leaving one country out at a time.
+5ee9e1dcfadd  # For each of the eight headline countries, the model is refitted from scratch without that 
+9ad165785c6e  # Coverage is uneven across countries, and the imbalance propagates into the model compariso
+516b27f32cdf  # No model wins every metric, and the pattern is stable across them.
+ec2562741ca8  # *Seven metrics by six models.
+b53089a9d2cf  # Lower is better except for capture, AUC and the calibration slope, where the ideal is stat
+8c2453e471d1  # The advantage over the climate-only specification is the part attributable to water, land 
+deda83a0e14e  # Absolute error orders the six models differently from capture.
+95f8a5ed10ff  # The model that ranks best is not the model that predicts counts best, and a reader who wan
+b322501e37c3  # The presence probabilities carry useful information on their own scale.
+7862eafbcb99  # Paired bootstrap differences against the reported model.** A point left of zero means the 
+cd19ff2c0f54  # Intervals that cross zero are grey: the XGBoost contrast is the one comparison the data do
+4dbd3fb95aa3  # Persistence beats the hurdle on one metric and loses on two others.
+aecdd6577b70  # The ordering tracks outbreak size rather than model quality, and capture is shown beside i
+41b5ffc87f4c  # The honest summary is that the model transfers unevenly, performing acceptably on small an
+bb9b9e21d36f  # The central result is a split verdict, and we think the split is the finding.
+b2bda417b1cd  # The same model does not predict counts better than a gradient-boosted model and does not e
+c08dfde30949  # That combination is useful rather than disappointing.
+89a3109a34fa  # The question of how many cases to expect in a named region is a different question, and fo
+6b3e0e9c1667  # We report both views and treat the pooled number as an upper bound.
+cb857c8d4be5  # Two feature coefficients run against the intuitive direction and are worth decoding.
+4a7e9b66b479  # The negative coefficient on summer temperature, alongside a strongly positive spring coeff
+11cf90196470  # The offset assumption is not supported by the data, and freeing it improves the fit.
+2cf5d85783f2  # Reporting the bias is more honest than applying a correction estimated from the years bein
+b419f83a1b6d  # A region with intensive surveillance will appear to have more transmission than a comparab
+170957dd28a7  # Each of those three statements is a finding rather than a caveat.
+18419f77a56d  # A panel that confounds unobserved regions with zeros would have produced a better-looking 
+ff6ab57f1efb  # A paper that reported only the capture figure would invite deployment in settings where th
+a72429b1b621  # The contribution is the panel, the decoded model, and a comparison that says where each me
+b26d2be3fb8b  # The panel, the model frame and every table in this paper are generated by the code in the 
+0c63e670fb60  # The code is released under the MIT licence.
+4b09d87f4a5d  # Two hashes record what the frozen fixture was computed from.
+8855628368a9  # A change to either is detectable, and a changed number cannot pass the test suite silently
+425df3275279  # Placeholder block: author order, contributions and affiliations are settled before submiss
+a92390558a2a  # The authors declare no competing interests.

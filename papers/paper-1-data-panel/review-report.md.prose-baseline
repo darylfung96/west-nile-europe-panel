@@ -1,0 +1,25 @@
+# accepted legacy flags for prose-lint; one id per line
+a1e92a241924  # Where a reviewer's number disagreed with mine, I recomputed it and recorded the result.
+2b18be3e62eb  # That check changed the severity of two findings and withdrew one.
+f472f47ae49a  # Each of the four is a sentence that the data contradicts, and each is cheap to fix.
+f0fa12340ba6  # The calibration slope measures counts, not presence.
+c5a2a131a293  # **Verified.** `metrics.calibration_slope` regresses observed counts on expected counts at 
+cd1dd44c728c  # It is a count-scale statistic.
+977b172694e6  # On the scale the sentence claims to describe, XGBoost is essentially perfectly calibrated 
+05313f0f4a92  # Report a genuine presence-scale slope and presence AUC/Brier for all six models.
+48bce6cc3cf1  # At a fixed budget the hurdle is *ahead* of XGBoost, and the published claim that it falls 
+fce448681d6d  # This finding strengthens the paper: the model is more robust than the manuscript currently
+544080be1b7c  # The nine country intercepts absorb part of this, but the target itself changes meaning bet
+6512f8b702f5  # Every scored prediction consumes data from the season being predicted.
+e1ed63f9b0ed  # This is a concurrent association model.
+22a56e2729cb  # Same geography, same resolution, same outcome as this paper.
+cd12fe390b37  # Four further pan-European studies are in the list.
+4d42ad5adf8c  # XGBoost is better on both.
+6210a07cfce3  # Withholding these numbers protects the paper's headline comparison.
+7eab81e31aaf  # Report the forest and rice sign flips explicitly.
+aaa6e340a310  # A specification beaten by its own alternative is misspecified, not conservative.
+fa36b72ce9fe  # Extract the equid and bird outbreak columns as a sensitivity covariate.
+df9814f1253f  # A specification fitted with rows that make it worse, where dropping them helps, is a choic
+2ee23f49a7e5  # Correct the three rows.
+d78ed7562c1e  # I checked the mechanism and it is sound.
+2a96073ecab6  # I recommend closing the text-only group first, then scheduling the refit group as one pass

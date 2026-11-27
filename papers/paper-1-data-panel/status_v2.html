@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>West Nile virus data panel — model inputs (v2)</title>
+<style>
+  :root { --ink:#1b1b1b; --muted:#6b6b6b; --line:#d9d9d9; --band:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { font:16px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--ink); margin:0 auto; max-width:1040px; padding:34px 30px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:34px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  p { margin:0 0 12px; }
+  .lede { font-size:17px; }
+  .sub { color:var(--muted); margin-bottom:20px; }
+  .back { font-size:14px; margin-bottom:18px; }
+  a { color:#2f6f9f; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--band); font-size:13px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+  td.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  td.lnk { font-size:11.5px; line-height:1.5; }
+  td.lnk a { color:#2f6f9f; text-decoration:none; border-bottom:1px solid #c3d6e4; overflow-wrap:anywhere; }
+  td.lnk a:hover { border-bottom-color:#2f6f9f; }
+  #layers { table-layout:fixed; }
+  .note { background:var(--band); border-left:4px solid #c98a00; padding:12px 14px; margin:16px 0; font-size:15px; }
+  .note.info { border-left-color:#2f6f9f; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  code { background:var(--band); padding:1px 5px; border-radius:3px; font-size:13px; }
+  .example { margin-top:12px; }
+  .example td:first-child { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13.5px; }
+  .example td:last-child { color:var(--muted); font-size:13.5px; }
+  .role { font-size:11px; text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
+  .role.input { color:#2f6f9f; }
+  .role.label { color:#a36a00; }
+  @media print { body { max-width:none; padding:0 12mm; font-size:12px; } h2 { page-break-after:avoid; } table { page-break-inside:avoid; } td.lnk a { color:var(--ink); border-bottom:none; } }
+</style>
+</head>
+<body>
+
+<p class="back"><a href="status.html">← Back to status.html</a></p>
+
+<h1>West Nile virus data panel — model inputs (v2)</h1>
+<!-- prose-ok: page navigation; states the table order, no argument -->
+<p class="lede">
+  Below: the provenance table, then Pavia 2022 as one pre-season row and one week-33 row.
+</p>
+<p class="sub">
+  Example region: Pavia (<code>ITC48</code>), season 2022. Values come from
+  <code>data/interim/italy_2022_slice.csv</code>, the 2021/2022 annual tables, and the 2022 weekly
+  climate table.
+</p>
+
+<h2>How the data was obtained, and how it was combined</h2>
+<p>
+  Every layer came from the organisation that publishes it: the European Centre for Disease
+  Prevention and Control for the human case reports, Copernicus and Google's Earth Engine for the
+  climate and satellite measurements, Eurostat for population counts, and the EU's own boundary
+  service for the region shapes. The "What it needed" column records the access condition for
+  each layer.
+</p>
+<table id="layers">
+  <colgroup><col style="width:12%"><col style="width:34%"><col style="width:12%"><col style="width:42%"></colgroup>
+  <tr><th>Layer</th><th>Where it came from, and how</th><th>What it needed</th><th>Link</th></tr>
+  <tr><td>Human case reports</td><td>ECDC's public weekly website, captured by us every week during the season, and ECDC's open Atlas web service, which we harvest as CSV</td><td>No account, no request</td><td class="lnk"><a href="https://wnv-weekly.ecdc.europa.eu/" target="_blank" rel="noreferrer">https://wnv-weekly.ecdc.europa.eu/</a><br><a href="https://atlas.ecdc.europa.eu/public/index.aspx?Dataset=138" target="_blank" rel="noreferrer">https://atlas.ecdc.europa.eu/public/index.aspx?Dataset=138</a></td></tr>
+  <tr><td>Annual regional tables</td><td>ECDC's season tables for 2015–2023, published as web tables, CSV and Excel. The 2021–2023 files are downloaded and parsed; 2015 is area-level, not NUTS3</td><td>No account, no request</td><td class="lnk"><a href="https://www.ecdc.europa.eu/en/west-nile-fever/surveillance-and-disease-data/historical" target="_blank" rel="noreferrer">https://www.ecdc.europa.eu/en/west-nile-fever/surveillance-and-disease-data/historical</a></td></tr>
+  <tr><td>Climate</td><td>Copernicus ERA5-Land, read through Earth Engine's copy of the same product</td><td>A free account</td><td class="lnk"><a href="https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR" target="_blank" rel="noreferrer">https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR</a></td></tr>
+  <tr><td>Water behaviour</td><td>JRC Global Surface Water, a 38-year satellite record</td><td>A free account</td><td class="lnk"><a href="https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater" target="_blank" rel="noreferrer">https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater</a></td></tr>
+  <tr><td>Land cover and terrain</td><td>Copernicus CORINE land cover and NASA's elevation model</td><td>A free account</td><td class="lnk"><a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018" target="_blank" rel="noreferrer">https://land.copernicus.eu/en/products/corine-land-cover/clc2018</a><br><a href="https://developers.google.com/earth-engine/datasets/catalog/CGIAR_SRTM90_V4" target="_blank" rel="noreferrer">https://developers.google.com/earth-engine/datasets/catalog/CGIAR_SRTM90_V4</a></td></tr>
+  <tr><td>Vegetation</td><td>NASA MODIS satellite imagery</td><td>A free account</td><td class="lnk"><a href="https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1" target="_blank" rel="noreferrer">https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MOD13Q1</a></td></tr>
+  <tr><td>Population and age</td><td>Eurostat's open statistics service</td><td>No account</td><td class="lnk"><a href="https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table" target="_blank" rel="noreferrer">https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table</a></td></tr>
+  <tr><td>Region boundaries</td><td>Eurostat's GISCO service, 1:1 million scale, 2021 boundaries</td><td>No account</td><td class="lnk"><a href="https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/" target="_blank" rel="noreferrer">https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/</a></td></tr>
+</table>
+
+<h2>Pre-season forecast — one row per region-season</h2>
+<p class="sub">
+  Pavia, issue date 1 June 2022. Each row is one field; <b>role</b> says whether it is an input or
+  a label. All 27 slice inputs are listed, plus the history input that comes from the annual table.
+</p>
+<table class="example">
+  <colgroup><col style="width:34%"><col style="width:20%"><col style="width:10%"><col style="width:36%"></colgroup>
+  <thead><tr><th>Field</th><th>Pavia 2022</th><th>Role</th><th>Source</th></tr></thead>
+  <tbody>
+<tr><td>code</td><td class="n">ITC48</td><td><span class="role input">input</span></td><td>identifier</td></tr>
+<tr><td>name</td><td>Pavia</td><td><span class="role input">input</span></td><td>identifier</td></tr>
+<tr><td>season</td><td class="n">2022</td><td><span class="role input">input</span></td><td>identifier</td></tr>
+<tr><td>issue_date</td><td class="n">2022-06-01</td><td><span class="role input">input</span></td><td>forecast origin</td></tr>
+<tr><td>longitude</td><td class="n">9.0366</td><td><span class="role input">input</span></td><td>GISCO</td></tr>
+<tr><td>latitude</td><td class="n">45.1089</td><td><span class="role input">input</span></td><td>GISCO</td></tr>
+<tr><td>area_km2</td><td class="n">2966.63</td><td><span class="role input">input</span></td><td>GISCO, geodesic</td></tr>
+<tr><td>population</td><td class="n">534,506</td><td><span class="role input">input</span></td><td>Eurostat, 1 Jan 2022</td></tr>
+<tr><td>population_density</td><td class="n">180.17</td><td><span class="role input">input</span></td><td>population / area</td></tr>
+<tr><td>elderly_fraction</td><td class="n">0.2494</td><td><span class="role input">input</span></td><td>Eurostat, 1 Jan 2022</td></tr>
+<tr><td>gsw_occurrence</td><td class="n">60.64</td><td><span class="role input">input</span></td><td>JRC GSW, static</td></tr>
+<tr><td>gsw_seasonality</td><td class="n">4.55</td><td><span class="role input">input</span></td><td>JRC GSW, static</td></tr>
+<tr><td>gsw_recurrence</td><td class="n">78.9</td><td><span class="role input">input</span></td><td>JRC GSW, static</td></tr>
+<tr><td>summer_wet_fraction</td><td class="n">0.0077</td><td><span class="role input">input</span></td><td>JRC GSW, 2015–2021</td></tr>
+<tr><td>summer_wet_months</td><td class="n">0.16</td><td><span class="role input">input</span></td><td>JRC GSW, 2015–2021</td></tr>
+<tr><td>summer_water_std</td><td class="n">0.0028</td><td><span class="role input">input</span></td><td>JRC GSW, 2015–2021</td></tr>
+<tr><td>summer_water_km2</td><td class="n">22.76</td><td><span class="role input">input</span></td><td>JRC GSW, 2015–2021</td></tr>
+<tr><td>lc_agriculture_fraction</td><td class="n">0.78007</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_irrigated_fraction</td><td class="n">0.35679</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_rice_fraction</td><td class="n">0.35679</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_wetland_fraction</td><td class="n">0.00035</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_water_fraction</td><td class="n">0.00977</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_urban_fraction</td><td class="n">0.06062</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_forest_fraction</td><td class="n">0.14133</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>elevation_mean_m</td><td class="n">176.7</td><td><span class="role input">input</span></td><td>SRTM90, static</td></tr>
+<tr><td>elevation_min_m</td><td class="n">43</td><td><span class="role input">input</span></td><td>SRTM90, static</td></tr>
+<tr><td>spring_t2m_mean</td><td class="n">16.11 °C</td><td><span class="role input">input</span></td><td>ERA5-Land, Apr–May 2022</td></tr>
+<tr><td>spring_rh_mean</td><td class="n">61.62</td><td><span class="role input">input</span></td><td>ERA5-Land, Apr–May 2022</td></tr>
+<tr><td>spring_precip_sum</td><td class="n">106.53 mm</td><td><span class="role input">input</span></td><td>ERA5-Land, Apr–May 2022</td></tr>
+<tr><td>spring_wind_mean</td><td class="n">1.76</td><td><span class="role input">input</span></td><td>ERA5-Land, Apr–May 2022</td></tr>
+<tr><td>spring_ndvi_mean</td><td class="n">0.5001</td><td><span class="role input">input</span></td><td>MODIS, Apr–May 2022</td></tr>
+<tr><td>cases_2021</td><td class="n">6</td><td><span class="role input">input</span></td><td>ECDC annual table; history</td></tr>
+<tr><td>affected_2022</td><td>1</td><td><span class="role label">label</span></td><td>ECDC annual table</td></tr>
+<tr><td>cases_2022</td><td>7</td><td><span class="role label">label</span></td><td>ECDC annual table</td></tr>
+<tr><td>first_reported_2022</td><td>2022-08-10</td><td><span class="role label">label</span></td><td>ECDC annual table</td></tr>
+  </tbody>
+</table>
+<div class="note info">
+  The 27 slice inputs are forecast-safe for a 1 June issue; the six <code>jjas_*</code> summer columns
+  are deliberately absent because they are not known then. A full model also adds previous seasons,
+  the previous 3-year mean, ever-detected, years since last detection, and previous-year summer
+  climate and NDVI from the annual tables and earlier slices.
+</div>
+
+<h2>Mid-season nowcast — one row per region-week</h2>
+<p class="sub">
+  Pavia, issue date 15 August 2022 (ISO week 33). The same 27 base inputs appear again, followed by
+  the weekly additions. The model is scored against the final season total; the count at week 33 is
+  an input, not the label.
+</p>
+<table class="example">
+  <colgroup><col style="width:34%"><col style="width:20%"><col style="width:10%"><col style="width:36%"></colgroup>
+  <thead><tr><th>Field</th><th>Pavia, week 33</th><th>Role</th><th>Source</th></tr></thead>
+  <tbody>
+<tr><td>code</td><td class="n">ITC48</td><td><span class="role input">input</span></td><td>identifier</td></tr>
+<tr><td>name</td><td>Pavia</td><td><span class="role input">input</span></td><td>identifier</td></tr>
+<tr><td>season</td><td class="n">2022</td><td><span class="role input">input</span></td><td>identifier</td></tr>
+<tr><td>issue_date</td><td class="n">2022-08-15</td><td><span class="role input">input</span></td><td>forecast origin</td></tr>
+<tr><td>iso_week</td><td class="n">33</td><td><span class="role input">input</span></td><td>season progress</td></tr>
+<tr><td>longitude</td><td class="n">9.0366</td><td><span class="role input">input</span></td><td>GISCO</td></tr>
+<tr><td>latitude</td><td class="n">45.1089</td><td><span class="role input">input</span></td><td>GISCO</td></tr>
+<tr><td>area_km2</td><td class="n">2966.63</td><td><span class="role input">input</span></td><td>GISCO, geodesic</td></tr>
+<tr><td>population</td><td class="n">534,506</td><td><span class="role input">input</span></td><td>Eurostat, 1 Jan 2022</td></tr>
+<tr><td>population_density</td><td class="n">180.17</td><td><span class="role input">input</span></td><td>population / area</td></tr>
+<tr><td>elderly_fraction</td><td class="n">0.2494</td><td><span class="role input">input</span></td><td>Eurostat, 1 Jan 2022</td></tr>
+<tr><td>gsw_occurrence</td><td class="n">60.64</td><td><span class="role input">input</span></td><td>JRC GSW, static</td></tr>
+<tr><td>gsw_seasonality</td><td class="n">4.55</td><td><span class="role input">input</span></td><td>JRC GSW, static</td></tr>
+<tr><td>gsw_recurrence</td><td class="n">78.9</td><td><span class="role input">input</span></td><td>JRC GSW, static</td></tr>
+<tr><td>summer_wet_fraction</td><td class="n">0.0077</td><td><span class="role input">input</span></td><td>JRC GSW, 2015–2021</td></tr>
+<tr><td>summer_wet_months</td><td class="n">0.16</td><td><span class="role input">input</span></td><td>JRC GSW, 2015–2021</td></tr>
+<tr><td>summer_water_std</td><td class="n">0.0028</td><td><span class="role input">input</span></td><td>JRC GSW, 2015–2021</td></tr>
+<tr><td>summer_water_km2</td><td class="n">22.76</td><td><span class="role input">input</span></td><td>JRC GSW, 2015–2021</td></tr>
+<tr><td>lc_agriculture_fraction</td><td class="n">0.78007</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_irrigated_fraction</td><td class="n">0.35679</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_rice_fraction</td><td class="n">0.35679</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_wetland_fraction</td><td class="n">0.00035</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_water_fraction</td><td class="n">0.00977</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_urban_fraction</td><td class="n">0.06062</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>lc_forest_fraction</td><td class="n">0.14133</td><td><span class="role input">input</span></td><td>CORINE 2018, static</td></tr>
+<tr><td>elevation_mean_m</td><td class="n">176.7</td><td><span class="role input">input</span></td><td>SRTM90, static</td></tr>
+<tr><td>elevation_min_m</td><td class="n">43</td><td><span class="role input">input</span></td><td>SRTM90, static</td></tr>
+<tr><td>spring_t2m_mean</td><td class="n">16.11 °C</td><td><span class="role input">input</span></td><td>ERA5-Land, Apr–May 2022</td></tr>
+<tr><td>spring_rh_mean</td><td class="n">61.62</td><td><span class="role input">input</span></td><td>ERA5-Land, Apr–May 2022</td></tr>
+<tr><td>spring_precip_sum</td><td class="n">106.53 mm</td><td><span class="role input">input</span></td><td>ERA5-Land, Apr–May 2022</td></tr>
+<tr><td>spring_wind_mean</td><td class="n">1.76</td><td><span class="role input">input</span></td><td>ERA5-Land, Apr–May 2022</td></tr>
+<tr><td>spring_ndvi_mean</td><td class="n">0.5001</td><td><span class="role input">input</span></td><td>MODIS, Apr–May 2022</td></tr>
+<tr><td>cases_2021</td><td class="n">6</td><td><span class="role input">input</span></td><td>ECDC annual table; history</td></tr>
+<tr><td>cases_to_date</td><td class="n">1 *</td><td><span class="role input">input</span></td><td>weekly reports; 2022 archive missing</td></tr>
+<tr><td>weeks_since_first</td><td class="n">0.7 *</td><td><span class="role input">input</span></td><td>derived from 2022-08-10</td></tr>
+<tr><td>jjas_t2m_to_date</td><td class="n">25.8 °C</td><td><span class="role input">input</span></td><td>weekly climate; to 15 Aug</td></tr>
+<tr><td>jjas_t2m_max_to_date</td><td class="n">35.0 °C</td><td><span class="role input">input</span></td><td>weekly climate; to 15 Aug</td></tr>
+<tr><td>jjas_rh_to_date</td><td class="n">54.2</td><td><span class="role input">input</span></td><td>weekly climate; to 15 Aug</td></tr>
+<tr><td>jjas_wind_to_date</td><td class="n">1.44</td><td><span class="role input">input</span></td><td>weekly climate; to 15 Aug</td></tr>
+<tr><td>jjas_precip_to_date</td><td class="n">178.1 mm</td><td><span class="role input">input</span></td><td>weekly climate; to 15 Aug</td></tr>
+<tr><td>jjas_ndvi_to_date</td><td>not built</td><td><span class="role input">input</span></td><td>needs weekly NDVI</td></tr>
+<tr><td>reporting_weeks</td><td>not built</td><td><span class="role input">input</span></td><td>needs reporting history</td></tr>
+<tr><td>final_affected_2022</td><td>1</td><td><span class="role label">label</span></td><td>ECDC annual table</td></tr>
+<tr><td>final_cases_2022</td><td>7</td><td><span class="role label">label</span></td><td>ECDC annual table</td></tr>
+<tr><td>remaining_cases</td><td>6 *</td><td><span class="role label">label</span></td><td>target minus cases_to_date</td></tr>
+  </tbody>
+</table>
+<div class="note">
+  <b>* Illustrative values.</b> The 2022 weekly case archive was not captured, so
+  <code>cases_to_date</code> is shown as one case to make the row concrete. The final labels are
+  real, and the summer-to-date climate values are computed from the 2022 weekly climate table.
+  A historical nowcast training set still needs weekly case counts for past seasons.
+</div>
+
+<footer>
+  Data files:
+  <a href="../../data/interim/italy_2022_slice.csv"><code>italy_2022_slice.csv</code></a>,
+  <a href="../../data/interim/ecdc_annual_long.csv"><code>ecdc_annual_long.csv</code></a>,
+  <a href="../../data/interim/italy_2022_weekly_climate.csv"><code>italy_2022_weekly_climate.csv</code></a>.
+  Coverage report:
+  <a href="../../data/interim/italy_2022_coverage.md"><code>italy_2022_coverage.md</code></a>.
+</footer>
+
+</body>
+</html>

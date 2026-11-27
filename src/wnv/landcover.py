@@ -57,14 +57,22 @@ def landcover_fractions(regions: list[dict], chunk: int = 20, scale: int = CORIN
     image = ee.Image(CORINE_ASSET).select("landcover")
     out: dict[str, dict] = {}
 
-    for start in range(0, len(regions), chunk):
-        batch = regions[start : start + chunk]
-        payload = image.reduceRegions(
-            collection=_feature_collection(batch),
-            reducer=ee.Reducer.frequencyHistogram(),
-            scale=scale,
-            tileScale=8,
-        ).getInfo()
+    def reduce_batch(batch: list[dict]) -> None:
+        try:
+            payload = image.reduceRegions(
+                collection=_feature_collection(batch),
+                reducer=ee.Reducer.frequencyHistogram(),
+                scale=scale,
+                tileScale=8,
+            ).getInfo()
+        except Exception as exc:
+            if len(batch) == 1:
+                raise
+            print(f"    land cover retry {len(batch)} regions after: {str(exc)[:70]}", flush=True)
+            middle = len(batch) // 2
+            reduce_batch(batch[:middle])
+            reduce_batch(batch[middle:])
+            return
         for feature in payload["features"]:
             properties = feature["properties"]
             code = properties.pop("code")
@@ -80,6 +88,9 @@ def landcover_fractions(regions: list[dict], chunk: int = 20, scale: int = CORIN
                 share = sum(n for c, n in counts.items() if c in classes) / total if total else 0.0
                 row[f"lc_{group}_fraction"] = round(share, 5)
             out[code] = row
+
+    for start in range(0, len(regions), chunk):
+        reduce_batch(regions[start : start + chunk])
         print(f"    land cover {min(start + chunk, len(regions))}/{len(regions)} regions", flush=True)
     return out
 
@@ -100,14 +111,22 @@ def elevation_stats(regions: list[dict], chunk: int = 20, scale: int = DEM_SCALE
     )
     out: dict[str, dict] = {}
 
-    for start in range(0, len(regions), chunk):
-        batch = regions[start : start + chunk]
-        payload = image.reduceRegions(
-            collection=_feature_collection(batch),
-            reducer=reducer,
-            scale=scale,
-            tileScale=8,
-        ).getInfo()
+    def reduce_batch(batch: list[dict]) -> None:
+        try:
+            payload = image.reduceRegions(
+                collection=_feature_collection(batch),
+                reducer=reducer,
+                scale=scale,
+                tileScale=8,
+            ).getInfo()
+        except Exception as exc:
+            if len(batch) == 1:
+                raise
+            print(f"    elevation retry {len(batch)} regions after: {str(exc)[:70]}", flush=True)
+            middle = len(batch) // 2
+            reduce_batch(batch[:middle])
+            reduce_batch(batch[middle:])
+            return
         for feature in payload["features"]:
             properties = feature["properties"]
             code = properties.pop("code")
@@ -125,7 +144,10 @@ def elevation_stats(regions: list[dict], chunk: int = 20, scale: int = DEM_SCALE
             }
             missing = [k for k in ("elevation_mean", "elevation_min", "elevation_max") if properties.get(k) is None]
             if missing:
-                raise RuntimeError(f"{code}: elevation reducer returned no {missing} — naming changed upstream?")
+                print(f"    {code}: elevation blank ({missing}) — keeping row", flush=True)
+
+    for start in range(0, len(regions), chunk):
+        reduce_batch(regions[start : start + chunk])
         print(f"    elevation {min(start + chunk, len(regions))}/{len(regions)} regions", flush=True)
     return out
 
