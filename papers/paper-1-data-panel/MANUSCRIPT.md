@@ -1069,7 +1069,7 @@ depends on whether the capture budget is held fixed when Germany is removed.
 ## Data and code availability
 
 The panel, the model frame, the frozen metrics and every table are released in the project
-repository at https://github.com/darylfung96/west-nile-europe-panel under version v1.0.0, with a
+repository at https://github.com/darylfung96/west-nile-europe-panel under version v1.0.1, with a
 SHA-256 digest for each released file and a codebook for every column. Release follows the FAIR
 principles [@fair2016; @fair2022; @rdm2024], and the case for open data and code alongside a
 paper is well made [@opensci2021; @repro2007; @repro2025]. The release holds five data files,
