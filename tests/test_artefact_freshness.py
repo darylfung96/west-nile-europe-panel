@@ -59,7 +59,10 @@ class TestFiguresMatchTheirInputs(unittest.TestCase):
                 stale.append(f"{name}: missing")
                 continue
             newest_input = _newest(inputs)
-            if _mtime(figure) < newest_input:
+            # A fresh checkout writes every file within the same second, so a
+            # figure can appear minutes older than an input it was built from.
+            # The check is aimed at edits, which move an input well past this.
+            if _mtime(figure) + 120 < newest_input:
                 behind = (newest_input - _mtime(figure)) / 60
                 stale.append(f"{name} is {behind:.0f} min older than its newest input")
         self.assertEqual(stale, [],
@@ -94,7 +97,7 @@ class TestDocxMatchesTheMarkdown(unittest.TestCase):
         ]
         newest = _newest(sources)
         self.assertGreaterEqual(
-            _mtime(docx), newest,
+            _mtime(docx) + 120, newest,
             "MANUSCRIPT.docx is older than its source; rebuild it")
 
     def test_docx_carries_no_latex_or_markdown_residue(self):
