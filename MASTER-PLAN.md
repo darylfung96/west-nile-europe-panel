@@ -1,7 +1,7 @@
 # Master Plan — West Nile Virus in Europe
 
-**Status:** Active. Plans complete for all three papers; execution begins October 2026.
-**Last updated:** 12 October 2026.
+**Status:** Active. One manuscript, retitled 2026-11-19; adversarial review closed 2026-11-20.
+**Last updated:** 20 November 2026.
 **Audience:** anyone joining or reviewing the programme — supervisor, clinician, new collaborator, future session.
 
 ---
@@ -21,7 +21,14 @@ West Nile virus is spreading northward in Europe and every summer poses the same
 
 ---
 
-## 3. The three papers
+## 3. The paper
+
+**Superseded structure.** The three-paper split below was retired on 2026-11-19. The panel,
+the two-part model and the country transfer test now form one manuscript targeted at
+*Epidemics*, because the model result cannot be stated honestly without the panel's status
+column and the transfer test cannot be read without the pooled metric it qualifies. The table
+is kept as the record of what each strand contributed; nowcasting is excluded from the
+manuscript and continues as a separate follow-on.
 
 | | **Paper 1 — The Data Panel** | **Paper 2 — Transferability** | **Paper 3 — Nowcasting** |
 |---|---|---|---|

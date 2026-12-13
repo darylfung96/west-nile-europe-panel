@@ -5,6 +5,8 @@
 **Status:** Planning complete; real-data work can start immediately. The public Farooq & Semenza panel (2007–2024) is available now, so the framework runs on real data before the Paper 1 panel lands (target December 2026). A synthetic prototype of the experiment framework already exists and runs.
 **Deliverables:** one peer-reviewed publication, one public code repository, one preprint.
 **Target journals:** *GeoHealth* or *One Health* (primary); *BMC Infectious Diseases*; *The Lancet Regional Health – Europe* (ambitious).
+**Companion plan:** `PLAN-COUNT-MODEL.md` covers the count outcome with a hurdle negative binomial on the Paper 1 panel.
+
 **Scoop risk:** medium — a Greek research group (EYWA/NOA, XAI risk models) is active in adjacent space; preprint as soon as results exist.
 
 ---
@@ -66,6 +68,7 @@ The sandbox at `sandbox/` already implements the full framework on synthetic dat
 | 7 | Fixed surveillance budget | What fraction of affected regions are captured ranking by predicted risk at 10/20/30/40 % capacity? |
 | 8 | Feature importance (permutation) | Which environmental, water, demographic and history features carry transferable signal? |
 | 9 | **Label-quality experiment (new)** | Same models evaluated against final labels vs as-reported labels; quantify the optimism gap |
+| 10 | **Count outcome (new, companion plan)** | Hurdle negative binomial on the Paper 1 panel, 2016–2021 → 2022–2023; secondary to the presence headline. Design: [PLAN-COUNT-MODEL](PLAN-COUNT-MODEL.md) |
 
 **Models:** logistic regression (interpretable baseline), random forest, HistGradientBoosting (current prototype); optionally add XGBoost/LightGBM for comparability with the published European literature. All probabilities calibrated (isotonic or Platt), because the surveillance-budget experiment depends on well-calibrated risk ranking.
 

@@ -1,51 +1,37 @@
-# Active — Paper 1 kickoff (as of 2026-10-13)
+# Active — Paper 1 and Europe panel (as of 2026-11-11)
 
 Current workstream state. **This is the single canonical list of next actions**; other documents point here rather than repeating it. Update or replace when the phase moves on.
 
 ## Where we are
 
-- **Repository organised for execution** (2026-10-12): data tiers
-  (`raw/` versioned, `interim/` and `processed/` regenerable), `src/wnv/` package,
-  `scripts/`, `tests/`, `docs/architecture.md`, memory collection `west-nile`.
-- **Working code**: `src/wnv/vintages.py` parses the archived ECDC weekly
-  snapshots; `make test` passes 8/8 (including the revision reproduction);
-  `make extract` rebuilds `data/interim/vintages_long.csv`.
-- **Archive current to 13 October 2026** (2026-10-13): `scripts/harvest_ecdc_vintages.py`
-  holds the live capture and the Wayback backfill (which found no further weeks);
-  the parser handles every page layout since 2024, including empty early-season
-  weeks. Capture is **on demand, not scheduled** (decision 2026-10-13) — off-season
-  captures repeat a frozen table, so only in-season weeks add information. The live
-  fetch needed a `certifi` CA bundle: macOS's bundle predates ECDC's 2025
-  intermediate ([21-ecdc-access](21-ecdc-access.md)). Inventory: `data/README.md`.
-- **Plans**: complete for all three papers; numbering settled 2026-10-09
-  (Paper 1 panel, Paper 2 transferability, Paper 3 nowcasting).
-- **Real data secured without a request** (2026-10-12): the ECDC Atlas REST API
-  exports NUTS3 × week CSV; the weekly app covers 2021–2026; the public Farooq &
-  Semenza panel (2007–2024) is usable immediately. The data request is dropped.
-  The official archive is now **harvested**: 117 snapshots (2016-W41 → 2020-W49),
-  863,130 rows, cumulative-within-season counts plus a categorical memory that
-  reaches back to 2011 ([21-ecdc-access](21-ecdc-access.md)).
-- **All three accounts live and verified** (2026-10-13): Zenodo (HTTP 200), CDS
-  (ERA5-Land licence accepted; test download succeeded), Earth Engine (project
-  `westnile`, registered; Global Surface Water zonal statistics return).
-- **The Italy × 2024 slice is built** (2026-10-13): 107 NUTS3 regions joined to
-  population and age structure, water, land cover and terrain, climate (season
-  **and** ISO week) and vegetation, with **zero unmatched keys**; 38 regions
-  (36 %) were affected in 2024. Columns, validation and the first-look signal:
-  [42-methods-panel](42-methods-panel.md).
-- **Scope approved** (2026-10-12): `papers/paper-1-data-panel/SCOPE.md` signed
-  by the programme lead; supervisor's counter-signature pending and not blocking.
-  The five decisions plus the modelling target and forecast-date rule are frozen.
+- **Europe panel built** (2026-11-02): 1,514 areas in 37 countries, 2016–2026, 16,654 rows. 6,991 rows have a binary outcome; 6,001 have a known total case count (801 positive, 5,200 zero). Files are organised under `data/interim/europe/`; start with the [file guide](../data/interim/europe/README.md).
+- **First feature screen done** (2026-11-02): spring and summer temperature lead; rice and summer water follow. The result is descriptive, not a model. Report: [44-europe-panel-progress](44-europe-panel-progress.md); build detail: [43-europe-panel](43-europe-panel.md).
+- **Coverage is uneven:** 8,667 rows are countries outside that year's report, 6,807 are true zeros, 184 are 2024 cases without counts, and 195 are incomplete 2026 counts.
+- **Paper plans and scope are complete**; the supervisor's counter-signature is pending and does not block analysis.
+- **Tests pass 40/40**, including the Europe panel, the hurdle model and the feature frame.
+- **Count model built and first results in** (2026-11-11): hurdle negative binomial on 3,379 training rows, scored on 1,413 headline rows. Deviance 3.58 against 4.73 for the best simple rule, AUC 0.908, capture at 20% 0.940. It loses to carry-forward on log1p error (0.241 against 0.187), so gate G3 is partial. Design: [PLAN-COUNT-MODEL](../papers/paper-2-transferability/PLAN-COUNT-MODEL.md); results: [RESULTS-COUNT](../papers/paper-2-transferability/RESULTS-COUNT.md); plain page: [RESULTS-COUNT.html](../papers/paper-2-transferability/RESULTS-COUNT.html).
+
+## Current step
+
+The count model needs its 8-row sensitivity table before the manager memo is worth writing. The model ranks regions well and under-predicts outbreak size, so the open question is whether the level gap is a code fault or a real change between the training and test seasons.
+
+Importance reports three views on one set of test rows: a single-column permutation, exact per-row contributions (`beta_j * (x_ij - mean_j)`, no sampling because both parts are linear on the link scale), and a joint block shuffle that keeps related features together. Temperature leads as a block (0.164 AUC lost, 5 features); land lead alone only because single-column shuffling creates impossible land mixes.
 
 ## Next actions, in order
 
-1. **Collect the supervisor's counter-signature** on `SCOPE.md` (approved by the programme lead 2026-10-12; does not block the build).
-2. **Write the feasibility note** (1–2 pages) — the programme email's opening request: coverage by source and year, the 2011–2014 gap, what ECDC discards, the reporting-date structure, licensing, and the closest published studies. The answers already exist in `SCOPE.md`, the wiki and the log; this compiles them.
-3. **Repeat the slice on a second country.** This is the real test that the joins are not an Italy-only accident: it exercises non-Italian codes and the boundary revisions [23-other-datasets](23-other-datasets.md) documents.
-4. **Close the 2021–2023 hole — the biggest data gap left, and it sits inside the delivery window.** No source captured yet, for outcomes or counts: the Atlas ends in 2020, the app captures begin in 2024, and our own harvest found no earlier app archives. The route exists and is known: ECDC's regional tables (annual epidemiological reports plus the surveillance dashboard's downloads), the same source the published Farooq panel used for 2021–2024 ([23-other-datasets](23-other-datasets.md)). Counts for 2024 are absent from every source we hold, but the annual tables may carry them at region level — part of the same fetch. The binary outcome for 2024 is unaffected either way.
-5. **Settle the three water questions** the column check raised (`make check-slice`; report: `data/interim/italy_2024_schema_check.md`) before the v1 column set freezes: the direct temporary-vs-permanent fractions, terrain/distance wetness, and whether the GSW-only substitution stands.
-6. **Hand the collaborator the public panel**, after the feature-constructibility pass: drop `surveillance_intensity`, keep only constructible features, map the water placeholders to the real columns.
-7. **Resolve the open decisions** — dataset publication status; animal/vector follow-on; collaborator outreach; journals; roles.
+1. **Collect the supervisor's counter-signature** on `SCOPE.md` (programme lead approved 2026-10-12; does not block the build).
+2. **Write the feasibility note** (1–2 pages) with the Europe coverage table, the 2016 start, the missing-count reasons and the first-screen caveats.
+3. **Run the count model's sensitivity table**: drop 2020, drop 2021, balanced panel, no Germany, free offset, water swap, coastal drop, leave-one-country-out.
+4. **Settle the G3 rule** (deviance and capture against log1p error) and record the choice, then **recalibrate the level** on training-only folds or report the under-prediction as a finding.
+5. **Write `METHODS-COUNT.md` and the manager memo** in `papers/paper-2-transferability/manager-brief/`.
+6. **Build a forecast-safe 1 June version**: keep lagged cases, spring climate, static habitat and population; drop concurrent summer climate and NDVI, or replace them with prior-year values.
+7. **Check the remaining data quirks**: 2024 has no counts, 2025 combines confirmed and probable, and 2026 is incomplete. The 11 probable-only rows now carry a count of 1.
+8. **Hand the collaborator the public panel** after the feature pass.
+9. **Resolve the open decisions** below.
+
+## Options under consideration
+
+- **Pre-season rebuild at a frozen issue date — an option to evaluate (user-stated 2026-10-26).** The 2022 and 2024 Italy slices use observed same-season climate and NDVI, so they are descriptive, not forecast-ready. A valid pre-season version would freeze an issue date (for example 1 June), keep lagged cases, spring climate, static habitat and population, replace summer climate with previous-year values or a seasonal forecast, drop `surveillance_intensity`, and split 2017–2021 / 2022 / 2023. This is the next training step to evaluate before Paper 2's real-data run, not a frozen design; the current plan is in [paper-2 PLAN](../papers/paper-2-transferability/PLAN.md).
 
 ## Open decisions
 

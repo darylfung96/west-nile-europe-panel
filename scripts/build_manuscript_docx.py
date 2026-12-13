@@ -246,6 +246,10 @@ def picture(doc, path: Path, text: str, width_cm: float = 15.6) -> None:
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paragraph.paragraph_format.space_before = Pt(8)
     paragraph.paragraph_format.space_after = Pt(2)
+    from PIL import Image
+    px = Image.open(path).size[0]
+    # Never upscale past 300 dpi: a narrow figure keeps its own width.
+    width_cm = min(width_cm, px / 300 * 2.54)
     paragraph.add_run().add_picture(str(path), width=Cm(width_cm))
     caption(doc, text)
 

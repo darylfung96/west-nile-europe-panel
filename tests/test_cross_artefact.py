@@ -187,6 +187,15 @@ class TestIntervalClaimsMatchTheTable(unittest.TestCase):
                     if value is not None and pd.notna(value):
                         stored.add(round(float(value), 3))
                         stored.add(round(float(value), 4))
+        # Leave-one-country-out refits carry their own coefficients, which
+        # section 5.7 uses to show which coefficients survive a change of
+        # training set.
+        loco = RESULTS / "hurdle_loco_coefficients.csv"
+        if loco.exists():
+            table = pd.read_csv(loco)
+            for value in table["estimate"].dropna():
+                stored.add(round(float(value), 3))
+                stored.add(round(float(value), 4))
         text = _manuscript()
         quoted = {float(q.replace("\u2212", "-"))
                   for q in re.findall(r"\u2212\d\.\d{3}", text)}
@@ -204,7 +213,7 @@ class TestCaptionCoverageIsHonest(unittest.TestCase):
         # The coverage map is Figure 3, the third of the data figures: Figures
         # 1 and 2 are the per-season and per-country grids.
         caption = re.search(
-            r"\*\*Figure 3\. Seasons with a published case count[^*]*\*\*([^\n]+)",
+            r"\*\*Figure 3\. Seasons with a reporting status[^*]*\*\*([^\n]+)",
             text)
         self.assertIsNotNone(caption, "the coverage-map caption is gone")
         body = caption.group(1)
@@ -271,7 +280,7 @@ class TestSectionCrossReferencesResolve(unittest.TestCase):
     def test_the_collinearity_rationale_is_in_the_section_that_is_cited(self):
         text = _manuscript()
         match = re.search(
-            r"collinearity reason given in section (\d+\.\d+)", text)
+            r"collinearity reason given in\s+section (\d+\.\d+)", text)
         self.assertIsNotNone(match, "the count-part collinearity pointer is gone")
         cited = match.group(1)
         sections = re.split(r"^### (\d+\.\d+) ", text, flags=re.M)

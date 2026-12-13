@@ -528,3 +528,43 @@ containing zero rather than seven, and two of the four XGBoost contrasts now exc
 favour XGBoost; Spain's leave-one-out capture falls from 0.868 to 0.618; and the fixed-budget
 margin over XGBoost narrows to 0.0035, which is inside the bootstrap interval, so the fixed and
 proportional readings disagree about the model's rank rather than about its ranking quality.
+
+## [2026-12-13] housekeeping | The three sections lose 1,853 words and the figures are redrawn
+
+The Introduction, Results and Discussion ran to 6,482 words against a 4,500 recommendation. They now run
+to 4,629, and the Abstract falls from 199 to 182 words.
+
+The cuts remove restatement rather than evidence. Gone are the accuracy-and-F1 paragraph, the per-country
+capture extremes and within-country AUC detail, the German percentile paragraph, the random-intercept
+rationale, the boosted-model refit paragraph, the resampling paragraph and the closing limitations paragraph.
+Their numbers stay in Tables 2 and S2, in the fixed-budget paragraph and in the limitations.
+
+Three figure defects were fixed. The calibration caption had under-prediction below the identity line; it is
+now above. The paired-difference panel coloured by the sign of the difference rather than by which model the
+sign favours, so the capture contrasts read backwards; it is redrawn and the caption states the rule. The
+coefficient figure's footer cited Table 7 instead of Supplementary Table S5.
+
+The screening figure ranks the binary any-case outcome, which the caption now says; the negative summer-water
+bar is the count association from the 801 published counts, plotted for reference. The Methods sentence that
+called the screen a case-count correlation, and the claim that the pooled window differs in the third decimal,
+were both wrong and are replaced.
+
+The screen file was numbered S3 because a PIT panel sat at S2. That panel went with the distributional
+analysis in comment 3A, the PIT file is removed, and the screen is now S2.
+
+## [2026-12-13] housekeeping | The markdown source catches up with the submission
+
+Twenty paragraphs were replaced and fourteen removed in MANUSCRIPT.md, the abstract swapped for the submission
+version, and the screening definition corrected. Figure captions 5 and 8 in the assembly manifest carry the new
+direction and colour rules.
+
+The withdrawn PIT figure is retired from the source. Its caption entry is gone and the builder expects eight
+figures, which is what the draft now holds.
+
+Four tests moved with the text: the figure count, the abstract phrase, the collinearity pointer, and one regex
+that now tolerates a wrapped line. The suite runs 204 tests and passes.
+
+Verified 2026-12-13: the rebuilt file carries all twenty replacements and none of the fourteen removals.
+
+The draft still runs longer than the submission, 16,222 words against 14,601, because the two were written as
+separate artefacts rather than one generated from the other.

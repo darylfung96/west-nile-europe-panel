@@ -101,6 +101,20 @@ class TestEuropePanel(unittest.TestCase):
         self.assertEqual(sum(1 for row in filled if row["cases_total"] == "0"), 5_200)
         self.assertEqual(sum(1 for row in filled if row["cases_total"] != "0"), 801)
 
+    def test_zero_basis_marks_how_each_absence_was_read(self):
+        # The reviewer's M2: a zero means different things by country-season.
+        # This pins the three values and the mapping back to count_status.
+        panel = read(PANEL)
+        self.assertEqual(len(panel), 16_654)
+        self.assertIn("zero_basis", panel[0])
+        counts = {}
+        for row in panel:
+            counts[row["zero_basis"]] = counts.get(row["zero_basis"], 0) + 1
+        self.assertEqual(counts, {"none": 9_046, "inferred": 6_807, "published": 801})
+        published = [r for r in panel if r["zero_basis"] == "published"]
+        self.assertTrue(all(r["count_status"] in ("total_and_confirmed", "total_only")
+                            for r in published))
+
     @unittest.skipUnless(ENV_2016.exists(), "2016 environment not built")
     def test_environment_covers_every_season_and_region(self):
         for year in range(2016, 2027):

@@ -75,6 +75,14 @@ Crisp, scoped rules. Each rule carries the date it was settled. Project files
   `scripts/freeze_metrics.py`,** which records the reason and the value diff in
   `tests/fixtures/hurdle_metrics_CHANGELOG.md`. Editing it by hand is not the
   route.
+- **Every number in the paper traces to a generated artefact** (inferred
+  from the review round, 2026-11-20). The chain is
+  `build_derived_numbers.py` and `build_review_derived.py` into
+  `derived_numbers.csv`, then the tables, appendices, reference list and
+  assembled manuscript. `tests/test_numbers.py` fails on a quoted value that no
+  generated file stores, which is what caught ten unsourced figures in the
+  review round. Report and dispositions:
+  `papers/paper-1-data-panel/review-report.md`.
 
 ## Data rules
 

@@ -16,7 +16,7 @@ dependencies = []
 
 [project.optional-dependencies]
 panel = ["pandas>=2.2", "pyarrow", "geopandas>=1.0", "rioxarray", "xarray", "cdsapi", "earthengine-api", "requests", "certifi", "h5netcdf", "h5py"]
-models = ["scikit-learn>=1.5", "xgboost", "epinowcast"]
+models = ["scikit-learn>=1.5", "xgboost", "statsmodels>=0.15", "matplotlib", "python-docx"]
 dev = ["pytest>=8", "ruff"]
 
 [tool.setuptools.packages.find]

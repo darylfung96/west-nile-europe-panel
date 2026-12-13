@@ -1,0 +1,70 @@
+# row numbers whose check has passed, one per line
+22 working-tree fig2 sentence fixed, F1a gained a negative clause
+57 working-tree fig2 no longer claims rejected pairs are marked
+15 working-tree checked: the 158 rows are 2025, all 195 incomplete rows are 2026
+16 working-tree 996 verified as 2026 covered rows, 801 split into 777 and 24
+32 working-tree abstract statuses sum to 16,654
+2 working-tree zero_basis is in labels.csv and the panel, pinned by test_zero_basis_marks_how_each_absence_was_read
+64 working-tree section 3.1 reads the six statuses as 801 published, 6,807 inferred zero and 9,046 with no count
+30 working-tree Appendix B.1 now reads larger means more overdispersed
+13 working-tree Table 6 names the three cities and 5.6 explains why dispersion is unchanged
+25 working-tree the interval claim is now scoped to the three metrics it lists
+17 working-tree the cluster sentence now names 16 of the 19 frame countries
+18 working-tree the headline criterion is the 2022 source; Austria has 35 covered rows in 2022 and no 2023 record
+19 working-tree the 252 unscored rows, 18 positives and 64 cases agree with the frame
+20 working-tree checked: no sentence claims Germany returns a zero in every season
+24 working-tree checked: the six non-separated contrasts are the twenty minus fourteen, and two are XGBoost
+27 working-tree section 6 now names both reasons the offset is kept, so it agrees with section 5.6
+28 working-tree accuracy is pointed at section 5.5 rather than Table 3
+31 working-tree Table 7 already marks summer temperature as not entered
+39 working-tree all five highlights are 63 to 79 characters, under the 85 limit
+40 working-tree the abstract is 250 words and keeps every status count
+44 working-tree the release URL returns 200 and origin/main is at 3b860fe
+37 working-tree the odds ratio is stated per standard deviation, and the coefficient matches
+38 working-tree the vector sentence drops the American species and the crow report
+43 working-tree climate.py line 40 sets spring to months 4 and 5, so April to May is correct
+46 working-tree the sentence now claims completeness assessments, which is what refs 78 to 82 show
+53 working-tree all 112 DOIs return responseCode 1 from the handle API, gated by make doi-check
+42 working-tree five self-evaluative phrases replaced, no honest remains in the body
+47 working-tree the transfer sentence already scopes 99 and 100 to other applied fields
+48 working-tree gen2003 now supports a variance correction, not a bound
+49 working-tree strobl2007 carries the bias claim and olden2004 the measure-choice claim
+50 working-tree checked: hurdle2012 is a hurdle Poisson estimation paper, so ref 70 fits
+51 working-tree the sentence now claims a paired bootstrap and names the unit separately
+21 working-tree fig1 title and legend now say coverage, not published counts
+56 working-tree fig1 shade records seasons covered, and the words match the caption
+58 working-tree fig3 carries the Spearman title and reads outcome in both legend entries
+23 working-tree fig8 top tenth now reads 0.57 predicted against 0.70 observed, which matches the text
+59 working-tree fig4 bars carry their bootstrap 95% intervals and the axis fits them
+60 working-tree fig8 bins are equal-count tenths with Wilson intervals, left axes start at 1
+62 working-tree fig7 colours by whether the interval excludes zero, and Part A carries intervals
+63 working-tree §4.2 reports the truncated refit on the same 418 rows: alpha 0.8378 to 4.0065, fitted mean 9.0877 to 5.4782 against an observed 6.4139
+55 working-tree the Science News DOI returns the matching Crossref title, aged 2026-10-20
+1 working-tree section 4.2 reports the truncation comparison from hurdle_truncated.csv: alpha 0.8378 to 4.0065 and fitted mean 9.0877 to 5.4782
+4 working-tree Table 2 prints a variance inflation factor per feature, largest 10.1 on mean elevation
+33 working-tree equation 5 already prints log[pi/(1-pi)] and gamma times log(P/Pbar)
+34 working-tree equation 7 states y log y is zero at y=0, justifies the floor, and gives the ordering without persistence
+35 working-tree equation 10 states that ties break by region code and says where that matters
+36 working-tree section 4.7 reports 458 distinct regions per draw, the fixed budget, the all-400 presence draws, the 34 unusable count draws and the missing multiplicity adjustment
+52 working-tree Field and Welsh plus Cameron 2008 replace the bare Efron cite for clustered resampling
+54 working-tree Erazo 2024 and the two cluster-bootstrap sources added, all three resolved today
+12 working-tree occurrence and recurrence now carry the Pekel definitions in codebook, schema and prose
+7 working-tree the elasticity is 0.357 with interval 0.159 to 0.556, and the free variant predicts 0.5880 against 1.2385
+71 working-tree scripts/report_elasticity.py writes the interval and the level, wired to make elasticity
+14 working-tree abstract no longer claims ranking skill is separated, and the persistence sentence now carries all three contrasts
+68 working-tree log score and ranked probability score computed for three models, reported in 5.2
+5 working-tree Table 7 prints intervals instead of p-values, and no cell set is called not stored
+6 working-tree section 5.7 reports which coefficients survive the eight refits, and the LOCO script stores all of them
+3 working-tree capture is reported at every budget from 5% to 50%, pooled and within country
+29 working-tree Appendix B.3 gives the calibration slope its own formula and points the Brier score at equation 11
+26 working-tree no table prints a nominal p-value, so nothing contradicts the interval reading
+10 working-tree Moran's I is reported at three neighbour counts, and a neighbour lag enters Part A with an interval
+69 working-tree scripts/run_spatial.py writes both, wired to make spatial
+65 working-tree capture is reported pooled and within country at ten budgets, with the area under the curve
+61 working-tree section 5.7 reports a per-country skill panel, since a mixed model would not converge
+67 working-tree the random-intercept model is reported as failing to converge, with the shrinkage arithmetic that replaces it
+11 working-tree section 4.5 names count:poisson, so the comparator claim can be checked against the code
+9 working-tree four rolling-origin refits are reported, with the per-season spread and the boosted model's lead in three of four
+66 working-tree scripts/run_rolling_origin.py refits both parts and the comparator per origin, wired to make rolling-origin
+8 working-tree section 5.2 reports F1 at the fixed 145 and 138 region budget and Figure 5 shows the PIT
+41 working-tree each objective is one source line, so Word wraps it at the margin instead of making an unnumbered paragraph

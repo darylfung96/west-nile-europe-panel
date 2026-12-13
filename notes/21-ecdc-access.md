@@ -118,20 +118,22 @@ region_name, num_value, txt_value`.
   `NumberOfProbableCases`). It holds the **current season only** — no season or week
   field — but it answers queries directly, so a live capture can read counts from the
   service instead of scraping the rendered page (found 2026-10-14).
-- **The 2021–2023 route**: ECDC's own regional tables — annual epidemiological
-  reports plus the surveillance dashboard's downloadable data — are the source the
-  published Farooq & Semenza panel drew on for 2021–2024 ([23](23-other-datasets.md)
-  records it in their words). Capturing them closes both the outcome and the count
-  hole at once.
+- **The 2021–2023 tables, now fetched (2026-10-25)**: the 2021 xlsx, 2022 csv
+  and 2023 xlsx are in `data/raw/ecdc_annual/`; `make annual` parses them into
+  `data/interim/ecdc_annual_long.csv` (302 region-season rows: NUTS3, GAUL1 for
+  Serbia, one country-level Cypriot row). The 2015 and 2011–2014 historical
+  tables are area/prefecture-level, not NUTS3, so they are not ingested; no
+  region-level 2024 table was found. Verified 2026-10-25: `make test` passes
+  15/15 and `make annual` rebuilds 302 rows.
 
 ## What the data can and cannot support
 
-- **Where outcomes and counts come from.** Binary outcomes: the Atlas for
-  **2016–2020**, the app captures for **2024–2026**. Counts: the Atlas API runs
-  **2016-W41 → 2020** (its 2015 datasets exist but are empty shells — verified
-  against the dataset list 2026-10-14), the app captures from **2025** (2024
-  carries no numeric columns). **2021–2023 has no source at all yet**, and it sits
-  inside the delivery window — the route is below.
+- **Where outcomes and counts come from.** Outcomes: the Atlas for **2016–2020**,
+  the annual tables for **2021–2023**, the app captures for **2024–2026**. Counts:
+  the Atlas API runs **2016-W41 → 2020** (its 2015 datasets exist but are empty
+  shells), the annual tables for **2021–2023**, the app captures from **2025**
+  (2024 carries no numeric columns). 2015 and 2011–2014 are area-level only;
+  2024 counts are absent.
 - Region-level counts are **cumulative per season**, not tabulated by week of
   illness onset — so region-level work targets season totals, and week-level
   triangles are a country-level exercise (see [40-methods-nowcasting](40-methods-nowcasting.md)).

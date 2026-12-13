@@ -9,90 +9,60 @@ model-attribution error is caught rather than merely a missing number.
 
 | Metric | Hurdle, climate + land cover | XGBoost count model | Hurdle, climate only | Persistence | Country rate × regional population | Country historic mean |
 |---|---|---|---|---|---|---|
-| Poisson deviance (lower is better) | 3.5757 | 3.2616 | 4.8971 | 8.9231 | 4.7268 | 5.3479 |
-| log1p MAE (lower is better) | 0.2412 | 0.2350 | 0.2979 | 0.1872 | 0.3396 | 0.3824 |
-| Count MAE (lower is better) | 1.2863 | 1.1205 | 1.4815 | 1.3878 | 1.4439 | 1.5037 |
-| Capture@20% (higher is better) | 0.9404 | 0.9363 | 0.8615 | 0.7208 | 0.7743 | 0.5744 |
-| AUC (higher is better) | 0.9077 | not stored | 0.8626 | not stored | not stored | not stored |
-| Brier score (lower is better) | 0.0826 | not stored | 0.1042 | not stored | not stored | not stored |
-| Calibration slope (1.0 is ideal) | 1.1530 | 2.7184 | 1.0192 | 0.3853 | 1.2131 | 1.1888 |
+| Poisson deviance (lower is better) | 3.5785 | 3.2616 | 4.9684 | 8.9231 | 4.7268 | 5.3479 |
+| log1p MAE (lower is better) | 0.2486 | 0.2350 | 0.3090 | 0.1872 | 0.3396 | 0.3824 |
+| Count MAE (lower is better) | 1.3482 | 1.1205 | 1.5802 | 1.3878 | 1.4439 | 1.5037 |
+| Capture@20% (higher is better) | 0.9421 | 0.9363 | 0.8676 | 0.7208 | 0.7743 | 0.5744 |
+| AUC (higher is better) | 0.9077 | 0.9017 | 0.8626 | 0.6997 | 0.8630 | 0.8270 |
+| Brier score (lower is better) | 0.0826 | 0.0772 | 0.1042 | 0.1018 | 0.1334 | 0.1677 |
+| Calibration slope (1.0 is ideal) | 1.1291 | 2.7184 | 0.9388 | 0.3853 | 1.2131 | 1.1888 |
 
 **Germany excluded.** 611 rows. Germany supplies 802 of the 1,413 rows but only 22 of the 1,750 cases.
 
 | Metric | Hurdle, climate + land cover | XGBoost count model | Hurdle, climate only | Persistence | Country rate × regional population | Country historic mean |
 |---|---|---|---|---|---|---|
-| Poisson deviance (lower is better) | 8.0423 | 7.2926 | 11.0804 | 20.2642 | 10.6860 | 12.0750 |
-| log1p MAE (lower is better) | 0.5193 | 0.4561 | 0.6555 | 0.3995 | 0.7435 | 0.8405 |
-| Count MAE (lower is better) | 2.9219 | 2.4883 | 3.3800 | 3.1538 | 3.2830 | 3.4196 |
-| Capture@20% (higher is better) | 0.7076 | 0.8039 | 0.5398 | 0.7166 | 0.4793 | 0.2657 |
-| AUC (higher is better) | 0.8393 | not stored | 0.7024 | not stored | not stored | not stored |
-| Brier score (lower is better) | 0.1649 | not stored | 0.2145 | not stored | not stored | not stored |
+| Poisson deviance (lower is better) | 8.0438 | 7.2926 | 11.2361 | 20.2642 | 10.6860 | 12.0750 |
+| log1p MAE (lower is better) | 0.5417 | 0.4561 | 0.6848 | 0.3995 | 0.7435 | 0.8405 |
+| Count MAE (lower is better) | 3.0710 | 2.4883 | 3.6116 | 3.1538 | 3.2830 | 3.4196 |
+| Capture@20% (higher is better) | 0.6869 | 0.8039 | 0.5131 | 0.7166 | 0.4793 | 0.2657 |
+| AUC (higher is better) | 0.8393 | 0.8250 | 0.7024 | 0.6965 | 0.7144 | 0.6330 |
+| Brier score (lower is better) | 0.1649 | 0.1520 | 0.2145 | 0.2040 | 0.2825 | 0.3606 |
 | Calibration slope (1.0 is ideal) | not stored | not stored | not stored | not stored | not stored | not stored |
 
 **Italy and Greece only.** 318 rows. Both countries are in training, so this holds out seasons, not countries.
 
 | Metric | Hurdle, climate + land cover | XGBoost count model | Hurdle, climate only | Persistence | Country rate × regional population | Country historic mean |
 |---|---|---|---|---|---|---|
-| Poisson deviance (lower is better) | 13.0748 | 12.0555 | 19.4537 | 33.0080 | 18.6831 | 20.9695 |
-| log1p MAE (lower is better) | 0.7005 | 0.5351 | 0.9440 | 0.5045 | 0.9687 | 1.0870 |
-| Count MAE (lower is better) | 4.5113 | 3.9355 | 5.6548 | 5.3805 | 5.2693 | 5.4403 |
-| Capture@20% (higher is better) | 0.6304 | 0.7684 | 0.4375 | 0.6974 | 0.2980 | 0.2169 |
-| AUC (higher is better) | 0.8295 | not stored | 0.5556 | not stored | not stored | not stored |
-| Brier score (lower is better) | 0.1854 | not stored | 0.2840 | not stored | not stored | not stored |
+| Poisson deviance (lower is better) | 13.1656 | 12.0555 | 19.8633 | 33.0080 | 18.6831 | 20.9695 |
+| log1p MAE (lower is better) | 0.7339 | 0.5351 | 0.9920 | 0.5045 | 0.9687 | 1.0870 |
+| Count MAE (lower is better) | 4.7573 | 3.9355 | 6.0738 | 5.3805 | 5.2693 | 5.4403 |
+| Capture@20% (higher is better) | 0.6209 | 0.7684 | 0.4079 | 0.6974 | 0.2980 | 0.2169 |
+| AUC (higher is better) | 0.8295 | 0.8575 | 0.5556 | 0.7508 | 0.6012 | 0.4623 |
+| Brier score (lower is better) | 0.1854 | 0.1432 | 0.2840 | 0.1945 | 0.3350 | 0.4424 |
 | Calibration slope (1.0 is ideal) | not stored | not stored | not stored | not stored | not stored | not stored |
 
 ## Who wins each metric, pooled view
 
-- **Poisson deviance (lower is better)** — XGBoost count model 3.2616; Hurdle, climate + land cover 3.5757; Country rate × regional population 4.7268; Hurdle, climate only 4.8971; Country historic mean 5.3479; Persistence 8.9231
-- **log1p MAE (lower is better)** — Persistence 0.1872; XGBoost count model 0.2350; Hurdle, climate + land cover 0.2412; Hurdle, climate only 0.2979; Country rate × regional population 0.3396; Country historic mean 0.3824
-- **Count MAE (lower is better)** — XGBoost count model 1.1205; Hurdle, climate + land cover 1.2863; Persistence 1.3878; Country rate × regional population 1.4439; Hurdle, climate only 1.4815; Country historic mean 1.5037
-- **Capture@20% (higher is better)** — Hurdle, climate + land cover 0.9404; XGBoost count model 0.9363; Hurdle, climate only 0.8615; Country rate × regional population 0.7743; Persistence 0.7208; Country historic mean 0.5744
-- **AUC (higher is better)** — Hurdle, climate + land cover 0.9077; Hurdle, climate only 0.8626
-- **Brier score (lower is better)** — Hurdle, climate + land cover 0.0826; Hurdle, climate only 0.1042
-- **Calibration slope (1.0 is ideal)** — XGBoost count model 2.7184; Country rate × regional population 1.2131; Country historic mean 1.1888; Hurdle, climate + land cover 1.1530; Hurdle, climate only 1.0192; Persistence 0.3853
+- **Poisson deviance (lower is better)** — XGBoost count model 3.2616; Hurdle, climate + land cover 3.5785; Country rate × regional population 4.7268; Hurdle, climate only 4.9684; Country historic mean 5.3479; Persistence 8.9231
+- **log1p MAE (lower is better)** — Persistence 0.1872; XGBoost count model 0.2350; Hurdle, climate + land cover 0.2486; Hurdle, climate only 0.3090; Country rate × regional population 0.3396; Country historic mean 0.3824
+- **Count MAE (lower is better)** — XGBoost count model 1.1205; Hurdle, climate + land cover 1.3482; Persistence 1.3878; Country rate × regional population 1.4439; Country historic mean 1.5037; Hurdle, climate only 1.5802
+- **Capture@20% (higher is better)** — Hurdle, climate + land cover 0.9421; XGBoost count model 0.9363; Hurdle, climate only 0.8676; Country rate × regional population 0.7743; Persistence 0.7208; Country historic mean 0.5744
+- **AUC (higher is better)** — Hurdle, climate + land cover 0.9077; XGBoost count model 0.9017; Country rate × regional population 0.8630; Hurdle, climate only 0.8626; Country historic mean 0.8270; Persistence 0.6997
+- **Brier score (lower is better)** — XGBoost count model 0.0772; Hurdle, climate + land cover 0.0826; Persistence 0.1018; Hurdle, climate only 0.1042; Country rate × regional population 0.1334; Country historic mean 0.1677
+- **Calibration slope (1.0 is ideal)** — XGBoost count model 2.7184; Country rate × regional population 1.2131; Country historic mean 1.1888; Hurdle, climate + land cover 1.1291; Hurdle, climate only 0.9388; Persistence 0.3853
 
 ## Where the model loses
 
-- Poisson deviance: hurdle 3.5757 against XGBoost count model 3.2616 — loses.
-- Count MAE: hurdle 1.2863 against XGBoost count model 1.1205 — loses.
-- log1p MAE against XGBoost: hurdle 0.2412 against XGBoost count model 0.2350 — loses.
-- log1p MAE against persistence: hurdle 0.2412 against Persistence 0.1872 — loses.
-- Capture@20% with Germany removed: hurdle 0.7076 against persistence 0.7166 and XGBoost 0.8039 — the model is third of three.
+- Poisson deviance: hurdle 3.5785 against XGBoost count model 3.2616 — loses.
+- Count MAE: hurdle 1.3482 against XGBoost count model 1.1205 — loses.
+- log1p MAE against XGBoost: hurdle 0.2486 against XGBoost count model 0.2350 — loses.
+- log1p MAE against persistence: hurdle 0.2486 against Persistence 0.1872 — loses.
+- Capture@20% with Germany removed: hurdle 0.6869 against persistence 0.7166 and XGBoost 0.8039 — the model is third of three.
 
 ## Provenance
 
-- Rows: 235.
+- Rows: 284.
 - Frame hash (`data_hash`): 389d1eee90dbeaa4 — SHA-256 over `code, season, y, split`.
-- Code hash (`code_hash`): 7ce116fd20e98f98 — SHA-256 over `src/wnv/models/*.py`.
+- Code hash (`code_hash`): 66866fff0c70c365 — SHA-256 over `src/wnv/models/*.py`.
 - Fixture: `tests/fixtures/hurdle_metrics_frozen.csv`, committed because `data/interim/` is not.
 - Regenerate with `make numbers`; check with `make test`.
-
-## Decision: the 40% level under-prediction is reported, not recalibrated
-
-The model predicts a mean of 0.7467 cases per region-season where 1.2385 occurred, a ratio of
-0.603. Recalibrating it would need a scale factor, and none of the three candidates below recovers one,
-because each is estimated from seasons that differ in size.
-
-**A scale fitted on training-only folds does not recover the right number.** Fitting on 2016-2017
-and calibrating on 2020-2021 gives a scale of 0.3586; fitting on 2018-2019 and calibrating on the
-two shoulder seasons gives 1.3967; fitting on all but 2020-2021 gives 0.3846. The three estimates
-bracket the identity and disagree by a factor of 3.9. The 2020-2021 window is a COVID reporting
-trough, so a calibration fold chosen there teaches the model to predict lower, not higher.
-
-**The oracle scale would fix deviance and break three other metrics.** Rescaling the test
-predictions by the true ratio, 1.6586, is not available in practice, but it bounds the value of a
-perfect fix. Deviance falls from 3.5757 to 3.3076, a gain of 7.5%. In the same move log1p MAE rises
-from 0.2412 to 0.2664, count MAE rises from 1.2863 to 1.4811, and capture is unchanged at 0.9404
-because a monotone rescale cannot reorder regions. So even a perfect level correction buys one
-metric and loses two.
-
-**The bias has a stated cause that is a finding in its own right.** Training prevalence is 0.1237
-(418 of 3,379) against test prevalence 0.1465 (207 of 1,413). The model learns 2016-2021 and is
-scored on 2022-2023, which were larger years. A model that could see 2022 coming would not be a
-fair test of a 2021 forecast.
-
-**Decision:** report the bias alongside its cause and leave the predictions unscaled, because the
-only correction that fixes the level would need the test years to estimate. Recorded here because the plan
-required the choice and the two deviance values that decided it: 3.5757 unscaled against 3.3076
-under the unavailable oracle, a 7.5% relative gain that costs 0.025 on log1p MAE and 0.195 on
-count MAE.

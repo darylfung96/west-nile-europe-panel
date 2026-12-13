@@ -42,10 +42,16 @@ def near(a: str, b: str, window: int = 400) -> tuple[bool, str]:
     return False, f"{b!r} not near {a!r}"
 
 
+
+
+def requires_and_retracts(needle: str, retracted: str) -> tuple[bool, str]:
+    """The corrected sentence is present and the withdrawn number is gone."""
+    ok, detail = has(needle)
+    return (ok and retracted not in BOTH, f"{detail}; {retracted} absent")
 CHECKS: list[tuple[str, str, tuple[bool, str]]] = [
     # A
     ("A1", "roster frame over 16 countries, prevalence and capture reported",
-     has("0.1099", "0.9420", "roster")),
+     has("0.1075", "0.9499", "roster")),
     ("A2", "six count statuses and provenance recorded",
      has("observed_zero", "not_covered", "no_counts", "incomplete_season")),
     ("A3", "2024 CSV retrieved and inspected",
@@ -79,8 +85,10 @@ CHECKS: list[tuple[str, str, tuple[bool, str]]] = [
     ("C6", "contemporary benchmark cited",
      has("Pappa")),
     # D
-    ("D1", "2025 held-out season",
-     has("5.0573")),
+    ("D1", "2025 evaluation removed, 2024 lag missing",
+     # Superseded 2026-12-12: the 2025 block predicted from a 2024 lag that the
+     # panel does not hold, so the review's held-out season was withdrawn.
+     requires_and_retracts("not used for fitting or scoring", "5.0573")),
     ("D2", "matched environmental comparison",
      has("4.0995")),
     ("D3", "both seasons reported separately",
@@ -109,13 +117,15 @@ CHECKS: list[tuple[str, str, tuple[bool, str]]] = [
      has("1,187", "1,750")),
     # F
     ("F1a", "figure 2 caption matches the graphic",
-     has("each candidate against the outcome")),
+     (has("each candidate against the outcome")
+      and not re.search(r"rejected pairs marked", BOTH),
+      'caption present and no "rejected pairs marked"')),
     ("F1b", "figure 5 caption names pi",
      has("Poisson recode of the expected count")),
     ("F1c", "German zeros stated correctly",
      has("only 11 of them carry a count in 2022")),
     ("F1d", "test-year exclusions reconciled",
-     has("Austria and Slovakia leave")),
+     has("Austria is absent from the 2023 source")),
     ("F1e", "table 7 p-values described as nominal",
      near("nominal", "country-bootstrap")),
     ("F1f", "repository identifier cited, no DOI invented",

@@ -53,8 +53,8 @@ LC = {
 }
 
 WATER = {
-    "gsw_occurrence": "Water present at least once",
-    "gsw_recurrence": "Water present most years",
+    "gsw_occurrence": "Water present in most months",
+    "gsw_recurrence": "Water returns in most years",
     "gsw_seasonality": "Seasonal water",
     "summer_water_km2": "Summer water area",
     "summer_water_std": "Summer water variation",

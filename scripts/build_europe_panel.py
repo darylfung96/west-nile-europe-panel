@@ -50,7 +50,7 @@ ENV_FIELDS = [
 LABEL_FIELDS = [
     "affected", "affected_final", "cases_total", "cases_confirmed",
     "first_reported", "label_source", "label_status", "label_complete",
-    "count_status",
+    "count_status", "zero_basis",
 ]
 OUT_FIELDS = [
     "code", "name", "country", "country_name", "season",
@@ -67,7 +67,7 @@ OUT_FIELDS = [
     "jjas_rh_mean", "jjas_wind_mean", "spring_ndvi_mean", "jjas_ndvi_mean",
     "affected", "affected_final", "cases_total", "cases_confirmed",
     "first_reported", "label_source", "label_status", "label_complete",
-    "count_status",
+    "count_status", "zero_basis",
 ]
 FILLED_FIELDS = [field for field in OUT_FIELDS if field != "cases_total"] + ["cases_total"]
 

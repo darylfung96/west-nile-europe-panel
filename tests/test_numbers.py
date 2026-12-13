@@ -107,6 +107,47 @@ class TestFixture(unittest.TestCase):
         self.assertLess(f, c)
 
 
+class TestWorkedArithmetic(unittest.TestCase):
+    """The four numbers the prose works out by hand, recomputed from the predictions."""
+
+    @classmethod
+    def setUpClass(cls):
+        pred = pd.read_csv(ROOT / "data" / "interim" / "europe" / "results" /
+                           "count-model" / "hurdle_predictions.csv")
+        pred = pred[pred["model"] == "F"]
+        cls.y = pred["y_obs"].to_numpy(float)
+        cls.mu = pred["y_hat"].to_numpy(float)
+
+    def test_the_deviance_example_is_the_row_the_text_names(self):
+        import math
+        y, mu = 217.0, 7.9358
+        first = y * math.log(y / mu)
+        self.assertAlmostEqual(first, 717.95, places=2)
+        self.assertAlmostEqual(y - mu, 209.06, places=2)
+        self.assertAlmostEqual(first - (y - mu), 508.88, places=2)
+        self.assertAlmostEqual(2 * (first - (y - mu)), 1017.77, places=2)
+
+    def test_the_oracle_rescale_is_the_ratio_the_text_quotes(self):
+        from wnv.models import metrics
+        ratio = float(self.y.sum() / self.mu.sum())
+        self.assertAlmostEqual(ratio, 1.4738, places=4)
+        self.assertAlmostEqual(float(metrics.mean_deviance(self.y, self.mu * ratio)),
+                               3.4152, places=4)
+
+    def test_the_six_season_deviance_uses_the_row_subset(self):
+        from wnv.models import frame, metrics
+        variant = frame.variant("min_seasons")
+        test = variant[(variant["headline"] == 1) & (variant["y"].notna())]
+        self.assertEqual(len(test), 1397)
+        merged = test.merge(
+            pd.read_csv(ROOT / "data" / "interim" / "europe" / "results" / "count-model" /
+                        "hurdle_predictions.csv").query("model == 'F'")[["code", "season", "y_hat"]],
+            on=["code", "season"], how="left")
+        self.assertFalse(merged["y_hat"].isna().any())
+        self.assertAlmostEqual(float(metrics.mean_deviance(
+            merged["y"].to_numpy(float), merged["y_hat"].to_numpy(float))), 3.6082, places=4)
+
+
 class TestTokens(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -197,6 +238,16 @@ def _every_known_value() -> set[float]:
                                     "beta_log_pop_size")),
         ("hurdle_loco.csv", ("value",)),
         ("hurdle_ci.csv", ("estimate", "lo", "hi")),
+        ("hurdle_elasticity.csv", ("estimate", "lo", "hi")),
+        ("hurdle_distributional.csv", ("estimate",)),
+        ("hurdle_loco_coefficients.csv", ("estimate",)),
+        ("hurdle_capture_curve.csv", ("capture",)),
+        ("country_skill.csv", ("auc", "capture_20pct", "weight")),
+        ("hurdle_rolling_origin.csv", ("value",)),
+        ("hurdle_f1_budget.csv", ("f1", "precision", "recall")),
+        ("hurdle_truncated.csv", ("alpha", "mean_fitted", "observed_mean")),
+        ("hurdle_grid_scenario.csv", ("prevalence", "capture_20pct",
+                                      "poisson_deviance")),
     ):
         path = COEF.parent / name
         if not path.exists():
@@ -205,6 +256,20 @@ def _every_known_value() -> set[float]:
         for column in columns:
             if column in table:
                 values.update(float(v) for v in table[column].dropna())
+    summary = COEF.parent / "country_skill_summary.json"
+    if summary.exists():
+        import json
+        for value in json.loads(summary.read_text()).values():
+            values.add(float(value))
+    spatial = COEF.parent / "hurdle_spatial.json"
+    if spatial.exists():
+        import json
+        payload = json.loads(spatial.read_text())
+        for block in payload.get("neighbours", {}).values():
+            values.add(float(block["morans_i"]))
+        for name, value in payload.get("neighbour_lag", {}).items():
+            if name != "n_train":
+                values.add(float(value))
     fit = COEF.parent / "hurdle_fit.json"
     if fit.exists():
         import json

@@ -1,8 +1,8 @@
-# west-nile — project wiki
+# west-nile — project wiki (as of 2026-11-11)
 
 Synthesis and navigation layer for the West Nile virus research programme.
 Maintenance rules: [`../AGENTS.md`](../AGENTS.md).
-Search: `~/pi-memory/qmd-mem.sh search "<terms>" -c west-nile`.
+Search the wiki with `~/agent-memory/qmd-mem.sh search "<terms>"`, always scoped by `-c west-nile`.
 
 Authoritative plans live outside the wiki — [`../MASTER-PLAN.md`](../MASTER-PLAN.md),
 [`../papers/*/PLAN.md`](../papers/), [`../papers/paper-1-data-panel/SCOPE.md`](../papers/paper-1-data-panel/SCOPE.md).
@@ -20,6 +20,8 @@ The wiki links to them and synthesises; it does not restate them.
 | Published panels, animals, vectors | [`23-other-datasets.md`](23-other-datasets.md) |
 | Papers: content, targets, status | [`30-papers.md`](30-papers.md) |
 | Panel construction and its validation gate | [`42-methods-panel.md`](42-methods-panel.md) |
+| Europe-wide 2016–2026 panel build | [`43-europe-panel.md`](43-europe-panel.md) |
+| Plain-language Europe data progress report | [`44-europe-panel-progress.md`](44-europe-panel-progress.md) |
 | Methods | [`40-methods-nowcasting.md`](40-methods-nowcasting.md), [`41-methods-transfer.md`](41-methods-transfer.md) |
 | Source catalogue | [`50-sources.md`](50-sources.md) |
 | Chronology | [`60-log.md`](60-log.md) |
@@ -40,6 +42,7 @@ The wiki links to them and synthesises; it does not restate them.
 | Page | One line |
 |---|---|
 | [30-papers](30-papers.md) | The three papers, their status, and the programme's agreed order |
+| Count-model results | [`../papers/paper-2-transferability/RESULTS-COUNT.html`](../papers/paper-2-transferability/RESULTS-COUNT.html) |
 
 ## Concepts and methods
 

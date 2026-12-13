@@ -46,7 +46,7 @@ affected entity/concept page, append a `log.md` entry. One source often touches
 several pages.
 
 **Query.** Search the wiki first —
-`~/pi-memory/qmd-mem.sh search "<terms>" -c west-nile` (add `-c` always to
+`~/agent-memory/qmd-mem.sh search "<terms>" -c west-nile` (add `-c` always to
 prevent cross-project leakage). Synthesise with citations to pages. **File good
 answers back as wiki pages** — comparisons, analyses and connections should not
 stay in chat history.
@@ -58,7 +58,7 @@ missing cross-references, and gaps worth a web search. Log the pass.
 ## Memory (qmd)
 
 - The wiki is indexed as the qmd collection **`west-nile`** (root `notes/`).
-- After editing: `~/pi-memory/qmd-mem.sh save notes/<file>.md` (validate +
+- After editing: `~/agent-memory/qmd-mem.sh save notes/<file>.md` (validate +
   re-index + embed; seconds, local, free).
 - The `memory_query` tool's `collection` filter is unreliable for this project —
   prefer the scoped CLI search above.

@@ -1,4 +1,4 @@
-.PHONY: help env test extract capture capture-archive atlas annual climate landcover vegetation farooq verify-farooq check-slice slice slice-year status clean europe-labels europe-static europe-env europe-panel europe-audit hurdle-frame hurdle-fit hurdle-score hurdle-importance hurdle-plot hurdle-figures hurdle numbers sensitivity bootstrap loco bib
+.PHONY: help env test panel capture capture-archive atlas annual climate landcover vegetation farooq verify-farooq check-slice slice slice-year status clean europe-labels europe-static europe-env europe-panel europe-audit hurdle-frame hurdle-fit hurdle-score hurdle-importance hurdle-plot hurdle-figures hurdle numbers sensitivity bootstrap loco bib audit-numbers audit-bootstrap
 
 # All runs go through the uv-managed environment (house toolchain rule).
 PY := .venv/bin/python
@@ -51,6 +51,8 @@ test:
 # docx is older than its inputs, and that is how stale bars reached three
 # separate readers.
 manuscript: numbers sensitivity loco bootstrap hurdle-figures
+	$(PY) scripts/build_paper1_figures.py
+	$(PY) scripts/build_manuscript_figures.py
 	$(PY) scripts/build_manuscript_tables.py
 	$(PY) scripts/build_appendices.py
 	$(PY) scripts/build_reference_list.py
@@ -61,6 +63,12 @@ manuscript: numbers sensitivity loco bootstrap hurdle-figures
 
 verify-a-f:
 	$(PY) scripts/verify_a_to_f.py
+
+audit-numbers:
+	$(PY) scripts/audit_numbers.py
+
+audit-bootstrap:
+	$(PY) scripts/audit_bootstrap.py
 
 capture:
 	$(PY) scripts/harvest_ecdc_vintages.py --mode live
@@ -116,6 +124,9 @@ europe-static:
 europe-env:
 	$(PY) scripts/build_europe_environment.py --years 2016-2026
 
+panel: europe-labels europe-panel
+	echo "panel rebuilt from the cached sources"
+
 europe-panel:
 	$(PY) scripts/build_europe_panel.py
 
@@ -144,6 +155,50 @@ hurdle: hurdle-frame hurdle-fit hurdle-score hurdle-importance hurdle-plot hurdl
 
 numbers:
 	$(PY) scripts/build_numbers_table.py
+
+review-checklist:
+	$(PY) scripts/build_review_checklist.py
+
+f1-budget:
+	$(PY) scripts/run_f1_budget.py
+
+grid-scenario:
+	$(PY) scripts/run_grid_scenario.py
+
+rolling-origin:
+	$(PY) scripts/run_rolling_origin.py
+
+country-skill:
+	$(PY) scripts/run_country_skill.py
+
+spatial:
+	$(PY) scripts/run_spatial.py
+
+capture-curve:
+	$(PY) scripts/run_capture_curve.py
+
+distributional:
+	$(PY) scripts/score_distributional.py
+
+elasticity:
+	$(PY) scripts/report_elasticity.py
+
+review-docs: review-matrix review-checklist
+
+review-matrix:
+	$(PY) scripts/build_review_matrix.py
+
+verify-review:
+	$(PY) scripts/verify_review_items.py --write
+
+review-check:
+	$(PY) scripts/build_review_matrix.py --check
+
+revision-checks:
+	$(PY) scripts/run_revision_checks.py
+
+doi-check:
+	$(PY) scripts/check_dois.py
 
 sensitivity:
 	$(PY) scripts/run_sensitivity.py

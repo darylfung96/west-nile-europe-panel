@@ -65,6 +65,8 @@ their reuse policy.
 ```bash
 make extract        # data/raw/ecdc_weekly/*.html -> data/interim/vintages_long.csv
 make atlas          # data/raw/ecdc_atlas/*.csv   -> data/interim/atlas_long.csv
+make annual         # data/raw/ecdc_annual/*.xlsx,*.csv -> data/interim/ecdc_annual_long.csv
+make slice-year YEAR=2022  # Italy x another season, same 38-column schema
 make farooq         # public panel -> data/interim/farooq_{invasions,region_history}.csv
 make verify-farooq  # 26 checks on that panel -> data/interim/farooq_verification.md
 ```
@@ -117,6 +119,7 @@ than an error.
 | `raw/eurostat/` | Population on 1 January by NUTS3 (`demo_r_pjanaggr3`, JSON-stat) | `MANIFEST.md` |
 | `raw/farooq_semenza/` | The public Farooq & Semenza diffusion panel (release `v2-revision`, MIT): 16,998 region-years, 1,084 NUTS3 regions, 323 first invasions, 2007–2024 — a **survival dataset**, rows stopping at each region's first invasion, plus its codebook, README and the 81 region-years of ECDC repairs it documents | `MANIFEST.md` (URL + sha256 + line counts for all four files) |
 | `raw/ecdc_atlas/` | The 117 official weekly snapshots, each as two population exports (123 MB of CSV — kept out of git; re-fetchable with `make atlas`) | `MANIFEST.md` (one row per export: URL, sha256, size, rows) + `measures.json` (measures and populations per dataset) |
+| `raw/ecdc_annual/` | ECDC's annual regional tables for 2021 (xlsx), 2022 (csv, Windows-1252) and 2023 (xlsx); 302 human-case region-season rows after parsing | `MANIFEST.md` (URL, sha256, totals, caveats) |
 
 The first two were added by `scripts/build_italy_slice.py` for the Italy × 2024
 slice ([`../notes/42-methods-panel.md`](../notes/42-methods-panel.md)).

@@ -20,7 +20,7 @@ from wnv.models import figurelabels  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EU = ROOT / "data/interim/europe"
-OUT = EU / "results/paper-1-figures"
+OUT = ROOT / "papers/paper-1-data-panel/figures"  # the assembler reads here
 OUT.mkdir(parents=True, exist_ok=True)
 
 INK, ACCENT, SECOND, GREY = "#1F2933", "#1F6FB2", "#C2571A", "#9AA5B1"
@@ -58,12 +58,12 @@ shapes.boundary.plot(ax=ax, color="white", linewidth=0.15)
 ax.set_xlim(-25, 45)
 ax.set_ylim(34, 71.5)
 ax.set_axis_off()
-ax.set_title("Seasons with a published case count, 2016–2026", loc="left", fontsize=10.5, pad=6)
+ax.set_title("Seasons inside the reporting system, 2016–2026", loc="left", fontsize=10.5, pad=6)
 handles = [Patch(facecolor=c, edgecolor="white", label=l) for c, l in zip(cmap.colors, levels)]
 ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=7.5,
-          title="Seasons with a count", title_fontsize=7.5, ncol=1, labelspacing=0.4,
+          title="Seasons covered (count or zero)", title_fontsize=7.5, ncol=1, labelspacing=0.4,
           handlelength=1.2, borderaxespad=0.2)
-ax.text(0.0, -0.02, f"{len(regions):,} NUTS3 regions · {regions['n_seasons'].gt(0).sum():,} counted at least once",
+ax.text(0.0, -0.02, f"{len(regions):,} NUTS3 regions · {regions['n_seasons'].gt(0).sum():,} covered at least once",
         transform=ax.transAxes, fontsize=7.5, color=GREY, va="top")
 fig.savefig(OUT / "fig1_coverage_map.png")
 plt.close(fig)
@@ -113,12 +113,14 @@ corr = corr.dropna(subset=["spearman_affected"])
 top = corr.reindex(corr["abs_affected"].sort_values(ascending=False).index).head(12).iloc[::-1]
 y = np.arange(len(top))
 fig, ax = plt.subplots(figsize=(6.6, 4.8))
-ax.barh(y + 0.19, top["spearman_affected"], height=0.34, color=ACCENT, label="any case (binary)")
-ax.barh(y - 0.19, top["spearman_cases"], height=0.34, color=SECOND, label="season cases (count)")
+ax.barh(y + 0.19, top["spearman_affected"], height=0.34, color=ACCENT,
+        label="With any case (binary outcome)")
+ax.barh(y - 0.19, top["spearman_cases"], height=0.34, color=SECOND,
+        label="With the season case count")
 ax.set_yticks(y, figurelabels.labels(top["feature"]), fontsize=7.5)
 ax.axvline(0, color=INK, linewidth=0.8)
 ax.set_xlabel("Spearman correlation")
-ax.set_title("First feature screen, both outcomes", loc="left", fontsize=10.5, pad=6)
+ax.set_title("Spearman correlation with the outcome, pooled", loc="left", fontsize=10.5, pad=6)
 ax.legend(frameon=False, fontsize=7.5, loc="upper left", bbox_to_anchor=(0.0, 1.0))
 for spine in ("top", "right"):
     ax.spines[spine].set_visible(False)

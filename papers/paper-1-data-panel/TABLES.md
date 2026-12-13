@@ -28,31 +28,31 @@ Coverage by period:
 
 ## T2. Model specification
 
-| Feature | Part A: presence | Part B: count |
-|---|---|---|
-| Mean spring (Apr-May) air temperature (°C) | yes | yes |
-| Total spring precipitation (mm) | yes | - |
-| Mean spring relative humidity (%) | yes | - |
-| Mean spring wind speed (m s⁻¹) | yes | - |
-| Mean spring normalised difference vegetation index (index) | yes | - |
-| Share of the region where surface water was detected at least once, 2015-2021 (proportion) | yes | - |
-| Share of the region where surface water is present most of the year (proportion) | yes | - |
-| Share of the region that is wet in summer (proportion) | yes | yes |
-| Variation in summer water area (source units) | yes | - |
-| Surface water area in summer (km²) | yes | - |
-| Share of the region under inland wetland (proportion) | yes | - |
-| Share of the region under agriculture (proportion) | yes | - |
-| Share of the region under irrigation (proportion) | yes | yes |
-| Share of the region under rice (proportion) | yes | yes |
-| Share of the region under urban fabric (proportion) | yes | - |
-| Share of the region under forest (proportion) | yes | yes |
-| Mean elevation (m) | yes | - |
-| Minimum elevation (m) | yes | yes |
-| Residents per square kilometre (persons per km²) | yes | - |
-| Share of residents aged 65 and over (proportion) | yes | - |
-| Previous season's case count | yes | yes |
-| Country intercepts | 9 | 4 |
-| Population | free coefficient | log offset |
+| Feature | Part A: presence | Part B: count | Variance inflation |
+|---|---|---|---|
+| Mean spring (Apr-May) air temperature (°C) | yes | yes | 2.5 |
+| Total spring precipitation (mm) | yes | - | 3.5 |
+| Mean spring relative humidity (%) | yes | - | 2.7 |
+| Mean spring wind speed (m s⁻¹) | yes | - | 2.8 |
+| Mean spring normalised difference vegetation index (index) | yes | - | 3.7 |
+| Share of the months, 2015-2021, in which the region's surface water was present (proportion) | yes | - | 1.8 |
+| Share of the years, 2015-2021, in which surface water returned (proportion) | yes | - | 1.8 |
+| Share of the region that is wet in summer (proportion) | yes | yes | 2.1 |
+| Variation in summer water area (source units) | yes | - | 1.9 |
+| Surface water area in summer (km²) | yes | - | 1.8 |
+| Share of the region under inland wetland (proportion) | yes | - | 1.4 |
+| Share of the region under agriculture (proportion) | yes | - | 8.3 |
+| Share of the region under irrigation (proportion) | yes | yes | 2.1 |
+| Share of the region under rice (proportion) | yes | yes | 1.7 |
+| Share of the region under urban fabric (proportion) | yes | - | 8.7 |
+| Share of the region under forest (proportion) | yes | yes | 7.1 |
+| Mean elevation (m) | yes | - | 10.1 |
+| Minimum elevation (m) | yes | yes | 3.2 |
+| Residents per square kilometre (persons per km²) | yes | - | 4.4 |
+| Share of residents aged 65 and over (proportion) | yes | - | 1.7 |
+| Previous season's case count | yes | yes | 1.1 |
+| Country intercepts | 9 | 4 | - |
+| Population | free coefficient | log offset | - |
 
 Part A uses 21 features and Part B uses 7. Part A is fitted to 3,379 rows and Part B to the positive subset.
 
@@ -82,7 +82,7 @@ Part A uses 21 features and Part B uses 7. Part A is fitted to 3,379 rows and Pa
 | Area under the ROC curve (higher is better) | 0.8393 | 0.8250† | 0.7024 | 0.6965† | 0.7144† | 0.6330† |
 | Brier score (lower is better) | 0.1649 | 0.1520† | 0.2145 | 0.2040† | 0.2825† | 0.3606† |
 | F1 at the training base rate (higher is better) | 0.6624 | 0.5568† | 0.5534 | 0.5537† | 0.5027† | 0.4744† |
-| Calibration slope (1.0 is ideal) | not stored | not stored | not stored | not stored | not stored | not stored |
+| Calibration slope (1.0 is ideal) | not estimable | not estimable | not estimable | not estimable | not estimable | not estimable |
 
 **Italy and Greece only, 318 rows** (n = 318).
 
@@ -95,7 +95,7 @@ Part A uses 21 features and Part B uses 7. Part A is fitted to 3,379 rows and Pa
 | Area under the ROC curve (higher is better) | 0.8295 | 0.8575† | 0.5556 | 0.7508† | 0.6012† | 0.4623† |
 | Brier score (lower is better) | 0.1854 | 0.1432† | 0.2840 | 0.1945† | 0.3350† | 0.4424† |
 | F1 at the training base rate (higher is better) | 0.6937 | 0.5885† | 0.5237 | 0.6531† | 0.5413† | 0.5413† |
-| Calibration slope (1.0 is ideal) | not stored | not stored | not stored | not stored | not stored | not stored |
+| Calibration slope (1.0 is ideal) | not estimable | not estimable | not estimable | not estimable | not estimable | not estimable |
 
 ## T4. Paired bootstrap differences
 
@@ -147,36 +147,35 @@ Part A uses 21 features and Part B uses 7. Part A is fitted to 3,379 rows and Pa
 | Six or more seasons | Regions observed in at least six seasons | 4.0463 | 0.2486 | 1.5994 | 0.9386 | 0.7896 | 2,969 | 1,397 |
 | Free population scale | Population coefficient freed in Part B | 3.4440 | 0.2388 | 1.2260 | 0.9343 | 0.7104 | 3,379 | 1,413 |
 | Mapped water | Mapped water replaces summer wet fraction | 3.5437 | 0.2464 | 1.3283 | 0.9421 | 0.8370 | 3,379 | 1,413 |
-| No coastal regions | Drop regions with a coastline | 3.5940 | 0.2497 | 1.3535 | 0.9421 | 0.8379 | 3,370 | 1,407 |
+| Three cities dropped | Drop Bremerhaven, Ceuta and Melilla | 3.5940 | 0.2497 | 1.3535 | 0.9421 | 0.8379 | 3,370 | 1,407 |
 | Spearman screen | Collinearity screen by Spearman | 3.5410 | 0.2476 | 1.3344 | 0.9428 | 0.8379 | 3,379 | 1,413 |
 | Confirmed cases only | Outcome and lag restricted to confirmed cases | 3.3480 | 0.2223 | 1.1642 | 0.9417 | 0.7238 | 3,379 | 1,393 |
 
 ## T7. Where the signal sits
 
-| Block | Feature | Part A coefficient | Part A p | Part B coefficient | Part B p |
-|---|---|---:|---:|---:|---:|
-| Climate | Mean spring (Apr-May) air temperature (°C) | +1.547 | 0.0000 | +0.497 | 0.0129 |
-| Climate | Total spring precipitation (mm) | +0.366 | 0.0644 | not entered | - |
-| Climate | Mean spring relative humidity (%) | +0.178 | 0.4930 | not entered | - |
-| Climate | Mean spring wind speed (m s⁻¹) | -0.451 | 0.2206 | not entered | - |
-| Climate | Mean spring normalised difference vegetation index (index) | -0.275 | 0.1235 | not entered | - |
-| Climate | Mean summer (Jun-Sep) air temperature (°C) | not entered | - | not entered | - |
-| Water | Share of the region where surface water was detected at least once, 2015-2021 (proportion) | -0.097 | 0.6352 | not entered | - |
-| Water | Share of the region where surface water is present most of the year (proportion) | -0.297 | 0.0000 | not entered | - |
-| Water | Share of the region that is wet in summer (proportion) | +0.279 | 0.0497 | -0.012 | 0.8009 |
-| Water | Variation in summer water area (source units) | +0.316 | 0.0377 | not entered | - |
-| Water | Surface water area in summer (km²) | +0.098 | 0.4664 | not entered | - |
-| Land cover | Share of the region under inland wetland (proportion) | -0.025 | 0.7212 | not entered | - |
-| Land cover | Share of the region under agriculture (proportion) | +1.278 | 0.0000 | not entered | - |
-| Land cover | Share of the region under irrigation (proportion) | +0.224 | 0.0882 | +0.176 | 0.5820 |
-| Land cover | Share of the region under rice (proportion) | -0.094 | 0.0055 | -0.079 | 0.7383 |
-| Land cover | Share of the region under urban fabric (proportion) | +0.891 | 0.0046 | not entered | - |
-| Land cover | Share of the region under forest (proportion) | +0.936 | 0.0032 | +0.048 | 0.4357 |
-| Terrain | Mean elevation (m) | +0.646 | 0.1622 | not entered | - |
-| Terrain | Minimum elevation (m) | -0.477 | 0.0657 | -0.187 | 0.0504 |
-| Demography | Residents per square kilometre (persons per km²) | -0.219 | 0.0144 | not entered | - |
-| Demography | Share of residents aged 65 and over (proportion) | +0.426 | 0.1353 | not entered | - |
-| Recent history | Previous season's case count | +0.460 | 0.0002 | -0.060 | 0.2599 |
+| Block | Feature | Part A coefficient | Part A 95% interval | Part B coefficient | Part B 95% interval |
+|---|---|---:|---|---:|---|
+| Climate | Mean spring (Apr-May) air temperature (°C) | +1.547 | +0.685 to +1.832 | +0.497 | +0.105 to +0.888 |
+| Climate | Total spring precipitation (mm) | +0.366 | -0.260 to +0.767 | not entered | - |
+| Climate | Mean spring relative humidity (%) | +0.178 | -0.446 to +0.635 | not entered | - |
+| Climate | Mean spring wind speed (m s⁻¹) | -0.451 | -1.113 to +0.319 | not entered | - |
+| Climate | Mean spring normalised difference vegetation index (index) | -0.275 | -0.447 to +0.667 | not entered | - |
+| Water | Share of the months, 2015-2021, in which the region's surface water was present (proportion) | -0.097 | -0.430 to +0.583 | not entered | - |
+| Water | Share of the years, 2015-2021, in which surface water returned (proportion) | -0.297 | -0.548 to -0.157 | not entered | - |
+| Water | Share of the region that is wet in summer (proportion) | +0.279 | -0.277 to +0.517 | -0.012 | -0.103 to +0.079 |
+| Water | Variation in summer water area (source units) | +0.316 | -0.563 to +0.523 | not entered | - |
+| Water | Surface water area in summer (km²) | +0.098 | -0.437 to +0.490 | not entered | - |
+| Land cover | Share of the region under inland wetland (proportion) | -0.025 | -0.353 to +0.400 | not entered | - |
+| Land cover | Share of the region under agriculture (proportion) | +1.278 | -0.767 to +2.597 | not entered | - |
+| Land cover | Share of the region under irrigation (proportion) | +0.224 | -1.085 to +0.473 | +0.176 | -0.450 to +0.802 |
+| Land cover | Share of the region under rice (proportion) | -0.094 | -0.437 to +0.862 | -0.079 | -0.540 to +0.382 |
+| Land cover | Share of the region under urban fabric (proportion) | +0.891 | -0.829 to +1.926 | not entered | - |
+| Land cover | Share of the region under forest (proportion) | +0.936 | -0.910 to +1.878 | +0.048 | -0.073 to +0.169 |
+| Terrain | Mean elevation (m) | +0.646 | -1.305 to +1.124 | not entered | - |
+| Terrain | Minimum elevation (m) | -0.477 | -0.760 to +0.718 | -0.187 | -0.374 to +0.000 |
+| Demography | Residents per square kilometre (persons per km²) | -0.219 | -0.599 to +0.205 | not entered | - |
+| Demography | Share of residents aged 65 and over (proportion) | +0.426 | -0.441 to +1.349 | not entered | - |
+| Recent history | Previous season's case count | +0.460 | +0.198 to +1.035 | -0.060 | -0.164 to +0.044 |
 
 ## T8. Provenance
 
@@ -192,5 +191,5 @@ Part A uses 21 features and Part B uses 7. Part A is fitted to 3,379 rows and Pa
 | Population elasticity | `1.0832` | hurdle_fit.json |
 | Data hash | `389d1eee90dbeaa4` | over code, season, y, split |
 | Content hash | `486575566a9a7f99` | over modelled feature values |
-| Code hash | `d6694245ed164f3c` | over the model modules |
-| Metrics fixture | `235 rows` | tests/fixtures/hurdle_metrics_frozen.csv |
+| Code hash | `f07585c3e557a249` | over the model modules |
+| Metrics fixture | `284 rows` | tests/fixtures/hurdle_metrics_frozen.csv |

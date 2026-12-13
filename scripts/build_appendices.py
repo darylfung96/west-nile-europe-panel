@@ -44,8 +44,8 @@ SYMBOLS = [
     ("$\\mathbf{x}_{ij}$", "Vector of presence features for region i in season j", "-"),
     ("$\\mathbf{z}_{ij}$", "Vector of count features for region i in season j", "-"),
     ("$\\pi_{ij}$", "Probability that the count is positive", "0 to 1"),
-    ("$\\mu_{ij}$", "Expected count conditional on a positive count", "cases"),
-    ("$\\alpha$", "Negative binomial dispersion; small means overdispersed", "positive scalar"),
+    ("$\\mu_{ij}$", "Mean of the untruncated negative binomial, fitted on the positive rows", "cases"),
+    ("$\\alpha$", "Negative binomial dispersion in $\\mathrm{Var} = \\mu + \\alpha\\mu^2$; larger means more overdispersed", "positive scalar"),
     ("$\\Gamma(\\cdot)$", "Gamma function", "-"),
     ("$k$", "A possible positive count", "1, 2, ..."),
     ("$\\beta_0$", "Presence-part intercept", "log-odds"),
@@ -99,7 +99,9 @@ METRICS = [
     ("Capture at 20%", "$C_{20}$", "higher"),
     ("AUC", "no closed form; rank-based", "higher"),
     ("Brier score", "$B$", "lower"),
-    ("Calibration slope", "slope of outcome on predicted logit", "1.0"),
+    ("F1", "$F_1$", "higher"),
+    ("Calibration slope",
+     "$b$ in $y = a + b\\hat{y}$, fitted on country-season means", "1.0"),
 ]
 
 
@@ -169,10 +171,16 @@ def _equation_numbers() -> dict[str, int]:
         "Count mean absolute error": "Count mean absolute error",
         "Capture at 20%": "Capture at 20%",
         "Brier score": "Brier score",
+        "F1": "F1",
     }
     out: dict[str, int] = {}
     for label, needle in wanted.items():
-        position = manuscript.find(needle)
+        # The definition is the bolded occurrence. Searching for the bare name
+        # finds the first prose mention instead, which is how the Brier score
+        # came to point at the deviance equation.
+        position = manuscript.find(f"**{needle}**")
+        if position < 0:
+            position = manuscript.find(needle)
         if position < 0:
             continue
         match = re.search(r"\\tag\{(\d+)\}", manuscript[position:])
@@ -195,18 +203,20 @@ def reconciliation() -> str:
     grouped = panel.groupby("country")
     lines = [
         "**Table C1. Reconciliation of the panel, by country.** One row per country in the",
-        "model frame. `Counted` is the number of region-seasons carrying a published number,",
-        "`Zero` a reported zero, `Unknown` a season the country was flagged but no count was",
-        "published, and `Absent` a region-season the source does not cover.",
+        "model frame. `Counted` is a region-season with a published total for the whole",
+        "season, `Partial` one with a published count for a season still being reported,",
+        "`Zero` a reported zero, `Unknown` a season the country was flagged without a count,",
+        "and `Absent` a region-season the source does not cover.",
         "",
-        "| Country | Regions | Region-seasons | Counted | Zero | Unknown | Absent |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Country | Regions | Region-seasons | Counted | Partial | Zero | Unknown | Absent |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for country, block in grouped:
         status = block["count_status"]
         lines.append(
             f"| {country} | {block['code'].nunique()} | {len(block)} | "
-            f"{int(status.isin(['total_and_confirmed', 'total_only', 'incomplete_season']).sum())} | "
+            f"{int(status.isin(['total_and_confirmed', 'total_only']).sum())} | "
+            f"{int((status == 'incomplete_season').sum())} | "
             f"{int((status == 'observed_zero').sum())} | "
             f"{int((status == 'no_counts').sum())} | "
             f"{int((status == 'not_covered').sum())} |")
@@ -214,7 +224,8 @@ def reconciliation() -> str:
     status = panel["count_status"]
     lines += [
         f"| **All {len(keep)}** | **{panel['code'].nunique()}** | **{total}** | "
-        f"**{int(status.isin(['total_and_confirmed', 'total_only', 'incomplete_season']).sum())}** | "
+        f"**{int(status.isin(['total_and_confirmed', 'total_only']).sum())}** | "
+        f"**{int((status == 'incomplete_season').sum())}** | "
         f"**{int((status == 'observed_zero').sum())}** | "
         f"**{int((status == 'no_counts').sum())}** | "
         f"**{int((status == 'not_covered').sum())}** |",

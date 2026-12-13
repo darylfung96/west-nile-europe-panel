@@ -116,7 +116,7 @@
       "nullable": true,
       "non_null": 16643,
       "unit": "share",
-      "description": "Share of the region where surface water was detected at least once, 2015-2021",
+      "description": "Share of the months, 2015-2021, in which the region's surface water was present",
       "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
     },
     {
@@ -124,8 +124,8 @@
       "dtype": "float64",
       "nullable": true,
       "non_null": 16621,
-      "unit": "source units",
-      "description": "Seasonality of surface water, JRC Global Surface Water definition",
+      "unit": "months",
+      "description": "Months per year in which surface water is present, 2015-2021",
       "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
     },
     {
@@ -134,7 +134,7 @@
       "nullable": true,
       "non_null": 16643,
       "unit": "share",
-      "description": "Share of the region where surface water is present most of the year",
+      "description": "Share of the years, 2015-2021, in which surface water returned",
       "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
     },
     {
@@ -441,6 +441,15 @@
       "non_null": 16654,
       "unit": "text",
       "description": "Count state: not_covered, observed_zero, total_and_confirmed, total_only, no_counts or incomplete_season",
+      "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
+    },
+    {
+      "name": "zero_basis",
+      "dtype": "str",
+      "nullable": false,
+      "non_null": 16654,
+      "unit": "text",
+      "description": "How the outcome was read: published, inferred or none",
       "source": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)"
     }
   ]

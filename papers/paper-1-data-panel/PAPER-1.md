@@ -106,7 +106,7 @@ Every column carries a unit and a source in the codebook. The codebook is genera
 
 ## Data Records
 
-The panel is distributed as Parquet for analysis and as one CSV per season for inspection, with a JSON Schema and a markdown codebook. The main table has 16,654 rows and 49 columns. Table 1 lists the files, and Table 2 groups the principal columns; the codebook lists all 49.
+The panel is distributed as Parquet for analysis and as one CSV per season for inspection, with a JSON Schema and a markdown codebook. The main table has 16,654 rows and 50 columns. Table 1 lists the files, and Table 2 groups the principal columns; the codebook lists all 50.
 
 **Table 1. Files in the release.**
 
@@ -122,7 +122,7 @@ The panel is distributed as Parquet for analysis and as one CSV per season for i
 | `static/landcover.csv` | 1,514 | Land cover fractions and terrain |
 | `environment/2016.csv` … `environment/2026.csv` | 1,514 each | Weather and greenness per season |
 | `panel_2016_2026.parquet` | 16,654 | The same table for analysis, with column types preserved |
-| `panel_schema.json` | — | Machine-readable schema for the 49 columns |
+| `panel_schema.json` | — | Machine-readable schema for the 50 columns |
 | `codebook.md` | — | Human-readable codebook, one entry per column |
 
 Two files deserve a word. `cases_total_filled.csv` contains only rows whose target is known, which is why it has 6,001 rows: the nine seasons from 2016 to 2023 and 2025, inside the reporting footprint. `cases_complete.csv` contains the 801 positive rows, and it is the file to use when the question is how large an outbreak became rather than whether one occurred.
@@ -141,7 +141,7 @@ Two files deserve a word. `cases_total_filled.csv` contains only rows whose targ
 | Land | `lc_agriculture_fraction`, `lc_forest_fraction`, `lc_urban_fraction`, `lc_rice_fraction`, `lc_irrigated_fraction`, `lc_wetland_fraction` | share of region |
 | Terrain | `elevation_mean_m`, `elevation_min_m` | metres |
 
-The codebook gives the unit and the source for each of the 49 columns. The version released with this paper is v1.0. The 2026 season will be completed in v2, and animal outbreaks and mosquito occurrence are deferred to that version.
+The codebook gives the unit and the source for each of the 50 columns. The version released with this paper is v1.0. The 2026 season will be completed in v2, and animal outbreaks and mosquito occurrence are deferred to that version.
 
 ---
 

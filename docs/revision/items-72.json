@@ -1,0 +1,578 @@
+[
+ {
+  "n": 1,
+  "item": "M1 count part not truncated",
+  "section": "3 Major",
+  "tasks": "1.8, R1",
+  "status": "Done",
+  "evidence": "working-tree section 4.2 reports the truncation comparison from hurdle_truncated.csv: alpha 0.8378 to 4.0065 and fitted mean 9.0877 to 5.4782"
+ },
+ {
+  "n": 2,
+  "item": "M2 zeros depend on the outcome",
+  "section": "3 Major",
+  "tasks": "0.4, 0.11",
+  "status": "Done",
+  "evidence": "working-tree zero_basis is in labels.csv and the panel, pinned by test_zero_basis_marks_how_each_absence_was_read"
+ },
+ {
+  "n": 3,
+  "item": "M3 German zeros",
+  "section": "3 Major",
+  "tasks": "3.1, 3.2, 5.1",
+  "status": "Done",
+  "evidence": "working-tree capture is reported at every budget from 5% to 50%, pooled and within country"
+ },
+ {
+  "n": 4,
+  "item": "M4 feature selection",
+  "section": "3 Major",
+  "tasks": "0.7, 1.6",
+  "status": "Done",
+  "evidence": "working-tree Table 2 prints a variance inflation factor per feature, largest 10.1 on mean elevation"
+ },
+ {
+  "n": 5,
+  "item": "M5 sixteen clusters",
+  "section": "3 Major",
+  "tasks": "2.1, 2.2",
+  "status": "Done",
+  "evidence": "working-tree Table 7 prints intervals instead of p-values, and no cell set is called not stored"
+ },
+ {
+  "n": 6,
+  "item": "M6 fixed intercepts",
+  "section": "3 Major",
+  "tasks": "2.3, 2.4, 2.5, 3.1",
+  "status": "Done",
+  "evidence": "working-tree section 5.7 reports which coefficients survive the eight refits, and the LOCO script stores all of them"
+ },
+ {
+  "n": 7,
+  "item": "M7 offset",
+  "section": "3 Major",
+  "tasks": "2.6",
+  "status": "Done",
+  "evidence": "working-tree the elasticity is 0.357 with interval 0.159 to 0.556, and the free variant predicts 0.5880 against 1.2385"
+ },
+ {
+  "n": 8,
+  "item": "M8 scoring rules",
+  "section": "3 Major",
+  "tasks": "3.5, 3.6, 3.7",
+  "status": "Done",
+  "evidence": "working-tree section 5.2 reports F1 at the fixed 145 and 138 region budget and Figure 5 shows the PIT"
+ },
+ {
+  "n": 9,
+  "item": "M9 temporal design",
+  "section": "3 Major",
+  "tasks": "3.9, R2",
+  "status": "Done",
+  "evidence": "working-tree four rolling-origin refits are reported, with the per-season spread and the boosted model's lead in three of four"
+ },
+ {
+  "n": 10,
+  "item": "M10 spatial dependence",
+  "section": "3 Major",
+  "tasks": "4.1, 4.2",
+  "status": "Done",
+  "evidence": "working-tree Moran's I is reported at three neighbour counts, and a neighbour lag enters Part A with an interval"
+ },
+ {
+  "n": 11,
+  "item": "M11 comparators",
+  "section": "3 Major",
+  "tasks": "1.9, 3.4",
+  "status": "Done",
+  "evidence": "working-tree section 4.5 names count:poisson, so the comparator claim can be checked against the code"
+ },
+ {
+  "n": 12,
+  "item": "M12 covariate definitions",
+  "section": "3 Major",
+  "tasks": "1.3, 1.4, 1.12",
+  "status": "Done",
+  "evidence": "working-tree occurrence and recurrence now carry the Pekel definitions in codebook, schema and prose"
+ },
+ {
+  "n": 13,
+  "item": "M13 robustness anomalies",
+  "section": "3 Major",
+  "tasks": "1.1, 1.2",
+  "status": "Done",
+  "evidence": "working-tree Table 6 names the three cities and 5.6 explains why dispersion is unchanged"
+ },
+ {
+  "n": 14,
+  "item": "M14 claims and framing",
+  "section": "3 Major",
+  "tasks": "5.1, 5.2, 5.3",
+  "status": "Done",
+  "evidence": "working-tree abstract no longer claims ranking skill is separated, and the persistence sentence now carries all three contrasts"
+ },
+ {
+  "n": 15,
+  "item": "158 positives in incomplete seasons",
+  "section": "4 Inconsistencies",
+  "tasks": "0.2",
+  "status": "Done",
+  "evidence": "working-tree checked: the 158 rows are 2025, all 195 incomplete rows are 2026"
+ },
+ {
+  "n": 16,
+  "item": "801 and 996 in 2026",
+  "section": "4 Inconsistencies",
+  "tasks": "0.2, 0.3",
+  "status": "Done",
+  "evidence": "working-tree 996 verified as 2026 covered rows, 801 split into 777 and 24"
+ },
+ {
+  "n": 17,
+  "item": "19 countries against 16 clusters",
+  "section": "4 Inconsistencies",
+  "tasks": "1.11",
+  "status": "Done",
+  "evidence": "working-tree the cluster sentence now names 16 of the 19 frame countries"
+ },
+ {
+  "n": 18,
+  "item": "Austria in the headline set",
+  "section": "4 Inconsistencies",
+  "tasks": "1.11",
+  "status": "Done",
+  "evidence": "working-tree the headline criterion is the 2022 source; Austria has 35 covered rows in 2022 and no 2023 record"
+ },
+ {
+  "n": 19,
+  "item": "18 French, Croatian and Slovak positives",
+  "section": "4 Inconsistencies",
+  "tasks": "1.11",
+  "status": "Done",
+  "evidence": "working-tree the 252 unscored rows, 18 positives and 64 cases agree with the frame"
+ },
+ {
+  "n": 20,
+  "item": "Germany zero in every season",
+  "section": "4 Inconsistencies",
+  "tasks": "1.11",
+  "status": "Done",
+  "evidence": "working-tree checked: no sentence claims Germany returns a zero in every season"
+ },
+ {
+  "n": 21,
+  "item": "Figure 1 colour scale",
+  "section": "4 Inconsistencies",
+  "tasks": "1.7",
+  "status": "Done",
+  "evidence": "working-tree fig1 title and legend now say coverage, not published counts"
+ },
+ {
+  "n": 22,
+  "item": "Figure 2 caption",
+  "section": "4 Inconsistencies",
+  "tasks": "0.7",
+  "status": "Done",
+  "evidence": "working-tree fig2 sentence fixed, F1a gained a negative clause"
+ },
+ {
+  "n": 23,
+  "item": "Figure 5 calibration direction",
+  "section": "4 Inconsistencies",
+  "tasks": "1.7, 1.11",
+  "status": "Done",
+  "evidence": "working-tree fig8 top tenth now reads 0.57 predicted against 0.70 observed, which matches the text"
+ },
+ {
+  "n": 24,
+  "item": "Two of six contrasts",
+  "section": "4 Inconsistencies",
+  "tasks": "1.11",
+  "status": "Done",
+  "evidence": "working-tree checked: the six non-separated contrasts are the twenty minus fourteen, and two are XGBoost"
+ },
+ {
+  "n": 25,
+  "item": "Every interval excludes zero",
+  "section": "4 Inconsistencies",
+  "tasks": "2.1",
+  "status": "Done",
+  "evidence": "working-tree the interval claim is now scoped to the three metrics it lists"
+ },
+ {
+  "n": 26,
+  "item": "Bootstrap intervals cross zero",
+  "section": "4 Inconsistencies",
+  "tasks": "2.1",
+  "status": "Done",
+  "evidence": "working-tree no table prints a nominal p-value, so nothing contradicts the interval reading"
+ },
+ {
+  "n": 27,
+  "item": "Offset claim in \u00a75.6 against \u00a76",
+  "section": "4 Inconsistencies",
+  "tasks": "1.11",
+  "status": "Done",
+  "evidence": "working-tree section 6 now names both reasons the offset is kept, so it agrees with section 5.6"
+ },
+ {
+  "n": 28,
+  "item": "Table 3 accuracy not reported",
+  "section": "4 Inconsistencies",
+  "tasks": "1.11",
+  "status": "Done",
+  "evidence": "working-tree accuracy is pointed at section 5.5 rather than Table 3"
+ },
+ {
+  "n": 29,
+  "item": "Appendix B.3 calibration slope",
+  "section": "4 Inconsistencies",
+  "tasks": "1.8",
+  "status": "Done",
+  "evidence": "working-tree Appendix B.3 gives the calibration slope its own formula and points the Brier score at equation 11"
+ },
+ {
+  "n": 30,
+  "item": "Appendix B.1 alpha reversed",
+  "section": "4 Inconsistencies",
+  "tasks": "1.8",
+  "status": "Done",
+  "evidence": "working-tree Appendix B.1 now reads larger means more overdispersed"
+ },
+ {
+  "n": 31,
+  "item": "Summer temperature in Table 2",
+  "section": "4 Inconsistencies",
+  "tasks": "1.11",
+  "status": "Done",
+  "evidence": "working-tree Table 7 already marks summer temperature as not entered"
+ },
+ {
+  "n": 32,
+  "item": "Abstract 184 rows",
+  "section": "4 Inconsistencies",
+  "tasks": "0.2",
+  "status": "Done",
+  "evidence": "working-tree abstract statuses sum to 16,654"
+ },
+ {
+  "n": 33,
+  "item": "Equation 5 typesetting",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree equation 5 already prints log[pi/(1-pi)] and gamma times log(P/Pbar)"
+ },
+ {
+  "n": 34,
+  "item": "Equation 7 floor and deviance",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree equation 7 states y log y is zero at y=0, justifies the floor, and gives the ordering without persistence"
+ },
+ {
+  "n": 35,
+  "item": "Equation 10 ties",
+  "section": "5 Minor",
+  "tasks": "1.10, 3.3",
+  "status": "Done",
+  "evidence": "working-tree equation 10 states that ties break by region code and says where that matters"
+ },
+ {
+  "n": 36,
+  "item": "Duplicated regions in the budget",
+  "section": "5 Minor",
+  "tasks": "3.3",
+  "status": "Done",
+  "evidence": "working-tree section 4.7 reports 458 distinct regions per draw, the fixed budget, the all-400 presence draws, the 34 unusable count draws and the missing multiplicity adjustment"
+ },
+ {
+  "n": 37,
+  "item": "Odds ratio SD in degrees",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree the odds ratio is stated per standard deviation, and the coefficient matches"
+ },
+ {
+  "n": 38,
+  "item": "Culex restuans and dead birds",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree the vector sentence drops the American species and the crow report"
+ },
+ {
+  "n": 39,
+  "item": "Highlights over 85 characters",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree all five highlights are 63 to 79 characters, under the 85 limit"
+ },
+ {
+  "n": 40,
+  "item": "Abstract over 250 words",
+  "section": "5 Minor",
+  "tasks": "1.10, 5.1",
+  "status": "Done",
+  "evidence": "working-tree the abstract is 250 words and keeps every status count"
+ },
+ {
+  "n": 41,
+  "item": "Objectives line wraps",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree each objective is one source line, so Word wraps it at the margin instead of making an unnumbered paragraph"
+ },
+ {
+  "n": 42,
+  "item": "Self-evaluative phrases",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree five self-evaluative phrases replaced, no honest remains in the body"
+ },
+ {
+  "n": 43,
+  "item": "ERA5 April to May window",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree climate.py line 40 sets spring to months 4 and 5, so April to May is correct"
+ },
+ {
+  "n": 44,
+  "item": "Data availability link",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Done",
+  "evidence": "working-tree the release URL returns 200 and origin/main is at 3b860fe"
+ },
+ {
+  "n": 45,
+  "item": "Contributions and funding",
+  "section": "5 Minor",
+  "tasks": "1.10",
+  "status": "Open",
+  "evidence": "Each is a matrix row with a diff"
+ },
+ {
+  "n": 46,
+  "item": "Refs 78 to 82 under-reporting",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree the sentence now claims completeness assessments, which is what refs 78 to 82 show"
+ },
+ {
+  "n": 47,
+  "item": "Refs 99 and 100 transferability",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree the transfer sentence already scopes 99 and 100 to other applied fields"
+ },
+ {
+  "n": 48,
+  "item": "Ref 102 as a generalisation bound",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree gen2003 now supports a variance correction, not a bound"
+ },
+ {
+  "n": 49,
+  "item": "Refs 89 and 90 variable importance",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree strobl2007 carries the bias claim and olden2004 the measure-choice claim"
+ },
+ {
+  "n": 50,
+  "item": "Ref 70 as a hurdle reference",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree checked: hurdle2012 is a hurdle Poisson estimation paper, so ref 70 fits"
+ },
+ {
+  "n": 51,
+  "item": "Ref 96 cluster bootstrap",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree the sentence now claims a paired bootstrap and names the unit separately"
+ },
+ {
+  "n": 52,
+  "item": "Replace the padding",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree Field and Welsh plus Cameron 2008 replace the bare Efron cite for clustered resampling"
+ },
+ {
+  "n": 53,
+  "item": "Check every DOI",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree all 112 DOIs return responseCode 1 from the handle API, gated by make doi-check"
+ },
+ {
+  "n": 54,
+  "item": "Ten new references",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree Erazo 2024 and the two cluster-bootstrap sources added, all three resolved today"
+ },
+ {
+  "n": 55,
+  "item": "The 2026 Science News entry",
+  "section": "6 References",
+  "tasks": "1.5",
+  "status": "Done",
+  "evidence": "working-tree the Science News DOI returns the matching Crossref title, aged 2026-10-20"
+ },
+ {
+  "n": 56,
+  "item": "Figure 1 colour scale",
+  "section": "7 Figures",
+  "tasks": "1.7",
+  "status": "Done",
+  "evidence": "working-tree fig1 shade records seasons covered, and the words match the caption"
+ },
+ {
+  "n": 57,
+  "item": "Figure 2 replace or re-caption",
+  "section": "7 Figures",
+  "tasks": "0.7",
+  "status": "Done",
+  "evidence": "working-tree fig2 no longer claims rejected pairs are marked"
+ },
+ {
+  "n": 58,
+  "item": "Figure 3 title and legend",
+  "section": "7 Figures",
+  "tasks": "1.7",
+  "status": "Done",
+  "evidence": "working-tree fig3 carries the Spearman title and reads outcome in both legend entries"
+ },
+ {
+  "n": 59,
+  "item": "Figure 4 intervals",
+  "section": "7 Figures",
+  "tasks": "1.7",
+  "status": "Done",
+  "evidence": "working-tree fig4 bars carry their bootstrap 95% intervals and the axis fits them"
+ },
+ {
+  "n": 60,
+  "item": "Figure 5 equal-count bins",
+  "section": "7 Figures",
+  "tasks": "1.7",
+  "status": "Done",
+  "evidence": "working-tree fig8 bins are equal-count tenths with Wilson intervals, left axes start at 1"
+ },
+ {
+  "n": 61,
+  "item": "Figure 7 skill panel",
+  "section": "7 Figures",
+  "tasks": "2.3",
+  "status": "Done",
+  "evidence": "working-tree section 5.7 reports a per-country skill panel, since a mixed model would not converge"
+ },
+ {
+  "n": 62,
+  "item": "Figure 8 intervals and colour",
+  "section": "7 Figures",
+  "tasks": "1.7",
+  "status": "Done",
+  "evidence": "working-tree fig7 colours by whether the interval excludes zero, and Part A carries intervals"
+ },
+ {
+  "n": 63,
+  "item": "Zero-truncated NB",
+  "section": "8 Analyses",
+  "tasks": "R1",
+  "status": "Refused",
+  "evidence": "refusal in plan 11"
+ },
+ {
+  "n": 64,
+  "item": "Zero-coding audit",
+  "section": "8 Analyses",
+  "tasks": "0.4, 0.11",
+  "status": "Done",
+  "evidence": "working-tree section 3.1 reads the six statuses as 801 published, 6,807 inferred zero and 9,046 with no count"
+ },
+ {
+  "n": 65,
+  "item": "Within-country capture and curves",
+  "section": "8 Analyses",
+  "tasks": "3.1, 3.2, 3.4",
+  "status": "Done",
+  "evidence": "working-tree capture is reported pooled and within country at ten budgets, with the area under the curve"
+ },
+ {
+  "n": 66,
+  "item": "Rolling origin to 2024",
+  "section": "8 Analyses",
+  "tasks": "3.8, R2",
+  "status": "Done",
+  "evidence": "working-tree scripts/run_rolling_origin.py refits both parts and the comparator per origin, wired to make rolling-origin"
+ },
+ {
+  "n": 67,
+  "item": "Mixed-effects hurdle",
+  "section": "8 Analyses",
+  "tasks": "2.3",
+  "status": "Done",
+  "evidence": "working-tree the random-intercept model is reported as failing to converge, with the shrinkage arithmetic that replaces it"
+ },
+ {
+  "n": 68,
+  "item": "Log score, RPS and PIT",
+  "section": "8 Analyses",
+  "tasks": "3.5, 3.6, 3.7",
+  "status": "Done",
+  "evidence": "working-tree log score and ranked probability score computed for three models, reported in 5.2"
+ },
+ {
+  "n": 69,
+  "item": "Moran's I and neighbour lag",
+  "section": "8 Analyses",
+  "tasks": "4.1, 4.2",
+  "status": "Done",
+  "evidence": "working-tree scripts/run_spatial.py writes both, wired to make spatial"
+ },
+ {
+  "n": 70,
+  "item": "ZINB and GAM comparators",
+  "section": "8 Analyses",
+  "tasks": "R7",
+  "status": "Refused",
+  "evidence": "refusal in plan 11"
+ },
+ {
+  "n": 71,
+  "item": "Population elasticity",
+  "section": "8 Analyses",
+  "tasks": "2.6",
+  "status": "Done",
+  "evidence": "working-tree scripts/report_elasticity.py writes the interval and the level, wired to make elasticity"
+ },
+ {
+  "n": 72,
+  "item": "Population-weighted climate",
+  "section": "8 Analyses",
+  "tasks": "R6",
+  "status": "Refused",
+  "evidence": "refusal in plan 11"
+ }
+]

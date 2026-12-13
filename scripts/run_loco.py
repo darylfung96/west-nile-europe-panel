@@ -31,6 +31,7 @@ from wnv.models import frame, hurdle, metrics  # noqa: E402
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 OUT = ROOT / "data" / "interim" / "europe" / "results" / "count-model" / "hurdle_loco.csv"
+COEF_OUT = OUT.with_name("hurdle_loco_coefficients.csv")
 SEED = 20261110
 K = 0.20
 CLIMATE = ["spring_t2m_mean", "jjas_t2m_mean"]
@@ -62,6 +63,7 @@ def score(model_pred: np.ndarray, held: pd.DataFrame) -> dict[str, float]:
 def main() -> int:
     df = frame.build()
     rows = []
+    coef_rows: list[dict] = []
     for country in F.HEADLINE_COUNTRIES:
         train = df[(df["split"] == "train") & (df["country"] != country)].copy()
         held = df[(df["split"] == "test") & (df["country"] == country)
@@ -76,6 +78,16 @@ def main() -> int:
         climate_pred = hurdle.predict_count(climate_p, climate_s, held)["y_hat"].to_numpy(float)
         xgb_model, xgb_cols = fit_xgb(train)
         xgb_pred = xgb_model.predict(held[xgb_cols].astype(float))
+
+        # Coefficients travel with the metrics: a held-out country that changes
+        # a coefficient is a different answer to the same question, and the
+        # metrics alone cannot show that.
+        for part, fitted in (("presence", presence), ("size", size)):
+            params = fitted.result.params
+            for term, value in params.items():
+                coef_rows.append({"held_out_country": country, "part": part,
+                                  "term": str(term), "estimate": float(value),
+                                  "n_train": int(len(train))})
 
         for model_name, values in (("F", pred), ("climate", climate_pred), ("xgb", xgb_pred)):
             for metric, value in score(values, held).items():
@@ -98,6 +110,14 @@ def main() -> int:
     table = pd.DataFrame(rows)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(OUT, index=False)
+    coefs = pd.DataFrame(coef_rows)
+    coefs.to_csv(COEF_OUT, index=False)
+    print(f"wrote {COEF_OUT.relative_to(ROOT)} ({len(coefs)} coefficient rows)")
+    spread = (coefs[coefs["part"] == "presence"].groupby("term")["estimate"]
+              .agg(["min", "max", "median"]))
+    if not spread.empty:
+        spread = spread.assign(width=spread["max"] - spread["min"])
+        print(spread.sort_values("width", ascending=False).head(5).round(3).to_string())
     print(f"wrote {OUT.relative_to(ROOT)} ({len(table)} rows, "
           f"{table['held_out_country'].nunique()} countries)")
     return 0

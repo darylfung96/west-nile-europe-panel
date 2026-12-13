@@ -1,4 +1,4 @@
-"""Country-clustered bootstrap for the presence-part coefficients.
+"""Country-clustered bootstrap for the presence and count coefficients.
 
 Why this exists. Part A estimates 32 parameters on 16 countries. The
 cluster-robust sandwich cannot support that: the meat is a sum of at most 16
@@ -36,6 +36,7 @@ from wnv.models import hurdle as H  # noqa: E402
 FRAME = ROOT / "data" / "interim" / "europe" / "model_frame.csv"
 OUT = (ROOT / "data" / "interim" / "europe" / "results" / "count-model"
        / "hurdle_bootstrap_coefficients.csv")
+OUT_SIZE = OUT.with_name("hurdle_bootstrap_coefficients_size.csv")
 
 SEED = 20261110
 RESAMPLES = 400
@@ -45,7 +46,9 @@ MIN_DRAWS = 100
 def main() -> int:
     frame = pd.read_csv(FRAME, low_memory=False)
     train = frame[frame["split"] == "train"].copy()
-    base = H.fit_presence(train, FT.MODEL_F)
+    part_b = "--size" in sys.argv
+    base = (H.fit_size(train, FT.PART_B) if part_b
+            else H.fit_presence(train, FT.MODEL_F))
     base_params = base.result.params.astype(float)
 
     rng = np.random.default_rng(SEED)
@@ -60,7 +63,9 @@ def main() -> int:
             part["country"] = f"{country}__{copy}"
             pieces.append(part)
         try:
-            fitted = H.fit_presence(pd.concat(pieces, ignore_index=True), FT.MODEL_F)
+            pooled = pd.concat(pieces, ignore_index=True)
+            fitted = (H.fit_size(pooled, FT.PART_B) if part_b
+                      else H.fit_presence(pooled, FT.MODEL_F))
         except Exception:
             failed += 1
             continue
@@ -92,10 +97,11 @@ def main() -> int:
             "excludes_zero": bool(lo > 0 or hi < 0),
         })
     table = pd.DataFrame(rows)
-    table.to_csv(OUT, index=False)
+    table.to_csv(OUT_SIZE if part_b else OUT, index=False)
     kept = int(draws["draw"].nunique())
     sig = int(table["excludes_zero"].sum())
-    print(f"wrote {OUT.relative_to(ROOT)}: {kept} draws, {failed} failed, "
+    target = OUT_SIZE if part_b else OUT
+    print(f"wrote {target.relative_to(ROOT)}: {kept} draws, {failed} failed, "
           f"{len(table)} terms, {sig} excluding zero")
     return 0
 

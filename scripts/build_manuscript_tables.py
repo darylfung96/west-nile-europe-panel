@@ -17,6 +17,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,7 @@ FIXTURE = ROOT / "tests" / "fixtures" / "hurdle_metrics_frozen.csv"
 RESULTS = ROOT / "data" / "interim" / "europe" / "results" / "count-model"
 SCHEMA = ROOT / "data" / "interim" / "europe" / "panel_schema.json"
 PANEL = ROOT / "data" / "interim" / "europe" / "panel_2016_2026.csv"
+FRAME = ROOT / "data" / "interim" / "europe" / "model_frame.csv"
 OUT = ROOT / "papers" / "paper-1-data-panel" / "TABLES.md"
 
 MODELS = [
@@ -88,7 +90,9 @@ def labels() -> dict[str, str]:
 
 def fmt(value: object, digits: int) -> str:
     if pd.isna(value):
-        return "not stored"
+        # "not stored" read as a pipeline artefact; the caption says which cell
+        # cannot be estimated on a view and why.
+        return "not estimable"
     return f"{float(value):.{digits}f}"
 
 
@@ -133,16 +137,33 @@ def t1_coverage() -> str:
     return "\n".join(lines + [totals])
 
 
+def _variance_inflation(features: list[str]) -> dict[str, float]:
+    """Variance inflation per feature, from the training design it is fitted on.
+
+    The screen drops a pair above 0.85 correlation, which does not bound how far
+    a feature can be predicted from all the others together. The VIF does.
+    """
+    frame = pd.read_csv(FRAME, low_memory=False)
+    train = frame[frame["split"] == "train"]
+    block = train[features].astype(float)
+    block = (block - block.mean()) / block.std(ddof=0)
+    inverse = np.linalg.pinv(np.corrcoef(block.to_numpy().T))
+    return {name: float(value) for name, value in zip(features, np.diag(inverse))}
+
+
 def t2_specification() -> str:
     """T2. Which features enter which part, with the label each one carries."""
     fit = json.loads((RESULTS / "hurdle_fit.json").read_text())
     label = labels()
     presence = fit["features_F"]
     size = fit["features_part_b"]
-    lines = ["| Feature | Part A: presence | Part B: count |", "|---|---|---|"]
+    vif = _variance_inflation(presence)
+    lines = ["| Feature | Part A: presence | Part B: count | Variance inflation |",
+             "|---|---|---|---|"]
     for name in presence:
         count_cell = "yes" if name in size else "-"
-        lines.append(f"| {label.get(name, name)} | yes | {count_cell} |")
+        lines.append(f"| {label.get(name, name)} | yes | {count_cell} "
+                     f"| {vif.get(name, 0):.1f} |")
     coefficients = pd.read_csv(RESULTS / "hurdle_coefficients.csv")
     size_intercepts = int(((coefficients["variant"] == "F")
                            & (coefficients["part"] == "size")
@@ -150,14 +171,14 @@ def t2_specification() -> str:
 
     for name in size:
         if name not in presence:
-            lines.append(f"| {label.get(name, name)} | - | yes |")
+            lines.append(f"| {label.get(name, name)} | - | yes | - |")
     lines += [
         # Part B is fitted on positive rows only, so it carries intercepts for the
         # four countries with enough positives, not for all nine in Part A. The
         # row printed 9 in both columns and contradicted section 4.3 until fixed.
         f"| Country intercepts | {len(fit['country_groups'])} | "
-        f"{size_intercepts} |",
-        "| Population | free coefficient | log offset |",
+        f"{size_intercepts} | - |",
+        "| Population | free coefficient | log offset | - |",
         "",
         f"Part A uses {len(presence)} features and Part B uses {len(size)}. "
         f"Part A is fitted to {fit['n_train']:,} rows and Part B to the positive subset.",
@@ -169,7 +190,7 @@ def t3_comparison(fixture: pd.DataFrame) -> str:
     """T3. Eight metrics by six models, on all three views.
 
     The pooled panel is the headline; the other two are what stop the headline
-    being read as a general result. Empty cells print "not stored" because a
+    being read as a general result. Empty cells print "not estimable" because a
     blank would read as a zero.
     """
     parts = []
@@ -191,7 +212,7 @@ def t3_comparison(fixture: pd.DataFrame) -> str:
                 # A dagger marks a presence score the model does not emit itself:
                 # it is recoded from its expected count as 1 - exp(-mu), and a
                 # reader needs to tell a fitted probability from a derived one.
-                if metric in DERIVED_METRICS and model in DERIVED_MODELS and cell != "not stored":
+                if metric in DERIVED_METRICS and model in DERIVED_MODELS and cell != "not estimable":
                     cell += "\u2020"
                 cells.append(cell)
             rows.append(f"| {label} ({direction}) | " + " | ".join(cells) + " |")
@@ -285,7 +306,7 @@ def t5_sensitivity() -> str:
         "min_seasons": "Six or more seasons",
         "free_pop_offset": "Free population scale",
         "water_lc": "Mapped water",
-        "drop_coastal": "No coastal regions",
+        "drop_coastal": "Three cities dropped",
         "spearman_cut": "Spearman screen",
         "confirmed_only": "Confirmed cases only",
     }
@@ -296,7 +317,7 @@ def t5_sensitivity() -> str:
         "min_seasons": "Regions observed in at least six seasons",
         "free_pop_offset": "Population coefficient freed in Part B",
         "water_lc": "Mapped water replaces summer wet fraction",
-        "drop_coastal": "Drop regions with a coastline",
+        "drop_coastal": "Drop Bremerhaven, Ceuta and Melilla",
         "spearman_cut": "Collinearity screen by Spearman",
         "confirmed_only": "Outcome and lag restricted to confirmed cases",
     }
@@ -323,19 +344,38 @@ def t6_importance() -> str:
     """T6. Coefficients grouped into blocks, so a reader sees where signal sits."""
     coef = pd.read_csv(RESULTS / "hurdle_coefficients.csv")
     coef = coef[coef["variant"] == "F"]
+    fitted = set(json.loads((RESULTS / "hurdle_fit.json").read_text())["features_F"])
     label = labels()
-    lines = ["| Block | Feature | Part A coefficient | Part A p | Part B coefficient | "
-             "Part B p |", "|---|---|---:|---:|---:|---:|"]
+    # A model-based p-value is not printed here. The covariance is clustered on
+    # country, which with 16 clusters is the case where the nominal p is least
+    # trustworthy, and the paper says so in section 4.3. The country bootstrap
+    # interval carries the same information without the pretence of a null.
+    boot = pd.read_csv(RESULTS / "hurdle_bootstrap_coefficients.csv")
+    lines = ["| Block | Feature | Part A coefficient | Part A 95% interval | "
+             "Part B coefficient | Part B 95% interval |",
+             "|---|---|---:|---|---:|---|"]
     for block, members in BLOCKS.items():
-        for name in members:
+        # The screen in section 4.4 removed one candidate before fitting. A row
+        # reading "not entered" in both parts would advertise a coefficient that
+        # does not exist, so the table carries the features that were fitted.
+        for name in (n for n in members if n in fitted):
             a = coef[(coef["part"] == "presence") & (coef["term"] == name)]
             b = coef[(coef["part"] == "size") & (coef["term"] == name)]
+            row = boot[boot["term"] == name]
             a_cell = f"{a['estimate'].iloc[0]:+.3f}" if len(a) else "not entered"
-            a_p = f"{a['p_value'].iloc[0]:.4f}" if len(a) else "-"
+            if not len(a):
+                a_ci = "-"
+            elif row.empty:
+                a_ci = "not stored"
+            else:
+                a_ci = f"{row['boot_lo'].iloc[0]:+.3f} to {row['boot_hi'].iloc[0]:+.3f}"
             b_cell = f"{b['estimate'].iloc[0]:+.3f}" if len(b) else "not entered"
-            b_p = f"{b['p_value'].iloc[0]:.4f}" if len(b) else "-"
-            lines.append(f"| {block} | {label.get(name, name)} | {a_cell} | {a_p} | "
-                         f"{b_cell} | {b_p} |")
+            # Part B has no bootstrap, so its interval is the Wald interval from
+            # the cluster-robust covariance, which the caption says.
+            b_ci = ("-" if not len(b)
+                    else f"{b['ci_low'].iloc[0]:+.3f} to {b['ci_high'].iloc[0]:+.3f}")
+            lines.append(f"| {block} | {label.get(name, name)} | {a_cell} | {a_ci} | "
+                         f"{b_cell} | {b_ci} |")
     return "\n".join(lines)
 
 
@@ -355,7 +395,8 @@ def t7_provenance() -> str:
         ("Data hash", fit["data_hash"], "over code, season, y, split"),
         ("Content hash", sens["content_hash"].iloc[0], "over modelled feature values"),
         ("Code hash", sens["code_hash"].iloc[0], "over the model modules"),
-        ("Metrics fixture", "235 rows", "tests/fixtures/hurdle_metrics_frozen.csv"),
+        ("Metrics fixture", f"{sum(1 for _ in FIXTURE.open()) - 1:,} rows",
+         "tests/fixtures/hurdle_metrics_frozen.csv"),
     ]
     lines = ["| Quantity | Value | Source |", "|---|---|---|"]
     lines += [f"| {name} | `{value}` | {source} |" for name, value, source in rows]

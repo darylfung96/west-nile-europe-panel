@@ -1,0 +1,73 @@
+n,item,section,status,verdict,gap,action
+1,M1 count part not truncated,3 Major,Done,addressed,,
+2,M2 zeros depend on the outcome,3 Major,Done,partial,"Coverage still built from case tables; bias bounded, not removed.",
+3,M3 German zeros,3 Major,Done,partial,"Fixed budget, about 45% of the remaining rows, not flagged as a different metric.",
+4,M4 feature selection,3 Major,Done,partial,,
+5,M5 sixteen clusters,3 Major,Done,addressed,,
+6,M6 fixed intercepts,3 Major,Done,addressed,,
+7,M7 offset,3 Major,Done,addressed,,
+8,M8 scoring rules,3 Major,Done,partial,Log score and RPS cover three models only; the baselines go unscored.,
+9,M9 temporal design,3 Major,Done,partial,2024 presence origin not scored; the four origins stop at 2023.,
+10,M10 spatial dependence,3 Major,Done,addressed,,
+11,M11 comparators,3 Major,Done,partial,Population-only null absent; no ablation; country-mean not renamed.,
+12,M12 covariate definitions,3 Major,Done,addressed,,Elevation source corrected from CORINE to SRTM in the codebook generator.
+13,M13 robustness anomalies,3 Major,Done,addressed,,
+14,M14 claims and framing,3 Major,Done,partial,No pre-defined useful threshold; journal fit not addressed.,
+15,158 positives in incomplete seasons,4 Inconsistencies,Done,partial,§3.3 still says the 2025 counts were accruing.,
+16,801 and 996 in 2026,4 Inconsistencies,Done,partial,2026's 801 zeros are implied but were not stated.,2026's 801 observed zeros now stated.
+17,19 countries against 16 clusters,4 Inconsistencies,Done,partial,No roster names the 19 frame countries.,
+18,Austria in the headline set,4 Inconsistencies,Done,partial,The Austria and Slovakia sentence survived unchanged.,"Sentence rewritten: Austria drops out for 2023, Slovakia never enters."
+19,"18 French, Croatian and Slovak positives",4 Inconsistencies,Done,partial,§5.6 called the 252 rows unscored while scoring them.,Now called rows held out of the headline set.
+20,Germany zero in every season,4 Inconsistencies,Done,addressed,,
+21,Figure 1 colour scale,4 Inconsistencies,Done,partial,"Map title said published case count, though shading is reporting status.",Caption title changed to 'Seasons with a reporting status'.
+22,Figure 2 caption,4 Inconsistencies,Done,partial,§4.4 still described Figure 2 as the Pearson pair screen.,"Sentence rewritten: outcome screen, collinearity rule separate."
+23,Figure 5 calibration direction,4 Inconsistencies,Done,addressed,,
+24,Two of six contrasts,4 Inconsistencies,Done,partial,Said two of six XGBoost contrasts; the table shows three.,Two of six corrected to three of six.
+25,Every interval excludes zero,4 Inconsistencies,Done,addressed,,
+26,Bootstrap intervals cross zero,4 Inconsistencies,Done,addressed,,
+27,Offset claim in §5.6 against §6,4 Inconsistencies,Done,addressed,,
+28,Table 3 accuracy not reported,4 Inconsistencies,Done,partial,Table 3 has no accuracy column and the letter said it did.,"Letter now says accuracy is reported in section 5.5, not Table 3."
+29,Appendix B.3 calibration slope,4 Inconsistencies,Done,addressed,,
+30,Appendix B.1 alpha reversed,4 Inconsistencies,Done,addressed,,Appendix B.1 mu redefined as the untruncated mean.
+31,Summer temperature in Table 2,4 Inconsistencies,Done,partial,Table 2 has no summer temperature row.,
+32,Abstract 184 rows,4 Inconsistencies,Done,addressed,,
+33,Equation 5 typesetting,5 Minor,Done,addressed,,
+34,Equation 7 floor and deviance,5 Minor,Done,addressed,,
+35,Equation 10 ties,5 Minor,Done,partial,No tie-draw sensitivity for the budget.,
+36,Duplicated regions in the budget,5 Minor,Done,addressed,,
+37,Odds ratio SD in degrees,5 Minor,Done,partial,The standard deviation behind the odds ratio is not given in degrees.,
+38,Culex restuans and dead birds,5 Minor,Done,partial,US references still support European ecology; the dead-crow claim remains.,
+39,Highlights over 85 characters,5 Minor,Done,addressed,,
+40,Abstract over 250 words,5 Minor,Done,addressed,,
+41,Objectives line wraps,5 Minor,Done,addressed,,
+42,Self-evaluative phrases,5 Minor,Done,partial,Reader-address phrasing remains.,
+43,ERA5 April to May window,5 Minor,Done,addressed,,
+44,Data availability link,5 Minor,Done,not,Same placeholder as row 45.,Open: needs the authors.
+45,Contributions and funding,5 Minor,Open,not,,Open: needs the authors' own contribution and funding statements.
+46,Refs 78 to 82 under-reporting,6 References,Done,addressed,,
+47,Refs 99 and 100 transferability,6 References,Done,partial,The letter has no entry for this bullet.,
+48,Ref 102 as a generalisation bound,6 References,Done,addressed,,
+49,Refs 89 and 90 variable importance,6 References,Done,addressed,,
+50,Ref 70 as a hurdle reference,6 References,Done,addressed,,
+51,Ref 96 cluster bootstrap,6 References,Done,addressed,,
+52,Replace the padding,6 References,Done,addressed,,
+53,Check every DOI,6 References,Done,addressed,,
+54,Ten new references,6 References,Done,partial,A duplicate reference; fewer new entries than the letter claims.,Duplicate Farooq entry merged; references fall from 116 to 115.
+55,The 2026 Science News entry,6 References,Done,addressed,,
+56,Figure 1 colour scale,7 Figures,Done,partial,Same map-title defect as row 21.,Same title fix as row 21.
+57,Figure 2 replace or re-caption,7 Figures,Done,partial,Same Figure 2 description as row 22.,Same Figure 2 fix as row 22.
+58,Figure 3 title and legend,7 Figures,Done,addressed,,
+59,Figure 4 intervals,7 Figures,Done,addressed,,
+60,Figure 5 equal-count bins,7 Figures,Done,addressed,,
+61,Figure 7 skill panel,7 Figures,Done,partial,"No per-country table in §5.7, only an AUC range.",
+62,Figure 8 intervals and colour,7 Figures,Done,partial,Figure 8 caption does not mention intervals or bar colour.,
+63,Zero-truncated NB,8 Analyses,Refused,addressed,,Refit was reported all along; tracker relabelled from Refused to Done.
+64,Zero-coding audit,8 Analyses,Done,partial,195 incomplete rows were filed under no count at all.,"The 9,046 split into 8,667 outside, 184 uncounted, 195 open."
+65,Within-country capture and curves,8 Analyses,Done,partial,No within-country curve or table; no macro-average AUC.,
+66,Rolling origin to 2024,8 Analyses,Done,refused,,
+67,Mixed-effects hurdle,8 Analyses,Done,partial,Only the presence part is mixed; the count part stays fixed.,
+68,"Log score, RPS and PIT",8 Analyses,Done,addressed,,
+69,Moran's I and neighbour lag,8 Analyses,Done,partial,"Moran's I is one pooled value, not per season or per part.",
+70,ZINB and GAM comparators,8 Analyses,Refused,refused,,
+71,Population elasticity,8 Analyses,Done,addressed,,
+72,Population-weighted climate,8 Analyses,Refused,refused,,

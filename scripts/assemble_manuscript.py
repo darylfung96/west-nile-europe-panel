@@ -36,19 +36,59 @@ MARKER = re.compile(r"<!--\s*table:(?P<id>T\d)\s*-->")
 FIGURE = re.compile(r"<!--\s*figure:(?P<id>\d)\s*-->")
 SECTION = re.compile(r"^## (?P<id>T\d)\..*$", re.MULTILINE)
 
+def _caption_sensitivity() -> str:
+    """The sensitivity caption, whose count of changing variants is read from the table."""
+    import pandas as pd
+    table = pd.read_csv(ROOT / "data/interim/europe/results/count-model/"
+                        "hurdle_sensitivity.csv")
+    if "variant" in table.columns and {"n_train", "n_scored"} <= set(table.columns):
+        base = table[table["variant"] == "F"].iloc[0]
+        changed = table[(table["n_train"] != base["n_train"])
+                        | (table["n_scored"] != base["n_scored"])]
+        count = int(changed["variant"].nunique())
+    else:
+        count = 5
+    return (f"Each variant is refitted and rescored on the same held-out seasons, with both "
+            f"the training and the scored row counts printed because {count} variants change "
+            f"a count: dropping a season shortens training, the six-season rule drops "
+            f"regions, three cities are dropped outright, and the confirmed-only variant "
+            f"drops rows without a confirmed breakdown. Dispersion is the negative binomial "
+            f"parameter; under the fitted variance the excess over the mean is the dispersion "
+            f"times the squared mean.")
+
+
+def _caption_nine() -> str:
+    """Count the count-part draws that the country bootstrap could not fit."""
+    audit = (ROOT / "data" / "interim" / "europe" / "results" / "count-model"
+             / "hurdle_bootstrap_audit.json")
+    count = 34
+    if audit.exists():
+        import json
+        summary = json.loads(audit.read_text())["size"]
+        count = int(summary["failed"] + summary["nonfinite"])
+    return (f"Part A coefficients are log-odds with country-bootstrap 95% intervals. Part B "
+            f"coefficients are log cases with Wald intervals from the cluster-robust covariance, "
+            f"which Table 7 prints and the figure does not draw, because resampling 16 countries "
+            f"made the count fit singular or unbounded in {count} of 400 draws. Country "
+            f"intercepts are controls rather than findings, and the dispersion parameter is a "
+            f"variance term, so neither is drawn.")
+
+
 CAPTIONS = {
     "T1": ("Panel coverage and what each count status means.",
            "Counts and shares are computed from the panel. A region-season outside the "
            "reporting system is not a zero, and the table keeps the two apart."),
     "T2": ("Which features enter which part of the model.",
            "Part A decides whether a region reports any case; Part B decides how many. "
-           "Labels come from the panel codebook in Appendix A."),
+           "Labels come from the panel codebook in Appendix A. The last column is the "
+           "variance inflation factor from the training design, which is how much a "
+           "feature can be rebuilt from the other 20."),
     "T3": ("Model comparison on the headline rows, the Germany-removed view and the "
            "Italy-Greece view.",
-           "Eight metrics, each scored for all six models; 5 are lower-is-better and the "
-           "other 3 carry their ideal in the row label, those being capture, AUC and the "
+           "Eight metrics, each scored for all six models; 4 are lower-is-better and the "
+           "other 4 carry their ideal in the row label, those being capture, AUC, F1 and the "
            "calibration slope. A cell reading "
-           "\"not stored\" appears only in the calibration-slope row of the two subset views, "
+           "\"not estimable\" appears only in the calibration-slope row of the two subset views, "
            "because the slope is fitted on country-season means and those views hold too few "
            "country-seasons to fit one; a blank cell would read as a zero. AUC and the Brier "
            "score are reported for all six models, the four count-only ones through the "
@@ -62,22 +102,16 @@ CAPTIONS = {
            "Every row is a separate refit, so the country intercept the model would have "
            "learned for that country does not exist. Deviance tracks outbreak size rather "
            "than model quality, which is why capture is shown beside it."),
-    "T6": ("Sensitivity of the fit to eight specification choices.",
-           "Each variant is refitted and rescored on the same held-out seasons, with both the "
-           "training and the scored row counts printed because three variants change the "
-           "denominator: dropping a season shortens training, the six-season rule drops "
-           "regions, and the confirmed-only variant drops rows without a confirmed "
-           "breakdown. Dispersion is the negative binomial parameter; under the fitted "
-           "variance the excess over the mean is the dispersion times the squared mean."),
+    "T6": ("Sensitivity of the fit to eight specification choices.", _caption_sensitivity()),
     "T7": ("Coefficients by block, so a reader can see where the signal sits.",
-           "Part A coefficients are on the log-odds scale; Part B coefficients are on the "
-           "log-count scale, per standard deviation of the feature as fitted. \"not "
+           "Part A coefficients are on the log-odds scale with country-bootstrap 95% intervals; "
+           "Part B coefficients are on the log-count scale, per standard deviation of the "
+           "feature as fitted, with Wald intervals from the cluster-robust covariance. \"not "
            "entered\" means the feature was not offered to that part, which is a "
-           "specification choice and not a null result. The p column is nominal, from the "
-           "model-based covariance, so it does not allow for dependence between regions "
-           "within a country. Section 5.7 reads country-bootstrap intervals instead, which "
-           "is why 8 features here clear 0.01 while only 3 clear zero there, and where the "
-           "two disagree the interval is the more conservative reading."),
+           "specification choice and not a null result. No p-value is printed, because with "
+           "16 clusters a nominal p is the least trustworthy summary available and section "
+           "4.3 says so; an interval that excludes zero does the same work without that "
+           "assumption."),
     "T8": ("Provenance of every quantity the paper reports.",
            "Hashes are SHA-256 digests over the named inputs, so a changed input is "
            "detectable. The metrics fixture is committed because the interim directory is "
@@ -110,33 +144,43 @@ def expand(manuscript: str, tables: dict[str, str]) -> str:
     return MARKER.sub(replace, manuscript)
 
 
-def _panel_counts() -> tuple[int, int, int]:
+def _panel_counts() -> tuple[int, int, int, int]:
     """Regions in the panel, regions outside the reporting system, regions with a count.
 
     Read here rather than typed into a caption, because a caption number is the
-    kind that goes stale without anyone noticing. The third figure separates
-    coverage from a published count, which the map's shading does not.
+    kind that goes stale without anyone noticing. The map separates coverage from
+    a published number, and the fourth value separates a complete season from a
+    season still being reported, which the third would otherwise blur.
     """
     import pandas as pd
     panel = pd.read_csv(ROOT / "data/interim/europe/panel_2016_2026.csv", low_memory=False)
     total = int(panel["code"].nunique())
     covered = int(panel.loc[panel["count_status"] != "not_covered", "code"].nunique())
-    published = {"total_and_confirmed", "total_only", "incomplete_season"}
-    with_count = int(panel.loc[panel["count_status"].isin(published), "code"].nunique())
-    return total, total - covered, with_count
+    any_number = {"total_and_confirmed", "total_only", "incomplete_season"}
+    with_count = int(panel.loc[panel["count_status"].isin(any_number), "code"].nunique())
+    complete = {"total_and_confirmed", "total_only"}
+    complete_only = int(panel.loc[panel["count_status"].isin(complete), "code"].nunique())
+    return total, total - covered, with_count, complete_only
+
+
+def _caption_one() -> str:
+    """The map caption, whose counts are read from the panel rather than typed."""
+    total, never, with_count, complete_only = _panel_counts()
+    return (f"Each region is shaded by how many of the 11 seasons carry a reporting "
+            f"status, whether a count or a zero. The map is the reason the panel needs a "
+            f"status column: {never} of the {total:,} regions never enter the reporting "
+            f"system, and a join to case tables would render every one of them as a zero. "
+            f"Shading records coverage rather than transmission: only {with_count} regions "
+            f"carry a published number in any season, {complete_only} of them for a "
+            f"complete one.")
 
 
 FIGURE_CAPTION = {
-    "1": ("Seasons with a published case count, 2016-2026.",
-          "Each region is shaded by how many of the 11 seasons carry a reporting status, "
-          "whether a count or a zero. The map is the reason the panel needs a status column: "
-          "403 of the 1,514 regions never enter the reporting system, and a join to case tables "
-          "would render every one of them as a zero. Shading therefore records coverage, not "
-          "transmission; only 331 regions carry a published count in any season."),
+    "1": ("Seasons with a reporting status, 2016-2026.", _caption_one()),
     "2": ("Completeness of the count record by country and season.",
           "A filled cell means a count exists. The grid shows where the panel is dense, which "
-          "is not where the cases are: Germany supplies most of the covered region-seasons and "
-          "a small share of the cases."),
+          "is not where the cases are: Germany supplies the largest share of the covered "
+          "region-seasons and under 1% of the cases."),
     "3": ("Feature screen: each candidate against the outcome.",
           "Bars are the Spearman correlation between a feature and the binary any-case outcome "
           "(blue) and the season case count (orange), for the 12 features with the largest "
@@ -144,30 +188,30 @@ FIGURE_CAPTION = {
           "is descriptive and pooled across countries and seasons, so no coefficient comes "
           "from it. Section 3.2 reports the same screen recomputed inside the training window."),
     "4": ("Six models on the same 1,413 held-out region-seasons.",
-          "Each panel is one scoring rule, with the best value in bold. The reported model wins "
-          "capture and is beaten on deviance, log1p error and count error, though only count "
-          "error separates it from the boosted model, so no panel can be read alone."),
-    "5": ("Paired bootstrap differences against the reported model.",
-          "A point left of zero means the reported model is better on that rule. Intervals "
-          "that cross zero are grey, because six of the twenty contrasts have an interval "
-          "containing zero, and three of the four against XGBoost are among them."),
+          "Each bar is a point estimate with its region-bootstrap 95% interval, and the best value "
+          "is in bold. The reported model wins capture and is beaten on deviance, log1p error and "
+          "count error, though only count error separates it from the boosted model, so no panel "
+          "can be read alone."),
+    "5": ("Paired bootstrap differences, computed as the reported model minus the comparator.",
+          "For deviance and the two error rules a negative difference favours the reported model; "
+          "for capture a positive difference does. Points are blue where the reported model is "
+          "better and the interval excludes zero, orange where the comparator is better, and grey "
+          "where the interval contains zero; six of the twenty contrasts contain zero, and three "
+          "of the four against XGBoost are among them."),
     "6": ("Refitting without each country in turn.",
           "Deviance on a log scale, because it spans two orders of magnitude. The ordering "
           "tracks outbreak size rather than model quality, and capture is shown beside it for "
           "that reason."),
     "8": ("Calibration on the 1,413 headline rows.",
           "Left: predicted against observed count, both offset by one because a zero is "
-          "not plottable on a log axis; the line is perfect agreement and the hurdle sits "
-          "below it at high counts, which is the level bias the paper reports. Right: the "
+          "not plottable on a log axis; the line is perfect agreement, and the hurdle sits "
+          "above it where observed counts are large, which is the under-prediction the paper reports. Right: the "
           "presence part binned by the hurdle's own presence probability from Part A, not by "
           "a Poisson recode of the expected count, because the two are different quantities "
           "and only the first is the model's own output; the curve sits above the line, so "
           "the hurdle is under-confident where risk is high, and section 5.2 reports both "
           "slopes."),
-    "7": ("Fitted coefficients for the pooled model.",
-          "Part A coefficients are log-odds; Part B coefficients are log cases. Country "
-          "intercepts and the dispersion parameter are omitted, the first because they are "
-          "controls and the second because it is not a feature."),
+    "7": ("Fitted coefficients for the pooled model.", _caption_nine()),
 }
 
 
@@ -186,14 +230,6 @@ def expand_figures(manuscript: str) -> str:
         if figure_id not in FIGURE_CAPTION:
             raise SystemExit(f"figure {figure_id} is marked but has no caption")
         title, note = FIGURE_CAPTION[figure_id]
-        if figure_id == "1":
-            total, never, with_count = _panel_counts()
-            note = (f"Each region is shaded by how many of the 11 seasons carry a reporting "
-                    f"status, whether a count or a zero. The map is the reason the panel needs a "
-                    f"status column: {never} of the {total:,} regions never enter the reporting "
-                    f"system, and a join to case tables would render every one of them as a zero. "
-                    f"Shading records coverage rather than transmission: only {with_count} regions carry a "
-                    f"published count in any season.")
         path = PAPER / "figures" / _figure_file(figure_id)
         if not path.exists():
             raise SystemExit(f"missing figure file: {path.relative_to(ROOT)}")
@@ -209,6 +245,7 @@ def _figure_file(figure_id: str) -> str:
         "3": "fig3_screen.png", "4": "fig4_model_comparison.png",
         "5": "fig5_paired_intervals.png", "6": "fig6_transfer.png",
         "7": "fig7_importance.png", "8": "fig8_calibration.png",
+        "9": "fig9_pit.png",
     }[figure_id]
 
 

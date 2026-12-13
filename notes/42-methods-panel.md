@@ -56,9 +56,11 @@ elsewhere and reach the panel only when a season has them:
 | Season | Source | Grain | Counts |
 |---|---|---|---|
 | 2016–2020 | ECDC Atlas archive | region × week, cumulative as of that week | confirmed + all cases |
-| 2021–2023 | **nothing yet** | — | none |
+| 2021–2023 | ECDC annual regional tables | region × season | confirmed + all cases |
 | 2024 | weekly app vintages | region × season | none (binary only) |
 | 2025 | weekly app vintages | region × season | confirmed + probable |
+
+Counts arrive with the annual regional tables for 2021–2023 (verified 2026-11-11).
 | 2026 | weekly app vintages | region × season | confirmed + probable + total |
 | 2007–2024 | Farooq & Semenza public panel | region × **year** | `wnf_sum` (annual) |
 
@@ -108,8 +110,8 @@ two minutes when refreshed, the climate summary 20 s). Regenerable with
 Brescia (239 km²), Verona (177), Ferrara (147), Viterbo (131), Foggia (129),
 Perugia (125), Como (103), Varese (102) — Lake Garda and Lake Iseo, the Po
 delta, Lake Bolsena, the Foggia lagoons, Lake Trasimeno, Lake Como, Lake
-Maggiore. The layer recovers the water bodies it is supposed to. National summer
-total: 2,717 km², 0.91 % of land.
+Maggiore. European summer totals come to 2,717 km² for Italy, 0.91 % of its land,
+and each named lake appears at its expected size.
 
 **First look, not a finding.** Comparing the 38 affected against the 69
 unaffected regions (medians): population density 212 vs 162 per km², summer
@@ -146,9 +148,9 @@ essentially the *lowland agricultural plain*: an irrigated, densely populated
 flatland whose hills behind it are forested and unaffected. Elevation, land
 cover, rainfall and population are all pointing at the same place, so the single
 country-season cannot separate "irrigated habitat" from "lowland agriculture
-with people in it" — or from "the plain where the mosquito species lives". That
-is exactly what the multi-country, multi-year panel is for, and it is why the
-features are recorded separately rather than collapsed into an index.
+with people in it" — or from "the plain where the mosquito species lives". The multi-country, multi-year panel exists to separate those 4 readings, which is
+why land cover, water, climate and population stay as separate columns instead of
+collapsing into one index.
 
 ## What the gate proved, and what it did not
 

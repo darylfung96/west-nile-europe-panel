@@ -1,8 +1,8 @@
 # Codebook - West Nile virus Europe panel, 2016-2026
 
-16,654 rows, 49 columns, one row per region per season.
+16,654 rows, 50 columns, one row per region per season.
 
-The schema file `panel_schema.json` repeats this information as 49 machine-readable entries.
+The schema file `panel_schema.json` repeats this information as 50 machine-readable entries.
 
 | Column | Type | Non-null | Unit | Description |
 |---|---|---:|---|---|
@@ -18,9 +18,9 @@ The schema file `panel_schema.json` repeats this information as 49 machine-reada
 | `population_density` | float64 | 15,150 | persons per km2 | Residents per square kilometre |
 | `elderly_fraction` | float64 | 15,124 | share | Share of residents aged 65 and over |
 | `population_year` | float64 | 15,150 | year | Year the population value refers to |
-| `gsw_occurrence` | float64 | 16,643 | share | Share of the region where surface water was detected at least once, 2015-2021 |
-| `gsw_seasonality` | float64 | 16,621 | source units | Seasonality of surface water, JRC Global Surface Water definition |
-| `gsw_recurrence` | float64 | 16,643 | share | Share of the region where surface water is present most of the year |
+| `gsw_occurrence` | float64 | 16,643 | share | Share of the months, 2015-2021, in which the region's surface water was present |
+| `gsw_seasonality` | float64 | 16,621 | months | Months per year in which surface water is present, 2015-2021 |
+| `gsw_recurrence` | float64 | 16,643 | share | Share of the years, 2015-2021, in which surface water returned |
 | `summer_wet_fraction` | float64 | 16,654 | share | Share of the region that is wet in summer |
 | `summer_wet_months` | float64 | 16,654 | source units | Summer wetness duration, product definition |
 | `summer_water_std` | float64 | 16,654 | source units | Variation in summer water area |
@@ -55,6 +55,7 @@ The schema file `panel_schema.json` repeats this information as 49 machine-reada
 | `label_status` | str | 16,654 | text | Whether the region sits inside the source's coverage |
 | `label_complete` | int64 | 16,654 | 0/1 | Coverage completeness flag |
 | `count_status` | str | 16,654 | text | Count state: not_covered, observed_zero, total_and_confirmed, total_only, no_counts or incomplete_season |
+| `zero_basis` | str | 16,654 | text | How the outcome was read: published, inferred or none |
 
 ## Sources
 

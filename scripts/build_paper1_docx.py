@@ -14,7 +14,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "papers/paper-1-data-panel/PAPER-1.md"
-FIG = ROOT / "data/interim/europe/results/paper-1-figures"
+FIG = ROOT / "papers/paper-1-data-panel/figures"
 OUT = ROOT / "papers/paper-1-data-panel/PAPER-1.docx"
 
 INK = RGBColor(0x1A, 0x1A, 0x1A)

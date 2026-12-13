@@ -1,0 +1,73 @@
+n,item,status,verified,detail
+1,M1 count part not truncated,Done,pass,"forms ['truncated', 'untruncated']; present: 4.0065, 9.0877, 5.4782, 6.4139"
+2,M2 zeros depend on the outcome,Done,pass,"labels header code,season,country,affected,affected_fi; pinned True"
+3,M3 German zeros,Done,pass,"10 budgets, 2 scopes; present: 0.5388, 0.9421"
+4,M4 feature selection,Done,pass,"present: Variance inflation, 10.1"
+5,M5 sixteen clusters,Done,pass,"intervals True, no p column True"
+6,M6 fixed intercepts,Done,pass,"349 coefficient rows; present: 0.643, 0.948, 0.8847"
+7,M7 offset,Done,pass,"present: 0.357, 0.159 to 0.556, 0.5880, 1.2385"
+8,M8 scoring rules,Done,pass,"prose present: 0.6615, 0.9260, 1.1100, 0.5654, ...; figure True"
+9,M9 temporal design,Done,pass,"4 test seasons; present: 0.9367, 0.9035"
+10,M10 spatial dependence,Done,pass,"json keys present; present: 0.2911, 0.3196, 0.2513, 0.6004"
+11,M11 comparators,Done,pass,present: count:poisson
+12,M12 covariate definitions,Done,pass,"schema and prose; present: share of months, share of years"
+13,M13 robustness anomalies,Done,pass,"present: Bremerhaven, Ceuta, Melilla"
+14,M14 claims and framing,Done,fail,error: substring not found
+15,158 positives in incomplete seasons,Done,pass,"present: 158, 2025"
+16,801 and 996 in 2026,Done,pass,"present: 996, 801, 777"
+17,19 countries against 16 clusters,Done,pass,cluster sentence present
+18,Austria in the headline set,Done,pass,"AT covered 2022=35, 2023=0, prose=True"
+19,"18 French, Croatian and Slovak positives",Done,pass,"present: 252, 18 positives, 64"
+20,Germany zero in every season,Done,pass,no such claim
+21,Figure 1 colour scale,Done,pass,present: Seasons covered
+22,Figure 2 caption,Done,pass,caption carries no rejected-pair claim
+23,Figure 5 calibration direction,Done,pass,highest decile forecast 0.570 against observed 0.697
+24,Two of six contrasts,Done,pass,the twenty-contrast passage names the six
+25,Every interval excludes zero,Done,pass,scoped to the named contrasts
+26,Bootstrap intervals cross zero,Done,pass,no p-value column
+27,Offset claim in §5.6 against §6,Done,pass,section 6 names both reasons
+28,Table 3 accuracy not reported,Done,pass,present: section 5.5
+29,Appendix B.3 calibration slope,Done,pass,present: equation 11
+30,Appendix B.1 alpha reversed,Done,pass,present: mathrm{Var}
+31,Summer temperature in Table 2,Done,pass,present: not entered
+32,Abstract 184 rows,Done,fail,error: substring not found
+33,Equation 5 typesetting,Done,pass,"present: \operatorname{logit}, \frac{P_i}{\bar{P}}"
+34,Equation 7 floor and deviance,Done,pass,"present: 4.9684, 3.5785"
+35,Equation 10 ties,Done,pass,tie rule present
+36,Duplicated regions in the budget,Done,pass,"present: 458, all 400"
+37,Odds ratio SD in degrees,Done,pass,present: per standard deviation
+38,Culex restuans and dead birds,Done,pass,absent from the body
+39,Highlights over 85 characters,Done,pass,"lengths [79, 77, 63, 75, 75]"
+40,Abstract over 250 words,Done,fail,error: substring not found
+41,Objectives line wraps,Done,pass,"5 lines, no continuations True"
+42,Self-evaluative phrases,Done,pass,absent
+43,ERA5 April to May window,Done,pass,"window True, prose True"
+44,Data availability link,Done,pass,release URL named
+45,Contributions and funding,Open,pass,"status Open, explained in the letter True"
+46,Refs 78 to 82 under-reporting,Done,pass,present: completeness and timeliness
+47,Refs 99 and 100 transferability,Done,pass,present: other applied fields
+48,Ref 102 as a generalisation bound,Done,pass,present: correction for the variance
+49,Refs 89 and 90 variable importance,Done,pass,"present: Strobl, Olden"
+50,Ref 70 as a hurdle reference,Done,pass,"ledger True, cited True"
+51,Ref 96 cluster bootstrap,Done,pass,present: paired bootstrap
+52,Replace the padding,Done,pass,"present: Field, Cameron"
+53,Check every DOI,Done,pass,"116 references, 116 with a DOI, 0 without"
+54,Ten new references,Done,pass,"pekel True, erazo True"
+55,The 2026 Science News entry,Done,pass,record2026 in the ledger
+56,Figure 1 colour scale,Done,pass,present: Seasons covered
+57,Figure 2 replace or re-caption,Done,pass,caption carries no rejected-pair claim
+58,Figure 3 title and legend,Done,pass,present: Spearman
+59,Figure 4 intervals,Done,pass,present: errorbar
+60,Figure 5 equal-count bins,Done,pass,present: equal-count tenths
+61,Figure 7 skill panel,Done,pass,the per-country range is stated in one sentence
+62,Figure 8 intervals and colour,Done,pass,present: excludes_zero
+63,Zero-truncated NB,Done,fail,"status Done, attempt reported True, stale copies []"
+64,Zero-coding audit,Done,pass,"present: 801, 6,807, 9,046"
+65,Within-country capture and curves,Done,pass,present: within country
+66,Rolling origin to 2024,Done,pass,"script True, 2024 reason True"
+67,Mixed-effects hurdle,Done,pass,"stored True, prose True"
+68,"Log score, RPS and PIT",Done,pass,"present: 0.6615, 0.9260"
+69,Moran's I and neighbour lag,Done,pass,script True
+70,ZINB and GAM comparators,Refused,pass,status Refused
+71,Population elasticity,Done,pass,script True; present: 0.159 to 0.556
+72,Population-weighted climate,Refused,pass,status Refused

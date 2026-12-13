@@ -54,6 +54,15 @@ POP_URL = (
     "demo_r_pjanaggr3?format=JSON&lang=EN&sex=T&age={age}&time={year}"
 )
 POP_DIR = RAW / "eurostat" / "europe_population"
+ZERO_BASIS = {
+    "total_and_confirmed": "published",
+    "total_only": "published",
+    "observed_zero": "inferred",
+    "not_covered": "none",
+    "incomplete_season": "none",
+    "no_counts": "none",
+}
+
 YEARS = list(range(2016, 2027))
 
 COUNTRY_NAMES = {
@@ -464,10 +473,17 @@ def main() -> int:
                     row["elderly_fraction"] = round(old / total, 4)
             rows.append(row)
 
+    # A zero is only as strong as the frame it sits in. `zero_basis` records that
+    # in one column so the caller can see whether an absent region was read as a
+    # zero inside a covered country, or simply never covered.
+    for row in rows:
+        row["zero_basis"] = ZERO_BASIS[row["count_status"]]
+
     label_fields = [
         "code", "season", "country", "affected", "affected_final",
         "cases_total", "cases_confirmed", "first_reported",
         "label_source", "label_status", "label_complete", "count_status",
+        "zero_basis",
         "population", "elderly_fraction", "population_year",
     ]
     with (EUROPE / "labels.csv").open("w", newline="") as fh:

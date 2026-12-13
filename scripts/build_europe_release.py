@@ -23,9 +23,9 @@ SPEC = {
     "population_density": ("Residents per square kilometre", "persons per km2"),
     "elderly_fraction": ("Share of residents aged 65 and over", "share"),
     "population_year": ("Year the population value refers to", "year"),
-    "gsw_occurrence": ("Share of the region where surface water was detected at least once, 2015-2021", "share"),
-    "gsw_seasonality": ("Seasonality of surface water, JRC Global Surface Water definition", "source units"),
-    "gsw_recurrence": ("Share of the region where surface water is present most of the year", "share"),
+    "gsw_occurrence": ("Share of the months, 2015-2021, in which the region's surface water was present", "share"),
+    "gsw_seasonality": ("Months per year in which surface water is present, 2015-2021", "months"),
+    "gsw_recurrence": ("Share of the years, 2015-2021, in which surface water returned", "share"),
     "summer_wet_fraction": ("Share of the region that is wet in summer", "share"),
     "summer_wet_months": ("Summer wetness duration, product definition", "source units"),
     "summer_water_std": ("Variation in summer water area", "source units"),
@@ -60,6 +60,7 @@ SPEC = {
     "label_status": ("Whether the region sits inside the source's coverage", "text"),
     "label_complete": ("Coverage completeness flag", "0/1"),
     "count_status": ("Count state: not_covered, observed_zero, total_and_confirmed, total_only, no_counts or incomplete_season", "text"),
+    "zero_basis": ("How the outcome was read: published, inferred or none", "text"),
 }
 
 SOURCE = {
@@ -67,17 +68,20 @@ SOURCE = {
     "population": "Eurostat, joined through GISCO boundaries",
     "water": "JRC Global Surface Water (2015-2021 climatology), CORINE",
     "land": "CORINE Land Cover 2018",
+    "terrain": "SRTM 30 m, averaged to the NUTS3 polygon",
     "climate": "ERA5-Land aggregated to NUTS3 polygons",
 }
 
 def family(col: str) -> str:
-    if col.startswith(("cases", "affected", "label", "count")) or col == "first_reported":
+    if col.startswith(("cases", "affected", "label", "count")) or col in ("first_reported", "zero_basis"):
         return "cases"
     if col.startswith(("population", "elderly")):
         return "population"
     if col.startswith(("gsw", "summer")):
         return "water"
-    if col.startswith(("lc_", "elevation")):
+    if col.startswith("elevation"):
+        return "terrain"
+    if col.startswith("lc_"):
         return "land"
     if col.startswith(("spring", "jjas")):
         return "climate"
@@ -105,7 +109,7 @@ def main() -> None:
 
     lines = ["# Codebook - West Nile virus Europe panel, 2016-2026", "",
              f"{len(panel):,} rows, {panel.shape[1]} columns, one row per region per season.", "",
-             "The schema file `panel_schema.json` repeats this information as 49 machine-readable entries.", "",
+             f"The schema file `panel_schema.json` repeats this information as {len(columns)} machine-readable entries.", "",
              "| Column | Type | Non-null | Unit | Description |", "|---|---|---:|---|---|"]
     for c in columns:
         lines.append(f"| `{c['name']}` | {c['dtype']} | {c['non_null']:,} | {c['unit']} | {c['description']} |")
