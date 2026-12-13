@@ -1,0 +1,57 @@
+{
+  "variant": "F",
+  "data_hash": "389d1eee90dbeaa4",
+  "seed": 20261110,
+  "n_train": 3379,
+  "alpha": 0.8378515638488057,
+  "presence_converged": true,
+  "size_converged": true,
+  "gamma_log_pop": 1.083195465551202,
+  "gamma_ci": [
+    0.7357916105057374,
+    1.4305993205966665
+  ],
+  "features_F": [
+    "spring_t2m_mean",
+    "spring_precip_sum",
+    "spring_rh_mean",
+    "spring_wind_mean",
+    "spring_ndvi_mean",
+    "gsw_occurrence",
+    "gsw_recurrence",
+    "summer_wet_fraction",
+    "summer_water_std",
+    "summer_water_km2",
+    "lc_wetland_fraction",
+    "lc_agriculture_fraction",
+    "lc_irrigated_fraction",
+    "lc_rice_fraction",
+    "lc_urban_fraction",
+    "lc_forest_fraction",
+    "elevation_mean_m",
+    "elevation_min_m",
+    "population_density",
+    "elderly_fraction",
+    "cases_lag1"
+  ],
+  "features_part_b": [
+    "spring_t2m_mean",
+    "lc_rice_fraction",
+    "lc_irrigated_fraction",
+    "lc_forest_fraction",
+    "elevation_min_m",
+    "summer_wet_fraction",
+    "cases_lag1"
+  ],
+  "country_groups": [
+    "DE",
+    "IT",
+    "TR",
+    "EL",
+    "RO",
+    "ES",
+    "AT",
+    "BG",
+    "HU"
+  ]
+}

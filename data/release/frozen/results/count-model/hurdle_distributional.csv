@@ -1,0 +1,7 @@
+model,metric,estimate
+F,log_score,0.6615
+F,rps,0.926
+climate,log_score,1.7817
+climate,rps,1.3792
+xgb,log_score,1.11
+xgb,rps,0.942

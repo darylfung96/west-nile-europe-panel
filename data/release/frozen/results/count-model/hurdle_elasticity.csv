@@ -1,0 +1,5 @@
+part,term,estimate,lo,hi,excludes_zero
+size,log_pop_c,0.3573229463396283,0.15897396876853226,0.5556719239107244,True
+presence,log_pop_c,1.083195465551202,0.7357916105057374,1.4305993205966665,True
+level,mean_predicted_test,0.5879992029988536,,,False
+level,observed_test_mean,1.2384996461429583,,,False

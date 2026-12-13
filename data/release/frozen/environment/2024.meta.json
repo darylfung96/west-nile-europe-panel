@@ -1,0 +1,8 @@
+{
+  "source": "Earth Engine",
+  "climate": "ECMWF/ERA5_LAND/DAILY_AGGR",
+  "ndvi": "MODIS/061/MOD13Q1",
+  "year": 2024,
+  "regions": 1514,
+  "generated": "2026-11-02 13:44"
+}

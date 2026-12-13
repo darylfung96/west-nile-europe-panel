@@ -1,0 +1,20 @@
+{
+  "resamples": 400,
+  "seed": 20261110,
+  "unbounded": 20.0,
+  "presence": {
+    "failed": 0,
+    "nonfinite": 0,
+    "converged": 400
+  },
+  "size": {
+    "failed": 20,
+    "nonfinite": 14,
+    "large": {
+      "gt10": 366,
+      "gt20": 4,
+      "gt50": 4
+    },
+    "converged": 380
+  }
+}

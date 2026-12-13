@@ -1,0 +1,7 @@
+{
+  "between_variance": 4.1235,
+  "noise_variance": 0.3138,
+  "tau_squared": 3.8097,
+  "min_weight": 0.8847,
+  "max_weight": 0.9458
+}

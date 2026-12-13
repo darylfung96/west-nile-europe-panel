@@ -1,0 +1,58 @@
+{
+  "neighbours": {
+    "F_k4": {
+      "model": "F",
+      "k": 4,
+      "n_regions": 724,
+      "morans_i": 0.3196,
+      "p_value": 0.0
+    },
+    "F_k6": {
+      "model": "F",
+      "k": 6,
+      "n_regions": 724,
+      "morans_i": 0.2911,
+      "p_value": 0.0
+    },
+    "F_k8": {
+      "model": "F",
+      "k": 8,
+      "n_regions": 724,
+      "morans_i": 0.2513,
+      "p_value": 0.0
+    },
+    "xgb_k4": {
+      "model": "xgb",
+      "k": 4,
+      "n_regions": 724,
+      "morans_i": 0.3251,
+      "p_value": 0.0
+    },
+    "xgb_k6": {
+      "model": "xgb",
+      "k": 6,
+      "n_regions": 724,
+      "morans_i": 0.3104,
+      "p_value": 0.0
+    },
+    "xgb_k8": {
+      "model": "xgb",
+      "k": 8,
+      "n_regions": 724,
+      "morans_i": 0.2811,
+      "p_value": 0.0
+    }
+  },
+  "k": 6,
+  "draws": 999,
+  "seed": 20261110,
+  "neighbour_lag": {
+    "n_train": 3379,
+    "neighbour_lag": 0.6004,
+    "neighbour_lag_lo": 0.1914,
+    "neighbour_lag_hi": 1.0094,
+    "cases_lag1": 0.4319,
+    "cases_lag1_lo": 0.1856,
+    "cases_lag1_hi": 0.6781
+  }
+}

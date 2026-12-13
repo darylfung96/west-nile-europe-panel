@@ -43,7 +43,10 @@ env:
 	uv venv --python 3.11 .venv
 	uv pip install --python $(PY) -e ".[panel,models]"
 
-test:
+frozen:
+	$(PY) scripts/install_frozen.py
+
+test: frozen
 	PYTHONPATH=src $(PY) -m unittest discover -s tests -v
 
 # Everything the paper is built from, in dependency order, ending with the Word

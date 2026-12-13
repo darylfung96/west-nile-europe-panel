@@ -1,0 +1,9 @@
+{
+  "n_train": 3379,
+  "n_countries": 16,
+  "random_intercept_sd": 1.0,
+  "variance_of_country_means": 0.0,
+  "fixed_features": 21,
+  "converged": false,
+  "agrees_with_fixed_fit": 0
+}

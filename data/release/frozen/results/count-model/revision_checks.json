@@ -1,0 +1,208 @@
+{
+  "n_headline": 1413,
+  "prevalence_headline": 0.1464968152866242,
+  "n_grid": 1694,
+  "prevalence_grid": 0.13282172373081463,
+  "deviance_grid": 3.205500210208157,
+  "capture_grid_20pct": 0.9296861909969367,
+  "auc_grid": 0.8777853415021557,
+  "deviance_headline": 3.578490713935197,
+  "capture_headline_20pct": 0.9420843180095421,
+  "capture_curve": {
+    "5": 0.5388371159762786,
+    "10": 0.7188238507156552,
+    "15": 0.8578164712177286,
+    "20": 0.9420843180095421,
+    "25": 0.9634229946047175,
+    "30": 0.9751596847549828,
+    "40": 0.9917705221384938
+  },
+  "calibration_intercept_presence": 0.7960445997911871,
+  "calibration_slope_presence": 1.0145050379880483,
+  "reliability": [
+    {
+      "bin": 0,
+      "predicted": 0.0018,
+      "observed": 0.0141,
+      "n": 142
+    },
+    {
+      "bin": 1,
+      "predicted": 0.0051,
+      "observed": 0.0,
+      "n": 141
+    },
+    {
+      "bin": 2,
+      "predicted": 0.0074,
+      "observed": 0.0142,
+      "n": 141
+    },
+    {
+      "bin": 3,
+      "predicted": 0.0102,
+      "observed": 0.0213,
+      "n": 141
+    },
+    {
+      "bin": 4,
+      "predicted": 0.0148,
+      "observed": 0.0141,
+      "n": 142
+    },
+    {
+      "bin": 5,
+      "predicted": 0.0236,
+      "observed": 0.0426,
+      "n": 141
+    },
+    {
+      "bin": 6,
+      "predicted": 0.0428,
+      "observed": 0.0709,
+      "n": 141
+    },
+    {
+      "bin": 7,
+      "predicted": 0.0876,
+      "observed": 0.1986,
+      "n": 141
+    },
+    {
+      "bin": 8,
+      "predicted": 0.2012,
+      "observed": 0.3901,
+      "n": 141
+    },
+    {
+      "bin": 9,
+      "predicted": 0.5703,
+      "observed": 0.6972,
+      "n": 142
+    }
+  ],
+  "matched_environment": {
+    "deviance_full": 3.578490713935197,
+    "capture_full_20pct": 0.9420843180095421,
+    "log1p_full": 0.24862787144967208,
+    "deviance_controls_only": 4.099514874164831,
+    "capture_controls_only_20pct": 0.8657533330360726,
+    "log1p_controls_only": 0.2963337352038307,
+    "deviance_gain": 0.5210241602296342
+  },
+  "heldout_2025": {
+    "n": 847,
+    "positives": 140,
+    "prevalence": 0.1652892561983471,
+    "deviance": 5.057283462436755,
+    "log1p_mae": 0.25442859254331246,
+    "count_mae": 1.3426462066395541,
+    "capture_20pct": 0.8518518518518519,
+    "observed_total": 1053.0,
+    "predicted_total": 697.8229766756989
+  },
+  "by_season": {
+    "2022": {
+      "n": 724,
+      "positives": 92,
+      "deviance": 4.905143677058231,
+      "log1p_mae": 0.27011794239319586,
+      "count_mae": 1.6688067463405922,
+      "capture_20pct": 0.9634369287020109
+    },
+    "2023": {
+      "n": 689,
+      "positives": 115,
+      "deviance": 2.184446090856712,
+      "log1p_mae": 0.22604614233049747,
+      "count_mae": 1.0112630544195234,
+      "capture_20pct": 0.9207317073170732
+    }
+  },
+  "country_block": {
+    "deviance_lo": 0.49684115357481706,
+    "deviance_hi": 11.211662803028648,
+    "capture_lo": 0.6323487884237914,
+    "capture_hi": 0.9756397695473956,
+    "draws": 1000
+  },
+  "roster_frame": {
+    "n": 1974,
+    "positives": 217,
+    "countries": 16,
+    "prevalence": 0.1099290780141844,
+    "deviance": 2.8448371111266817,
+    "capture_20pct": 0.9420386461001119
+  },
+  "unscored": {
+    "n": 252,
+    "positives": 18,
+    "cases": 64.0,
+    "deviance": 1.4997543319562643,
+    "capture_20pct": 0.6006802721088436,
+    "predicted_total": 165.07141491625816
+  },
+  "totals_by_country": [
+    {
+      "country": "AT",
+      "observed": 6.0,
+      "predicted": 2.76,
+      "rows": 35,
+      "ratio": 0.46
+    },
+    {
+      "country": "DE",
+      "observed": 22.0,
+      "predicted": 11.29,
+      "rows": 802,
+      "ratio": 0.51
+    },
+    {
+      "country": "EL",
+      "observed": 444.0,
+      "predicted": 419.83,
+      "rows": 104,
+      "ratio": 0.95
+    },
+    {
+      "country": "ES",
+      "observed": 23.0,
+      "predicted": 161.06,
+      "rows": 118,
+      "ratio": 7.0
+    },
+    {
+      "country": "HU",
+      "observed": 43.0,
+      "predicted": 59.36,
+      "rows": 40,
+      "ratio": 1.38
+    },
+    {
+      "country": "IT",
+      "observed": 1059.0,
+      "predicted": 431.86,
+      "rows": 214,
+      "ratio": 0.41
+    },
+    {
+      "country": "MK",
+      "observed": 3.0,
+      "predicted": 1.02,
+      "rows": 16,
+      "ratio": 0.34
+    },
+    {
+      "country": "RO",
+      "observed": 150.0,
+      "predicted": 100.23,
+      "rows": 84,
+      "ratio": 0.67
+    }
+  ],
+  "totals_all": {
+    "observed": 1750.0,
+    "predicted": 1187.3997745235122,
+    "shortfall_pct": 32.14858431294216
+  }
+}
