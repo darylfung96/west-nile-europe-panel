@@ -1068,19 +1068,20 @@ depends on whether the capture budget is held fixed when Germany is removed.
 
 ## Data and code availability
 
-The panel, the model frame, the frozen metrics and every table are released in the project
-repository at https://github.com/darylfung96/west-nile-europe-panel under version v1.0.1, with a
-SHA-256 digest for each released file and a codebook for every column. Release follows the FAIR
-principles [@fair2016; @fair2022; @rdm2024], and the case for open data and code alongside a
-paper is well made [@opensci2021; @repro2007; @repro2025]. The release holds five data files,
-the cached sources, the code that builds them and the frozen metrics; code is MIT and the data
-CC BY 4.0. A DOI will be registered against the tagged release at acceptance.
+The panel, the model frame, the frozen intermediates, the metrics and every table are released
+in the project repository at https://github.com/darylfung96/west-nile-europe-panel under version
+v1.1.0, with a SHA-256 digest for each released file and a codebook for every column. Release
+follows the FAIR principles [@fair2016; @fair2022; @rdm2024], and the case for open data and
+code alongside a paper is well made [@opensci2021; @repro2007; @repro2025]. The release holds
+the five derived data files, the frozen intermediates and the code that builds them; code is MIT
+and the data CC BY 4.0. A reviewer bundle with the same files accompanies this submission, and a
+DOI will be registered against the tagged release at acceptance.
 
-Reproduction is by three commands. `make panel` rebuilds the panel from the cached sources.
-`make hurdle` refits the model and regenerates the metrics. `make test` runs the test suite,
-which includes a check that every number in this paper resolves to a row in the frozen metrics
-fixture. A reviewer bundle with the same files and a reproduction note accompanies this
-submission.
+Reproduction runs from the released files. `make test` restores the frozen intermediates and
+runs 204 checks, including the one that maps every number quoted here to a row in the frozen
+metrics fixture. `make hurdle` refits the model and regenerates those metrics. Rebuilding the
+panel from the cached sources is a longer path, documented in the repository, and is not needed
+to check the numbers reported here.
 
 <!-- table:T8 -->
 
