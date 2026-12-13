@@ -43,7 +43,6 @@ data/raw/corine/
 data/raw/clms/
 
 # Large re-downloadable inputs (provenance: the MANIFEST.md beside them)
-data/raw/gisco/*.geojson
 data/raw/ecdc_atlas/*.csv
 
 # Third-party bulk input, refetched by the extraction step
