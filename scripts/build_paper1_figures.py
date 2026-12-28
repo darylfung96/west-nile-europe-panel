@@ -58,10 +58,10 @@ shapes.boundary.plot(ax=ax, color="white", linewidth=0.15)
 ax.set_xlim(-25, 45)
 ax.set_ylim(34, 71.5)
 ax.set_axis_off()
-ax.set_title("Seasons inside the reporting system, 2016–2026", loc="left", fontsize=10.5, pad=6)
+ax.set_title("Seasons with a count or an inferred zero, 2016–2026", loc="left", fontsize=10.5, pad=6)
 handles = [Patch(facecolor=c, edgecolor="white", label=l) for c, l in zip(cmap.colors, levels)]
 ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=7.5,
-          title="Seasons covered (count or zero)", title_fontsize=7.5, ncol=1, labelspacing=0.4,
+          title="Seasons with a count or an inferred zero", title_fontsize=7.5, ncol=1, labelspacing=0.4,
           handlelength=1.2, borderaxespad=0.2)
 ax.text(0.0, -0.02, f"{len(regions):,} NUTS3 regions · {regions['n_seasons'].gt(0).sum():,} covered at least once",
         transform=ax.transAxes, fontsize=7.5, color=GREY, va="top")
@@ -89,12 +89,12 @@ ax.set_yticks(range(len(grid.index)),
               [names.get(c, c) for c in grid.index], fontsize=8)
 ax.set_xlabel("Season")
 ax.set_ylabel("Country")
-ax.set_title("Share of regions with a numeric case count", loc="left", fontsize=10.5, pad=6)
+ax.set_title("Share of regions with a count or an inferred zero", loc="left", fontsize=10.5, pad=6)
 # The footnote carries names too, for the same reason the axis does. It is
 # wrapped by hand: one long line would stretch the tight bounding box and leave
 # the heatmap stranded in whitespace.
 silent_names = textwrap.wrap(", ".join(names.get(c, c) for c in silent), 78)
-ax.text(0.0, -0.22, f"{len(silent)} further countries never report a numeric count:",
+ax.text(0.0, -0.22, f"{len(silent)} further countries never enter this count-coverage frame:",
         transform=ax.transAxes, fontsize=6.8, color=GREY, va="top")
 ax.text(0.0, -0.255, "\n".join(silent_names),
         transform=ax.transAxes, fontsize=6.8, color=GREY, va="top", linespacing=1.5)

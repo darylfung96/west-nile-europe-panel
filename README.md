@@ -35,13 +35,13 @@ each one holds. `data/release/codebook.md` describes every column; the six statu
 ## Reproducing the analysis
 
 ```bash
-make panel     # rebuild the panel from the cached sources
+make test      # restore the frozen intermediates and run the suite
 make hurdle    # refit the model and regenerate the metrics
-make test      # run the suite, including the number-provenance checks
 ```
 
-The suite asserts that every number quoted in the manuscript resolves to a row in the
-frozen metrics file, so a stale figure fails the build rather than reaching a reader.
+`make test` includes the number-provenance checks. `make hurdle` refits the model and
+regenerates the metrics. Rebuilding the panel from the cached sources with `make panel` is
+a longer path and is not needed to check the reported numbers.
 
 ## What is not here
 

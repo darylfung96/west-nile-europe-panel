@@ -9,7 +9,7 @@ import pandas as pd
 EU = Path(__file__).resolve().parents[1] / "data/interim/europe"
 PANEL = EU / "panel_2016_2026.csv"
 
-GEO = ("NUTS3 2021 code, or GAUL code outside the EU/EFTA area", "code")
+GEO = ("NUTS3 2021 code; every panel unit is a NUTS3 region", "code")
 SPEC = {
     "code": GEO,
     "name": ("Region name", "text"),
@@ -23,13 +23,13 @@ SPEC = {
     "population_density": ("Residents per square kilometre", "persons per km2"),
     "elderly_fraction": ("Share of residents aged 65 and over", "share"),
     "population_year": ("Year the population value refers to", "year"),
-    "gsw_occurrence": ("Share of the months, 2015-2021, in which the region's surface water was present", "share"),
-    "gsw_seasonality": ("Months per year in which surface water is present, 2015-2021", "months"),
-    "gsw_recurrence": ("Share of the years, 2015-2021, in which surface water returned", "share"),
-    "summer_wet_fraction": ("Share of the region that is wet in summer", "share"),
-    "summer_wet_months": ("Summer wetness duration, product definition", "source units"),
-    "summer_water_std": ("Variation in summer water area", "source units"),
-    "summer_water_km2": ("Surface water area in summer", "km2"),
+    "gsw_occurrence": ("Long-term mean percentage of months with surface water, 1984-2021", "percent"),
+    "gsw_seasonality": ("Long-term mean number of months per year with surface water, 1984-2021", "months"),
+    "gsw_recurrence": ("Long-term mean percentage of years in which surface water returned, 1984-2021", "percent"),
+    "summer_wet_fraction": ("Mean monthly surface-water presence in July-September, 2015-2021", "proportion"),
+    "summer_wet_months": ("Mean number of water-present months in July-September across 2015-2021 (maximum 21)", "months"),
+    "summer_water_std": ("Interannual standard deviation of July-September surface-water presence, 2015-2021", "proportion"),
+    "summer_water_km2": ("Mean summer surface-water area (summer wet fraction multiplied by region area)", "km2"),
     "lc_agriculture_fraction": ("Share of the region under agriculture", "share"),
     "lc_irrigated_fraction": ("Share of the region under irrigation", "share"),
     "lc_rice_fraction": ("Share of the region under rice", "share"),
@@ -49,8 +49,8 @@ SPEC = {
     "jjas_precip_sum": ("Total summer precipitation", "mm"),
     "jjas_rh_mean": ("Mean summer relative humidity", "percent"),
     "jjas_wind_mean": ("Mean summer wind speed", "m s-1"),
-    "spring_ndvi_mean": ("Mean spring normalised difference vegetation index", "index"),
-    "jjas_ndvi_mean": ("Mean summer normalised difference vegetation index", "index"),
+    "spring_ndvi_mean": ("Mean spring (Apr-May) NDVI, MODIS MOD13Q1 Collection 6.1", "index"),
+    "jjas_ndvi_mean": ("Mean summer (Jun-Sep) NDVI, MODIS MOD13Q1 Collection 6.1", "index"),
     "affected": ("Any human case reported, 1 yes", "0/1"),
     "affected_final": ("Final affected flag from the source", "0/1"),
     "cases_total": ("Total reported human cases", "cases"),
@@ -66,10 +66,11 @@ SPEC = {
 SOURCE = {
     "cases": "ECDC Atlas (2016-2020), ECDC annual regional tables (2021-2023), archived weekly reports (2024-2026)",
     "population": "Eurostat, joined through GISCO boundaries",
-    "water": "JRC Global Surface Water (2015-2021 climatology), CORINE",
+    "water": "JRC Global Surface Water v1.4 (long-term 1984-2021 bands; July-September 2015-2021 monthly history), CORINE",
     "land": "CORINE Land Cover 2018",
     "terrain": "SRTM 30 m, averaged to the NUTS3 polygon",
     "climate": "ERA5-Land aggregated to NUTS3 polygons",
+    "vegetation": "MODIS MOD13Q1 Collection 6.1 (250 m, 16-day composites; Google Earth Engine)",
 }
 
 def family(col: str) -> str:
@@ -83,6 +84,8 @@ def family(col: str) -> str:
         return "terrain"
     if col.startswith("lc_"):
         return "land"
+    if col in ("spring_ndvi_mean", "jjas_ndvi_mean"):
+        return "vegetation"
     if col.startswith(("spring", "jjas")):
         return "climate"
     return "identity"

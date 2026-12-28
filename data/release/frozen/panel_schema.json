@@ -8,7 +8,7 @@
       "nullable": false,
       "non_null": 16654,
       "unit": "code",
-      "description": "NUTS3 2021 code, or GAUL code outside the EU/EFTA area",
+      "description": "NUTS3 2021 code; every panel unit is a NUTS3 region",
       "source": "GISCO boundary file"
     },
     {
@@ -115,9 +115,9 @@
       "dtype": "float64",
       "nullable": true,
       "non_null": 16643,
-      "unit": "share",
-      "description": "Share of the months, 2015-2021, in which the region's surface water was present",
-      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+      "unit": "percent",
+      "description": "Long-term mean percentage of months with surface water, 1984-2021",
+      "source": "JRC Global Surface Water v1.4 (long-term 1984-2021 bands; July-September 2015-2021 monthly history), CORINE"
     },
     {
       "name": "gsw_seasonality",
@@ -125,44 +125,44 @@
       "nullable": true,
       "non_null": 16621,
       "unit": "months",
-      "description": "Months per year in which surface water is present, 2015-2021",
-      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+      "description": "Long-term mean number of months per year with surface water, 1984-2021",
+      "source": "JRC Global Surface Water v1.4 (long-term 1984-2021 bands; July-September 2015-2021 monthly history), CORINE"
     },
     {
       "name": "gsw_recurrence",
       "dtype": "float64",
       "nullable": true,
       "non_null": 16643,
-      "unit": "share",
-      "description": "Share of the years, 2015-2021, in which surface water returned",
-      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+      "unit": "percent",
+      "description": "Long-term mean percentage of years in which surface water returned, 1984-2021",
+      "source": "JRC Global Surface Water v1.4 (long-term 1984-2021 bands; July-September 2015-2021 monthly history), CORINE"
     },
     {
       "name": "summer_wet_fraction",
       "dtype": "float64",
       "nullable": false,
       "non_null": 16654,
-      "unit": "share",
-      "description": "Share of the region that is wet in summer",
-      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+      "unit": "proportion",
+      "description": "Mean monthly surface-water presence in July-September, 2015-2021",
+      "source": "JRC Global Surface Water v1.4 (long-term 1984-2021 bands; July-September 2015-2021 monthly history), CORINE"
     },
     {
       "name": "summer_wet_months",
       "dtype": "float64",
       "nullable": false,
       "non_null": 16654,
-      "unit": "source units",
-      "description": "Summer wetness duration, product definition",
-      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+      "unit": "months",
+      "description": "Mean number of water-present months in July-September across 2015-2021 (maximum 21)",
+      "source": "JRC Global Surface Water v1.4 (long-term 1984-2021 bands; July-September 2015-2021 monthly history), CORINE"
     },
     {
       "name": "summer_water_std",
       "dtype": "float64",
       "nullable": false,
       "non_null": 16654,
-      "unit": "source units",
-      "description": "Variation in summer water area",
-      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+      "unit": "proportion",
+      "description": "Interannual standard deviation of July-September surface-water presence, 2015-2021",
+      "source": "JRC Global Surface Water v1.4 (long-term 1984-2021 bands; July-September 2015-2021 monthly history), CORINE"
     },
     {
       "name": "summer_water_km2",
@@ -170,8 +170,8 @@
       "nullable": false,
       "non_null": 16654,
       "unit": "km2",
-      "description": "Surface water area in summer",
-      "source": "JRC Global Surface Water (2015-2021 climatology), CORINE"
+      "description": "Mean summer surface-water area (summer wet fraction multiplied by region area)",
+      "source": "JRC Global Surface Water v1.4 (long-term 1984-2021 bands; July-September 2015-2021 monthly history), CORINE"
     },
     {
       "name": "lc_agriculture_fraction",
@@ -350,8 +350,8 @@
       "nullable": false,
       "non_null": 16654,
       "unit": "index",
-      "description": "Mean spring normalised difference vegetation index",
-      "source": "ERA5-Land aggregated to NUTS3 polygons"
+      "description": "Mean spring (Apr-May) NDVI, MODIS MOD13Q1 Collection 6.1",
+      "source": "MODIS MOD13Q1 Collection 6.1 (250 m, 16-day composites; Google Earth Engine)"
     },
     {
       "name": "jjas_ndvi_mean",
@@ -359,8 +359,8 @@
       "nullable": false,
       "non_null": 16654,
       "unit": "index",
-      "description": "Mean summer normalised difference vegetation index",
-      "source": "ERA5-Land aggregated to NUTS3 polygons"
+      "description": "Mean summer (Jun-Sep) NDVI, MODIS MOD13Q1 Collection 6.1",
+      "source": "MODIS MOD13Q1 Collection 6.1 (250 m, 16-day composites; Google Earth Engine)"
     },
     {
       "name": "affected",

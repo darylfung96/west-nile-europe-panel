@@ -319,7 +319,7 @@ periods: 6,111 rows over 1,067 regions. Seasons assign rows to three blocks. Tra
 3,379 rows from 2016-2021, of which 418 are positive. Test is 1,665 rows from 2022-2023.
 Forecast is 1,067 rows from 2024, held back as a pseudo-forecast: the model is fitted on
 2016-2021 and asked for 2024, so the block demonstrates the output without entering any score.
-Of the 1,665 test rows, 1,413 form the headline set and the remaining 252 are held out of it and scored separately in section 5.8.
+Of the 1,665 test rows, 1,413 form the headline set and the remaining 252 are held out of it and scored separately in Supplementary Note 2.
 The headline set was fixed before fitting by one criterion: the eight countries with
 training support that also appear in the 2022 source, being Austria, Germany,
 Greece, Spain, Hungary, Italy, North Macedonia and Romania. Those rows hold 1,750 of the
@@ -1061,7 +1061,7 @@ variant in section 5.6 shows the water pair sits close to the threshold.
 ## 8 Conclusion
 
 We have described an open NUTS3 panel that records not only case counts but whether a count
-exists, and a two-part model that separates presence from size. At a 20% budget it places 94.2% of cases in the top fifth of regions, no better than a boosted model at that budget and behind it at smaller ones, and its presence output discriminates strongly while spreading its probabilities too narrowly over the observed range. It does not
+exists, and a two-part model that separates presence from size. At a 20% budget it places 94.2% of cases in the top fifth of regions, not detectably better than a boosted model at that budget and behind it at smaller ones, and its presence output discriminates strongly while spreading its probabilities too narrowly over the observed range. It does not
 predict counts better than
 a gradient-boosted alternative, it under-predicts the level by 32%, and its ranking position
 depends on whether the capture budget is held fixed when Germany is removed.
@@ -1070,7 +1070,7 @@ depends on whether the capture budget is held fixed when Germany is removed.
 
 The panel, the model frame, the frozen intermediates, the metrics and every table are released
 in the project repository at https://github.com/darylfung96/west-nile-europe-panel under version
-v1.1.0, with a SHA-256 digest for each released file and a codebook for every column. Release
+v1.2.0, with a SHA-256 digest for each released file and a codebook for every column. Release
 follows the FAIR principles [@fair2016; @fair2022; @rdm2024], and the case for open data and
 code alongside a paper is well made [@opensci2021; @repro2007; @repro2025]. The release holds
 the five derived data files, the frozen intermediates and the code that builds them; code is MIT
@@ -1243,5 +1243,4 @@ made available free of charge.
 114. Isbell DR. Open Science, Data Analysis, and Data Sharing. (2021). https://doi.org/10.31219/osf.io/pdj9y
 115. Suber P. OA for text, data, and code to make research reproducible. (2007). https://doi.org/10.63485/2w8zh-6te13
 116. Bogan A, Platt L. Advancing reproducible and transparent research with practical skills in data and code management. (2025). https://doi.org/10.22541/essoar.176590620.05979262/v1
-
 

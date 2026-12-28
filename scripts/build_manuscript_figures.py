@@ -42,9 +42,9 @@ plt.rcParams.update({
 })
 
 MODEL_LABEL = {
-    "F": "Hurdle\nclimate + land cover",
+    "F": "Two-part model\nclimate + land cover",
     "xgb": "XGBoost",
-    "climate": "Hurdle\nclimate only",
+    "climate": "Two-part model\nclimate only",
     "carry_forward": "Persistence",
     "rate_x_pop": "Country rate\nx population",
     "country_mean": "Country\nhistoric mean",
@@ -144,7 +144,7 @@ def comparison_bars() -> Path:
 
 
 CONTRAST_LABEL = {
-    "climate": "Hurdle, climate only",
+    "climate": "Two-part, climate only",
     "carry_forward": "Persistence",
     "rate_x_pop": "Country rate x population",
     "country_mean": "Country historic mean",
@@ -207,7 +207,7 @@ def paired_intervals() -> Path:
 
 
 def transfer() -> Path:
-    """Deviance and capture by held-out country, hurdle against XGBoost."""
+    """Deviance and capture by held-out country, two-part model against XGBoost."""
     table = pd.read_csv(RESULTS / "hurdle_loco.csv")
     dev = table[table["metric"] == "poisson_deviance"].pivot(
         index="held_out_country", columns="model", values="value")
@@ -220,7 +220,7 @@ def transfer() -> Path:
     fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.0))
     position = np.arange(len(order))
     for offset, (model, label, colour) in enumerate(
-            [("F", "Hurdle", ACCENT), ("xgb", "XGBoost", SECOND)]):
+            [("F", "Two-part model", ACCENT), ("xgb", "XGBoost", SECOND)]):
         axes[0].bar(position + (offset - 0.5) * 0.38, dev.loc[order, model], width=0.36,
                     color=colour, label=label)
         axes[1].bar(position + (offset - 0.5) * 0.38, cap.loc[order, model], width=0.36,
@@ -340,7 +340,7 @@ def calibration() -> Path:
     pred = pred[(pred["split"] == "test") & (pred["country"].isin(headline))]
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.8))
 
-    for model, label, colour in [("F", "Hurdle", ACCENT), ("xgb", "XGBoost", SECOND)]:
+    for model, label, colour in [("F", "Two-part model", ACCENT), ("xgb", "XGBoost", SECOND)]:
         block = pred[pred["model"] == model]
         # Both axes are counts shifted by one, so neither can fall below 1.
         axes[0].scatter(block["y_hat"] + 1, block["y_obs"] + 1,
@@ -362,7 +362,7 @@ def calibration() -> Path:
     # Presence calibration: bin by the model's own predicted probability.
     present = pred[pred["model"] == "F"].copy()
     present["positive"] = (present["y_obs"] > 0).astype(int)
-    # The hurdle's own presence probability, not a Poisson recode of the mean.
+    # The two-part model's own presence probability, not a Poisson recode of the mean.
     present["p"] = np.clip(present["p_hat"].astype(float), 1e-6, 1 - 1e-6)
     bins = np.quantile(present["p"], np.linspace(0, 1, 11))
     bins = np.unique(bins)
@@ -386,10 +386,10 @@ def calibration() -> Path:
                      linewidth=1.2, capsize=2.2, markersize=4, fmt="o-")
     axes[1].set_xlim(0, 1)
     axes[1].set_ylim(0, 1)
-    axes[1].set_xlabel("Hurdle presence probability", fontsize=8)
+    axes[1].set_xlabel("Two-part presence probability", fontsize=8)
     axes[1].set_ylabel("Observed share positive", fontsize=8)
     axes[1].set_title("Presence calibration, equal-count tenths", fontsize=8.8, pad=8)
-    axes[1].text(0.02, 0.92, "Binned by the hurdle's own probability",
+    axes[1].text(0.02, 0.92, "Binned by the two-part model's own probability",
                  fontsize=7, color=GREY, transform=axes[1].transAxes)
     axes[1].grid(color=PALE, linewidth=0.6)
     axes[1].set_axisbelow(True)
